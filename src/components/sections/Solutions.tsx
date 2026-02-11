@@ -97,7 +97,7 @@ const solutionsData = [
 ];
 
 export default function Solutions() {
-  const [activeSolution, setActiveSolution] = useState(solutionsData[5]); // Default to "Other Media"
+  const [activeSolution, setActiveSolution] = useState(solutionsData[0]);
   const activeImage = PlaceHolderImages.find(img => img.id === activeSolution.content.imageId);
 
   return (
@@ -136,14 +136,16 @@ export default function Solutions() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                 <div>
                   {activeImage && (
-                     <Image
-                      src={activeImage.imageUrl}
-                      alt={activeImage.description}
-                      width={600}
-                      height={400}
-                      className="rounded-lg shadow-md object-cover w-full h-auto"
-                      data-ai-hint={activeImage.imageHint}
-                    />
+                     <Card className="overflow-hidden rounded-lg shadow-lg">
+                      <Image
+                        src={activeImage.imageUrl}
+                        alt={activeImage.description}
+                        width={600}
+                        height={400}
+                        className="object-cover w-full h-auto"
+                        data-ai-hint={activeImage.imageHint}
+                      />
+                    </Card>
                   )}
                 </div>
                 <div className="space-y-4">
