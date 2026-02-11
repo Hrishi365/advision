@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-billboard",
-      "description": "A large billboard on a busy city street.",
-      "imageUrl": "https://images.unsplash.com/photo-1637461281423-c707dfd12178?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiaWxsYm9hcmQlMjBjaXR5fGVufDB8fHx8MTc3MDgyODM2MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "billboard city"
+      "description": "Multiple billboards on a highway.",
+      "imageUrl": "https://images.unsplash.com/photo-1559868357-43519100595b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHw5fHxiaWxsYm9hcmR8ZW58MHx8fHwxNzE1NTk2MDM3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "billboards highway"
     },
     {
       "id": "hero-billboard-2",
@@ -14,9 +14,9 @@
     },
     {
       "id": "hero-billboard-3",
-      "description": "A row of billboards on a highway.",
-      "imageUrl": "https://images.unsplash.com/photo-1619062474425-0214a7433824?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwyfHxiaWxsYm9hcmQlMjBoaWdod2F5fGVufDB8fHx8MTcxNTU5NjI1NHww&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "billboard highway"
+      "description": "A billboard on the side of a modern building.",
+      "imageUrl": "https://images.unsplash.com/photo-1582613661414-307992a8b010?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHw3fHxiaWxsYm9hcmR8ZW58MHx8fHwxNzE1NTk2MDM3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "billboard building"
     },
     {
       "id": "about-us-image",
