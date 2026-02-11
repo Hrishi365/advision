@@ -147,7 +147,7 @@
     {
       "id": "solution-auto-rickshaw",
       "description": "An auto rickshaw with an advertisement on the back.",
-      "imageUrl": "https://images.unsplash.com/photo-1618524687552-3d8dbe706c48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwxfHxhaXRvJTIwcmlja3NoYXclMjBhZHxlbnwwfHx8fDE3MTU1OTg1Mjd8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1618524687552-3d8dbe706c48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwxfHxhYXRvJTIwcmlja3NoYXclMjBhZHxlbnwwfHx8fDE3MTU1OTg1Mjd8MA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "auto rickshaw ad"
     }
   ]
