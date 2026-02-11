@@ -1,5 +1,10 @@
+"use client";
+
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Autoplay from "embla-carousel-autoplay";
+
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
@@ -17,9 +22,14 @@ export default function Hero() {
     .map((id) => PlaceHolderImages.find((img) => img.id === id))
     .filter((img): img is NonNullable<typeof img> => !!img);
 
+  const plugin = React.useRef(
+    Autoplay({ delay: 4000, stopOnInteraction: true })
+  );
+
   return (
     <section id="home" className="relative h-[60dvh] w-full">
       <Carousel
+        plugins={[plugin.current]}
         className="absolute inset-0 w-full h-full"
         opts={{ loop: true }}
       >
