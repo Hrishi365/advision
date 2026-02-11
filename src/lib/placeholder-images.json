@@ -2,21 +2,21 @@
   "placeholderImages": [
     {
       "id": "hero-billboard",
-      "description": "Multiple billboards on a highway.",
-      "imageUrl": "https://images.unsplash.com/photo-1559868357-43519100595b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHw5fHxiaWxsYm9hcmR8ZW58MHx8fHwxNzE1NTk2MDM3fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "billboards highway"
+      "description": "A large billboard on the side of a brick building in a city.",
+      "imageUrl": "https://images.unsplash.com/photo-1520443422639-65b6a7589929?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "imageHint": "billboard city"
     },
     {
       "id": "hero-billboard-2",
-      "description": "A digital billboard at a busy intersection at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1535016120720-40c646be5580?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHw0fHxjaXR5JTIwbmlnaHQlMjBiaWxsYm9hcmR8ZW58MHx8fHwxNzE1NTk2MjMwfDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "billboard night"
+      "description": "A bus with an advertisement driving on a city street.",
+      "imageUrl": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "imageHint": "bus advertising"
     },
     {
       "id": "hero-billboard-3",
-      "description": "A billboard on the side of a modern building.",
-      "imageUrl": "https://images.unsplash.com/photo-1582613661414-307992a8b010?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHw3fHxiaWxsYm9hcmR8ZW58MHx8fHwxNzE1NTk2MDM3fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "billboard building"
+      "description": "Billboards lit up at night in Times Square, New York City.",
+      "imageUrl": "https://images.unsplash.com/photo-1504917595217-d4dc5b797003?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "imageHint": "billboards night"
     },
     {
       "id": "about-us-image",
