@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { name: "HOME", href: "#home", icon: <Home className="w-4 h-4 mr-2" /> },
   { name: "ABOUT US", href: "#about", icon: <Info className="w-4 h-4 mr-2" /> },
-  { name: "SOLUTIONS", href: "#services", icon: <Briefcase className="w-4 h-4 mr-2" /> },
+  { name: "SOLUTIONS", href: "#solutions", icon: <Briefcase className="w-4 h-4 mr-2" /> },
   { name: "GALLERY", href: "#media", icon: <LayoutGrid className="w-4 h-4 mr-2" /> },
   { name: "COVERAGE", href: "#coverage", icon: <Map className="w-4 h-4 mr-2" /> },
   { name: "CONTACT US", href: "#contact", icon: <Contact className="w-4 h-4 mr-2" /> },

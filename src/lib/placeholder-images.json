@@ -113,6 +113,42 @@
       "description": "A stylized map of India.",
       "imageUrl": "https://images.unsplash.com/photo-1612257998585-c1c4cebb06f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxpbmRpYSUyMG1hcHxlbnwwfHx8fDE3NzA4MjgzNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "india map"
+    },
+    {
+      "id": "solution-tram",
+      "description": "An advertisement on the side of a city tram.",
+      "imageUrl": "https://images.unsplash.com/photo-1570126352937-2349bf41a153?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwxfHx0cmFtJTIwYWR2ZXJ0aXNpbmd8ZW58MHx8fHwxNzE1NTk4MzUxfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "tram advertising"
+    },
+    {
+      "id": "solution-hoarding",
+      "description": "A large billboard on a busy city street.",
+      "imageUrl": "https://images.unsplash.com/photo-1637461281423-c707dfd12178?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiaWxsYm9hcmQlMjBjaXR5fGVufDB8fHx8MTc3MDgyODM2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "billboard city"
+    },
+    {
+      "id": "solution-bus-shelter",
+      "description": "An advertisement at a bus shelter on a city street.",
+      "imageUrl": "https://images.unsplash.com/photo-1599818496411-1372e9455920?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwxfHxidXMlMjBzaGVsdGVyJTIwYWR8ZW58MHx8fHwxNzE1NTk4NDI5fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "bus shelter ad"
+    },
+    {
+      "id": "solution-bus",
+      "description": "A city bus with an advertisement on its side.",
+      "imageUrl": "https://images.unsplash.com/photo-1763525398085-1a8f99182768?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxidXMlMjBhZHZlcnRpc2luZ3xlbnwwfHx8fDE3NzA4MjgzNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bus advertising"
+    },
+    {
+      "id": "solution-wall-painting",
+      "description": "A large mural painted on the side of a building for advertising.",
+      "imageUrl": "https://images.unsplash.com/photo-1607513746974-3c4c7b8a8b8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwxfHxtdXJhbCUyMGFkdmVydGlzaW5nfGVufDB8fHx8MTcxNTU5ODQ4OHww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "mural advertising"
+    },
+    {
+      "id": "solution-auto-rickshaw",
+      "description": "An auto rickshaw with an advertisement on the back.",
+      "imageUrl": "https://images.unsplash.com/photo-1618524687552-3d8dbe706c48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwxfHxhaXRvJTIwcmlja3NoYXclMjBhZHxlbnwwfHx8fDE3MTU1OTg1Mjd8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "auto rickshaw ad"
     }
   ]
 }

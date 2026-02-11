@@ -2,7 +2,7 @@ import TopBar from "@/components/layout/TopBar";
 import Header from "@/components/layout/Header";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
-import Services from "@/components/sections/Services";
+import Solutions from "@/components/sections/Solutions";
 import Media from "@/components/sections/Media";
 import Clients from "@/components/sections/Clients";
 import Coverage from "@/components/sections/Coverage";
@@ -17,7 +17,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <About />
-        <Services />
+        <Solutions />
         <Media />
         <Clients />
         <Coverage />
