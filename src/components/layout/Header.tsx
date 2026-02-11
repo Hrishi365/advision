@@ -60,13 +60,13 @@ export default function Header() {
           </Link>
         </div>
 
-        <nav className="hidden md:flex items-center space-x-2 text-sm font-medium">
+        <nav className="hidden lg:flex items-center space-x-1 text-sm font-medium">
           {navItems.map((item) => (
             <Link
               key={item.name}
               href={item.href}
               className={cn(
-                "px-4 py-2 rounded-md transition-colors text-base",
+                "px-3 py-2 rounded-md transition-colors text-base whitespace-nowrap",
                 activeLink === item.name
                   ? "bg-accent text-accent-foreground"
                   : "hover:bg-accent/10 text-foreground/80"
@@ -77,7 +77,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex flex-1 items-center justify-end md:hidden">
+        <div className="flex flex-1 items-center justify-end lg:hidden">
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
