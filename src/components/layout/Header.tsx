@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Briefcase, BotMessageSquare, Contact, LayoutGrid, Home, Info } from "lucide-react";
+import { Menu, X, Briefcase, Contact, LayoutGrid, Home, Info, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ const navItems = [
   { name: "ABOUT US", href: "#about", icon: <Info className="w-4 h-4 mr-2" /> },
   { name: "SOLUTIONS", href: "#services", icon: <Briefcase className="w-4 h-4 mr-2" /> },
   { name: "GALLERY", href: "#media", icon: <LayoutGrid className="w-4 h-4 mr-2" /> },
-  { name: "OUR CAPABILITIES", href: "#coverage", icon: <BotMessageSquare className="w-4 h-4 mr-2" /> },
+  { name: "COVERAGE", href: "#coverage", icon: <Map className="w-4 h-4 mr-2" /> },
   { name: "CONTACT US", href: "#contact", icon: <Contact className="w-4 h-4 mr-2" /> },
 ];
 
@@ -50,11 +50,11 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="w-full border-b bg-card shadow-md">
+    <header className="w-full border-b bg-card shadow-md sticky top-0 z-40">
       <div className="container flex h-20 max-w-screen-2xl items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <span className="font-bold sm:inline-block text-2xl font-headline">
+            <span className="font-bold whitespace-nowrap text-2xl font-headline">
               AM Communication
             </span>
           </Link>

@@ -11,18 +11,18 @@ const PinterestIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function TopBar() {
   return (
     <div className="bg-primary text-primary-foreground">
-      <div className="container mx-auto flex h-12 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto flex h-auto md:h-12 items-center justify-center md:justify-between flex-wrap gap-4 px-4 py-2 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4">
           <Link href="#" aria-label="Facebook" className="hover:opacity-80 transition-opacity"><Facebook className="h-5 w-5" /></Link>
           <Link href="#" aria-label="Twitter" className="hover:opacity-80 transition-opacity"><Twitter className="h-5 w-5" /></Link>
           <Link href="#" aria-label="Pinterest" className="hover:opacity-80 transition-opacity"><PinterestIcon className="h-5 w-5" /></Link>
         </div>
-        <div className="hidden md:flex items-center gap-6 text-sm">
+        <div className="flex items-center flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
           <div className="flex items-center gap-2">
             <Mail className="h-4 w-4" />
             <a href="mailto:kunal@amcommunication.com" className="hover:underline">kunal@amcommunication.com</a>
-            <span>,</span>
-            <a href="mailto:info@amcommunication.com" className="hover:underline">info@amcommunication.com</a>
+            <span className="hidden lg:inline">,</span>
+            <a href="mailto:info@amcommunication.com" className="hover:underline hidden lg:inline">info@amcommunication.com</a>
           </div>
           <div className="flex items-center gap-2">
             <Phone className="h-4 w-4" />
