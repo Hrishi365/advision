@@ -1,3 +1,106 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-billboard",
+      "description": "A large billboard on a busy city street.",
+      "imageUrl": "https://images.unsplash.com/photo-1637461281423-c707dfd12178?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiaWxsYm9hcmQlMjBjaXR5fGVufDB8fHx8MTc3MDgyODM2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "billboard city"
+    },
+    {
+      "id": "about-us-image",
+      "description": "A professional team in an office setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1603201667141-5a2d4c673378?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxvZmZpY2UlMjB0ZWFtfGVufDB8fHx8MTc3MDgyODM2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office team"
+    },
+    {
+      "id": "media-site-1",
+      "description": "A billboard in a prime urban location.",
+      "imageUrl": "https://images.unsplash.com/photo-1708674282655-3637d492dc74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmlsbGJvYXJkJTIwaGlnaHdheXxlbnwwfHx8fDE3NzA4MjgzNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "billboard highway"
+    },
+    {
+      "id": "media-site-2",
+      "description": "Advertising space on a public bus.",
+      "imageUrl": "https://images.unsplash.com/photo-1763525398085-1a8f99182768?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxidXMlMjBhZHZlcnRpc2luZ3xlbnwwfHx8fDE3NzA4MjgzNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bus advertising"
+    },
+    {
+      "id": "media-site-3",
+      "description": "A large hoarding overlooking a commercial area.",
+      "imageUrl": "https://images.unsplash.com/photo-1647345009661-91dd6a5da03e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxob2FyZGluZyUyMGNpdHl8ZW58MHx8fHwxNzcwODI4MzYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hoarding city"
+    },
+    {
+      "id": "media-site-4",
+      "description": "A digital billboard at night.",
+      "imageUrl": "https://images.unsplash.com/photo-1725111503088-6b90a4493976?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkaWdpdGFsJTIwYmlsbGJvYXJkfGVufDB8fHx8MTc3MDgyODM2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital billboard"
+    },
+    {
+      "id": "media-site-5",
+      "description": "A billboard in a suburban area.",
+      "imageUrl": "https://images.unsplash.com/photo-1599724439713-b6a8067f280e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiaWxsYm9hcmQlMjBzdHJlZXR8ZW58MHx8fHwxNzcwODI4MzYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "billboard street"
+    },
+    {
+      "id": "media-site-6",
+      "description": "Street-level outdoor advertising.",
+      "imageUrl": "https://images.unsplash.com/photo-1759689843207-e193168bf0c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzdHJlZXQlMjBhZHZlcnRpc2luZ3xlbnwwfHx8fDE3NzA4MjgzNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "street advertising"
+    },
+    {
+      "id": "client-logo-1",
+      "description": "Placeholder for a client logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1770058436726-55d41e67caf6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29ycG9yYXRlJTIwbG9nb3xlbnwwfHx8fDE3NzA3MzI4Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corporate logo"
+    },
+    {
+      "id": "client-logo-2",
+      "description": "Placeholder for a client logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1605898643907-844c2bfc764e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZWNoJTIwbG9nb3xlbnwwfHx8fDE3NzA3MTk4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tech logo"
+    },
+    {
+      "id": "client-logo-3",
+      "description": "Placeholder for a client logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1681928411573-a5a2de3e2ae5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmYXNoaW9uJTIwbG9nb3xlbnwwfHx8fDE3NzA3NTU5MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion logo"
+    },
+    {
+      "id": "client-logo-4",
+      "description": "Placeholder for a client logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1765875485201-0fca8c027f90?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZXRhaWwlMjBsb2dvfGVufDB8fHx8MTc3MDc3MDU0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "retail logo"
+    },
+    {
+      "id": "client-logo-5",
+      "description": "Placeholder for a client logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1649734929640-d0c0f79da545?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYW5rJTIwbG9nb3xlbnwwfHx8fDE3NzA3ODYzMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bank logo"
+    },
+    {
+      "id": "client-logo-6",
+      "description": "Placeholder for a client logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1553835973-dec43bfddbeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmb29kJTIwbG9nb3xlbnwwfHx8fDE3NzA3OTc4Mzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food logo"
+    },
+    {
+      "id": "client-logo-7",
+      "description": "Placeholder for a client logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1612810806563-4cb8265db55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXIlMjBsb2dvfGVufDB8fHx8MTc3MDgyMjk0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car logo"
+    },
+    {
+      "id": "client-logo-8",
+      "description": "Placeholder for a client logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1761599934413-7a600e9292fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhaXJsaW5lJTIwbG9nb3xlbnwwfHx8fDE3NzA4MjgzNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "airline logo"
+    },
+    {
+      "id": "coverage-map",
+      "description": "A stylized map of India.",
+      "imageUrl": "https://images.unsplash.com/photo-1612257998585-c1c4cebb06f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxpbmRpYSUyMG1hcHxlbnwwfHx8fDE3NzA4MjgzNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "india map"
+    }
+  ]
 }
