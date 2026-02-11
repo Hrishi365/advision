@@ -82,7 +82,7 @@ export default function Contact() {
               </div>
               <div>
                 <h3 className="text-xl font-semibold font-headline">Email Us</h3>
-                <p className="text-muted-foreground">contact@advisionmedia.com</p>
+                <p className="text-muted-foreground">contact@amcommunication.com</p>
               </div>
             </div>
             <div className="flex items-start gap-4">

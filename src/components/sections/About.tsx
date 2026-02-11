@@ -16,7 +16,7 @@ export default function About() {
               Your Vision, Amplified Outdoors
             </h2>
             <p className="text-lg text-muted-foreground">
-              With over 15 years of experience in the out-of-home advertising industry, AdVision Media has established itself as a leader in creating high-impact, memorable campaigns. We are dedicated to connecting brands with their audiences through strategic placements and innovative solutions.
+              With over 15 years of experience in the out-of-home advertising industry, AM Communication has established itself as a leader in creating high-impact, memorable campaigns. We are dedicated to connecting brands with their audiences through strategic placements and innovative solutions.
             </p>
             <p className="text-lg text-muted-foreground">
               Our mission is to deliver measurable results and exceptional service, ensuring your message reaches the right people at the right time. We believe in building lasting partnerships based on trust, transparency, and a shared passion for growth.

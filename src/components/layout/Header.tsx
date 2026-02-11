@@ -25,7 +25,7 @@ export default function Header() {
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <span className="font-bold sm:inline-block text-lg font-headline">
-              AdVision Media
+              AM Communication
             </span>
           </Link>
         </div>
@@ -54,7 +54,7 @@ export default function Header() {
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center border-b pb-4">
                   <Link href="/" className="flex items-center" onClick={() => setIsSheetOpen(false)}>
-                    <span className="font-bold font-headline text-lg">AdVision Media</span>
+                    <span className="font-bold font-headline text-lg">AM Communication</span>
                   </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsSheetOpen(false)}>
                      <X className="h-6 w-6" />

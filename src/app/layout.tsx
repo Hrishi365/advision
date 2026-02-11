@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'AdVision Media - Outdoor Advertising Solutions',
-  description: 'AdVision Media is a premier Out-of-Home (OOH) advertising agency providing innovative and effective outdoor advertising solutions across India.',
+  title: 'AM Communication - Outdoor Advertising Solutions',
+  description: 'AM Communication is a premier Out-of-Home (OOH) advertising agency providing innovative and effective outdoor advertising solutions across India.',
 };
 
 export default function RootLayout({
