@@ -51,7 +51,7 @@ export default function Header() {
 
   return (
     <header className="w-full border-b bg-card shadow-md sticky top-0 z-40">
-      <div className="container flex h-20 max-w-screen-2xl items-center">
+      <div className="container flex h-20 max-w-screen-2xl items-center px-4 sm:px-6 lg:px-8">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <span className="font-bold whitespace-nowrap text-2xl font-headline">
