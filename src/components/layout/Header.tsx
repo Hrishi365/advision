@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Briefcase, Contact, LayoutGrid, Home, Info, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -86,14 +86,12 @@ export default function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center border-b pb-4">
                   <Link href="/" className="flex items-center" onClick={() => setIsSheetOpen(false)}>
                     <span className="font-bold font-headline text-lg">AM Communication</span>
                   </Link>
-                  <Button variant="ghost" size="icon" onClick={() => setIsSheetOpen(false)}>
-                     <X className="h-6 w-6" />
-                  </Button>
                 </div>
                 <nav className="flex flex-col gap-4 mt-8">
                   {navItems.map((item) => (
