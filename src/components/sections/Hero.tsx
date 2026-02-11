@@ -18,7 +18,7 @@ export default function Hero() {
     .filter((img): img is NonNullable<typeof img> => img !== undefined);
 
   return (
-    <section id="home" className="w-full">
+    <section id="home" className="w-full relative">
       <Carousel
         className="w-full"
         plugins={[
@@ -50,6 +50,16 @@ export default function Hero() {
         <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none ml-12" />
         <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none mr-12" />
       </Carousel>
+      <div className="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none">
+        <div className="text-center text-white space-y-4 px-4">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline opacity-0 animate-fade-in-down">
+            Reach Millions, One Billboard at a Time.
+          </h1>
+          <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up">
+            India's premier outdoor advertising agency, turning your vision into a landmark.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
