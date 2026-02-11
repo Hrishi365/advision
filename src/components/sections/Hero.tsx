@@ -1,53 +1,21 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import Autoplay from "embla-carousel-autoplay";
-
 import { Button } from "@/components/ui/button";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
 
 export default function Hero() {
-  const heroImages = [
-    "hero-billboard",
-    "hero-billboard-2",
-    "hero-billboard-3",
-  ]
-    .map((id) => PlaceHolderImages.find((img) => img.id === id))
-    .filter((img): img is NonNullable<typeof img> => !!img);
-
-  const plugin = React.useRef(
-    Autoplay({ delay: 4000, stopOnInteraction: true })
-  );
-
   return (
-    <section id="home" className="relative h-[60dvh] w-full">
-      <Carousel
-        plugins={[plugin.current]}
-        className="absolute inset-0 w-full h-full"
-        opts={{ loop: true }}
+    <section id="home" className="relative h-[60dvh] w-full overflow-hidden">
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute z-0 w-full h-full object-cover"
       >
-        <CarouselContent className="h-full ml-0">
-          {heroImages.map((image, index) => (
-            <CarouselItem key={image.id} className="h-full relative pl-0">
-                <Image
-                  src={image.imageUrl}
-                  alt={image.description}
-                  fill
-                  className="object-cover"
-                  priority={index === 0}
-                  data-ai-hint={image.imageHint}
-                />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
+        <source src="https://videos.pexels.com/video-files/2099482/2099482-hd_1920_1080_25fps.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
       <div className="absolute inset-0 bg-black/50" />
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white px-4">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl font-headline">
