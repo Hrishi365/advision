@@ -1,41 +1,76 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Briefcase, BotMessageSquare, Contact, LayoutGrid, Home, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Media", href: "#media" },
-  { name: "Clients", href: "#clients" },
-  { name: "Contact", href: "#contact" },
+  { name: "HOME", href: "#home", icon: <Home className="w-4 h-4 mr-2" /> },
+  { name: "ABOUT US", href: "#about", icon: <Info className="w-4 h-4 mr-2" /> },
+  { name: "SOLUTIONS", href: "#services", icon: <Briefcase className="w-4 h-4 mr-2" /> },
+  { name: "GALLERY", href: "#media", icon: <LayoutGrid className="w-4 h-4 mr-2" /> },
+  { name: "OUR CAPABILITIES", href: "#coverage", icon: <BotMessageSquare className="w-4 h-4 mr-2" /> },
+  { name: "CONTACT US", href: "#contact", icon: <Contact className="w-4 h-4 mr-2" /> },
 ];
 
 export default function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState("HOME");
+
+  useEffect(() => {
+    const sections = navItems.map(item => document.querySelector(item.href));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const navItem = navItems.find(item => item.href === `#${entry.target.id}`);
+          if (navItem) {
+            setActiveLink(navItem.name);
+          }
+        }
+      });
+    }, { rootMargin: "-50% 0px -50% 0px" });
+
+    sections.forEach(section => {
+      if (section) {
+        observer.observe(section);
+      }
+    });
+
+    return () => {
+      sections.forEach(section => {
+        if (section) {
+          observer.unobserve(section);
+        }
+      });
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 max-w-screen-2xl items-center">
+    <header className="w-full border-b bg-card shadow-md">
+      <div className="container flex h-20 max-w-screen-2xl items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <span className="font-bold sm:inline-block text-lg font-headline">
+            <span className="font-bold sm:inline-block text-2xl font-headline">
               AM Communication
             </span>
           </Link>
         </div>
 
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <nav className="hidden md:flex items-center space-x-2 text-sm font-medium">
           {navItems.map((item) => (
             <Link
               key={item.name}
               href={item.href}
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
+              className={cn(
+                "px-4 py-2 rounded-md transition-colors text-base",
+                activeLink === item.name
+                  ? "bg-accent text-accent-foreground"
+                  : "hover:bg-accent/10 text-foreground/80"
+              )}
             >
               {item.name}
             </Link>
@@ -60,14 +95,23 @@ export default function Header() {
                      <X className="h-6 w-6" />
                   </Button>
                 </div>
-                <nav className="flex flex-col gap-6 mt-8">
+                <nav className="flex flex-col gap-4 mt-8">
                   {navItems.map((item) => (
                     <Link
                       key={item.name}
                       href={item.href}
-                      onClick={() => setIsSheetOpen(false)}
-                      className="text-lg font-medium hover:text-primary transition-colors"
+                      onClick={() => {
+                        setIsSheetOpen(false)
+                        setActiveLink(item.name);
+                      }}
+                      className={cn(
+                        "text-lg font-medium flex items-center p-2 rounded-md transition-colors",
+                         activeLink === item.name
+                          ? "bg-accent text-accent-foreground"
+                          : "hover:bg-accent/10"
+                      )}
                     >
+                      {item.icon}
                       {item.name}
                     </Link>
                   ))}
