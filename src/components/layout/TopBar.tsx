@@ -20,7 +20,7 @@ export default function TopBar() {
         <div className="flex items-center flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
           <div className="flex items-center gap-2">
             <Mail className="h-4 w-4" />
-            <a href="mailto:kunal@amcommunication.com" className="hover:underline">kunal@amcommunication.com</a>
+            <a href="mailto:nasir@amcommunication.com" className="hover:underline">nasir@amcommunication.com</a>
             <span className="hidden lg:inline">,</span>
             <a href="mailto:info@amcommunication.com" className="hover:underline hidden lg:inline">info@amcommunication.com</a>
           </div>
