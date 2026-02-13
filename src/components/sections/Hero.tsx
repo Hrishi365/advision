@@ -56,7 +56,7 @@ export default function Hero() {
             Reach Millions, One Media.
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up">
-            Turning Vision into Your Landmark
+            A pioneer in Outdoor Advertising
           </p>
         </div>
       </div>
