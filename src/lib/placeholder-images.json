@@ -129,7 +129,7 @@
     {
       "id": "solution-wall-painting",
       "description": "A large mural painted on the side of a building for advertising.",
-      "imageUrl": "https://images.unsplash.com/photo-1607513746974-3c4c7b8a8b8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwxfHxtdXJhbCUyMGFkdmVydGlzaW5nfGVufDB8fHx8MTcxNTU5ODQ4OHww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-160751376974-3c4c7b8a8b8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzE3MDB8MHwxfHNlYXJjaHwxfHxtdXJhbCUyMGFkdmVydGlzaW5nfGVufDB8fHx8MTcxNTU5ODQ4OHww&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "mural advertising"
     },
     {
@@ -141,157 +141,157 @@
     {
       "id": "client-logo-tanishq",
       "description": "Tanishq",
-      "imageUrl": "https://images.unsplash.com/photo-1745970649913-2edb9dca4f74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/tanishq.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-ultratech",
       "description": "UltraTech Cement",
-      "imageUrl": "https://images.unsplash.com/photo-1769985728085-301c6b170211?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/ultratech.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-pnb",
       "description": "Punjab National Bank",
-      "imageUrl": "https://images.unsplash.com/photo-1745970649913-2edb9dca4f74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/pnb.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-cbi",
       "description": "Central Bank of India",
-      "imageUrl": "https://images.unsplash.com/photo-1719561887176-5b3117dc882f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/cbi.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-annapurna",
       "description": "Annapurna Group",
-      "imageUrl": "https://images.unsplash.com/photo-1759496434659-156333b25142?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/annapurna.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-nesfb",
       "description": "North East Small Finance Bank",
-      "imageUrl": "https://images.unsplash.com/photo-1745970649913-2edb9dca4f74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/nesfb.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-lic",
       "description": "LIC",
-      "imageUrl": "https://images.unsplash.com/photo-1759496434659-156333b25142?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/lic.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-sin-denim",
       "description": "Sin Denim",
-      "imageUrl": "https://images.unsplash.com/photo-1769985728085-301c6b170211?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/sin_denim.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-levis",
       "description": "Levi's",
-      "imageUrl": "https://images.unsplash.com/photo-1769985728085-301c6b170211?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/levis.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-sbi",
       "description": "State Bank of India",
-      "imageUrl": "https://images.unsplash.com/photo-1572490504172-613731b62928?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/sbi.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-mp-jewellers",
       "description": "M.P. Jewellers",
-      "imageUrl": "https://images.unsplash.com/photo-1760636803392-85a2a18e562d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/mp_jewellers.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-mankind",
       "description": "Mankind",
-      "imageUrl": "https://images.unsplash.com/photo-1720175646435-fec97e1fcd2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/mankind.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-rgu",
       "description": "Royal Global University",
-      "imageUrl": "https://images.unsplash.com/photo-1759496434659-156333b25142?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/rgu.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-hyundai",
       "description": "Hyundai",
-      "imageUrl": "https://images.unsplash.com/photo-1572490504172-613731b62928?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/hyundai.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-resonance",
       "description": "Resonance",
-      "imageUrl": "https://images.unsplash.com/photo-1761668773454-b7148726cae2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2xpZW50JTIwbG9nb3xlbnwwfHx8fDE3NzA5ODA2ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/resonance.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-ustm",
       "description": "University of Science & Technology, Meghalaya",
-      "imageUrl": "https://images.unsplash.com/photo-1769985728085-301c6b170211?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/ustm.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-lg",
       "description": "LG",
-      "imageUrl": "https://images.unsplash.com/photo-1760636803392-85a2a18e562d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/lg.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-globaldesi",
       "description": "Global Desi",
-      "imageUrl": "https://images.unsplash.com/photo-1759496434659-156333b25142?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/global_desi.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-aakash",
       "description": "Aakash + BYJU'S",
-      "imageUrl": "https://images.unsplash.com/photo-1759975142096-86dbd64ad327?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/aakash.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-honda",
       "description": "Honda",
-      "imageUrl": "https://images.unsplash.com/photo-1726003352580-25aee6be334c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/honda.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-videocon",
       "description": "Videocon",
-      "imageUrl": "https://images.unsplash.com/photo-1759496434659-156333b25142?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/videocon.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-pw",
       "description": "Physics Wallah",
-      "imageUrl": "https://images.unsplash.com/photo-1726003352580-25aee6be334c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/pw.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-dth",
       "description": "down town hospital",
-      "imageUrl": "https://images.unsplash.com/photo-1760636803392-85a2a18e562d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/dth.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-oriplast",
       "description": "Ori-Plast",
-      "imageUrl": "https://images.unsplash.com/photo-1761668773454-b7148726cae2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2xpZW50JTIwbG9nb3xlbnwwfHx8fDE3NzA5ODA2ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/oriplast.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-astral",
       "description": "Astral Pipes",
-      "imageUrl": "https://images.unsplash.com/photo-1719561887176-5b3117dc882f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/astral.png",
       "imageHint": "client logo"
     },
     {
       "id": "client-logo-prince",
       "description": "Prince Piping Systems",
-      "imageUrl": "https://images.unsplash.com/photo-1759496434659-156333b25142?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjbGllbnQlMjBsb2dvfGVufDB8fHx8MTc3MDk4MDY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/image/cleaned_logos/prince.png",
       "imageHint": "client logo"
     }
   ]
