@@ -98,9 +98,9 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     },
     {
       "id": "coverage-nagaland",
-      "description": "Colorful celebrations at the Hornbill Festival in Nagaland.",
-      "imageUrl": "https://images.unsplash.com/photo-1605336332194-0137785c4046",
-      "imageHint": "Hornbill Festival"
+      "description": "A scenic view of Nagaland.",
+      "imageUrl": "/image/Nagaland.jpg",
+      "imageHint": "Nagaland landscape"
     },
     {
       "id": "coverage-tripura",
