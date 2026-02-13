@@ -92,8 +92,8 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     },
     {
       "id": "coverage-mizoram",
-      "description": "Lush green rolling hills of Mizoram.",
-      "imageUrl": "https://images.unsplash.com/photo-1617013351988-a6d1c7989a55",
+      "description": "A scenic view of Mizoram.",
+      "imageUrl": "/image/Mizoram.webp",
       "imageHint": "Mizoram landscape"
     },
     {
