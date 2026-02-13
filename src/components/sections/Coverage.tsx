@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useState, useEffect, useRef } from 'react';
+import { cn } from "@/lib/utils";
 
 const northEastStates = [
   { id: "coverage-assam", name: "Assam" },
@@ -13,39 +16,72 @@ const northEastStates = [
 ];
 
 export default function Coverage() {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    const currentRef = sectionRef.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, []);
+
   const stateImages = northEastStates.map(state => ({
     ...state,
     ...PlaceHolderImages.find(img => img.id === state.id)
   }));
 
   return (
-    <section id="coverage" className="py-16 sm:py-24 bg-card">
+    <section id="coverage" ref={sectionRef} className="py-16 sm:py-24 bg-secondary">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
+        <div className={cn("text-center mb-12 transition-opacity duration-700", isVisible ? "opacity-100" : "opacity-0")}>
+          <h2 className="text-4xl font-bold tracking-tight font-headline" style={{ color: '#1e3a8a' }}>
             Our Coverage in North East India
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We have a strong presence across the beautiful seven sister states of North East India, offering unique advertising opportunities.
+          <p className="mt-4 text-base text-muted-foreground max-w-2xl mx-auto">
+            We have a strong presence across the seven sister states, offering unique advertising opportunities.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-center">
-          {stateImages.map((state) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+          {stateImages.map((state, index) => (
             state.imageUrl && (
-              <Card key={state.id} className="overflow-hidden group transition-shadow hover:shadow-lg">
-                <div className="aspect-square overflow-hidden relative">
-                  <Image
-                    src={state.imageUrl}
-                    alt={state.description || state.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    data-ai-hint={state.imageHint}
-                  />
+              <div
+                key={state.id}
+                className={cn(
+                  "relative group rounded-2xl overflow-hidden shadow-md h-[280px] transform transition-all duration-500 ease-out hover:shadow-xl hover:-translate-y-1.5",
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                )}
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <Image
+                  src={state.imageUrl}
+                  alt={state.description || state.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  data-ai-hint={state.imageHint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute bottom-0 left-0 p-4">
+                  <h3 className="font-bold text-white text-xl">{state.name}</h3>
                 </div>
-                <CardContent className="p-4">
-                  <h3 className="font-bold text-center text-lg">{state.name}</h3>
-                </CardContent>
-              </Card>
+              </div>
             )
           ))}
         </div>
