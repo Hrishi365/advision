@@ -79,7 +79,7 @@ export default function Coverage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-4">
-                  <h3 className="font-bold text-white text-xl">{state.name}</h3>
+                  <h3 className="font-bold text-white text-2xl">{state.name}</h3>
                 </div>
               </div>
             )
