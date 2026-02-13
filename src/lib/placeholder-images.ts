@@ -74,9 +74,9 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     },
     {
       "id": "coverage-arunachal",
-      "description": "The serene and majestic Tawang Monastery in Arunachal Pradesh.",
-      "imageUrl": "https://images.unsplash.com/photo-1628283364233-a3d530ea3f30",
-      "imageHint": "Tawang Monastery"
+      "description": "A scenic view of Arunachal Pradesh.",
+      "imageUrl": "/image/ap.jpg",
+      "imageHint": "Arunachal Pradesh"
     },
     {
       "id": "coverage-manipur",
