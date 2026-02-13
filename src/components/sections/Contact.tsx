@@ -70,9 +70,11 @@ export default function Contact() {
                 <MapPin className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold font-headline">Our Office</h3>
+                <h3 className="text-xl font-semibold font-headline">Registered Office</h3>
                 <p className="text-muted-foreground">
-                  123 Advertising Lane, Media City, Mumbai, Maharashtra 400001
+                  H.NO. 35, Dr. RP Road, Dispur, Last Gate,
+                  Guwahati
+                  PIN-781006 , ASSAM
                 </p>
               </div>
             </div>
