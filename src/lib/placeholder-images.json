@@ -109,10 +109,46 @@
       "imageHint": "airline logo"
     },
     {
-      "id": "coverage-map",
-      "description": "A stylized map of India.",
-      "imageUrl": "https://images.unsplash.com/photo-1612257998585-c1c4cebb06f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxpbmRpYSUyMG1hcHxlbnwwfHx8fDE3NzA4MjgzNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "india map"
+      "id": "coverage-assam",
+      "description": "The Kamakhya Temple in Guwahati, Assam, a major pilgrimage site.",
+      "imageUrl": "https://images.unsplash.com/photo-1594225139502-d12134542283?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxrYW1ha2h5YSUyMHRlbXBsZXxlbnwwfHx8fDE3MTU3MjIwMzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "assam temple"
+    },
+    {
+      "id": "coverage-arunachal",
+      "description": "The magnificent Tawang Monastery in Arunachal Pradesh, nestled in the Himalayas.",
+      "imageUrl": "https://images.unsplash.com/photo-1617664424443-de4604533b66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0YXdhbmclMjBtb25hc3Rlcnl8ZW58MHx8fHwxNzcwODI4MzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "arunachal monastery"
+    },
+    {
+      "id": "coverage-manipur",
+      "description": "A view of the unique floating islands (phumdis) on Loktak Lake in Manipur.",
+      "imageUrl": "https://images.unsplash.com/photo-1628394444558-b09e91567d2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsb2t0YWslMjBsYWtlfGVufDB8fHx8MTc3MDgyODM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "manipur lake"
+    },
+    {
+      "id": "coverage-meghalaya",
+      "description": "A natural living root bridge in the dense forests of Meghalaya.",
+      "imageUrl": "https://images.unsplash.com/photo-1603984362570-8b01a1c991a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsaXZpbmclMjByb290JTIwYnJpZGdlfGVufDB8fHx8MTc3MDgyODM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meghalaya bridge"
+    },
+    {
+      "id": "coverage-mizoram",
+      "description": "The rolling hills and lush green valleys of Mizoram.",
+      "imageUrl": "https://images.unsplash.com/photo-1619323992284-954c0343468b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtaXpvcmFtJTIwbGFuZHNjYXBlfGVufDB8fHx8MTc3MDgyODM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mizoram landscape"
+    },
+    {
+      "id": "coverage-nagaland",
+      "description": "Naga tribesmen in traditional attire at the Hornbill Festival.",
+      "imageUrl": "https://images.unsplash.com/photo-1542861614-5c08362014cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3JuYmlsbCUyMGZlc3RpdmFsfGVufDB8fHx8MTc3MDgyODM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nagaland festival"
+    },
+    {
+      "id": "coverage-tripura",
+      "description": "The stunning Neermahal water palace amidst Rudrasagar Lake in Tripura.",
+      "imageUrl": "https://images.unsplash.com/photo-1629195460596-735540331032?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuZWVybWFoYWwlMjBwYWxhY2V8ZW58MHx8fHwxNzcwODI4MzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tripura palace"
     },
     {
       "id": "solution-tram",
