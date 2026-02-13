@@ -1,4 +1,4 @@
-import { Mail, Phone, Facebook, Twitter } from "lucide-react";
+import { Mail, Facebook, Twitter } from "lucide-react";
 import Link from "next/link";
 
 const PinterestIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -23,10 +23,8 @@ export default function TopBar() {
             <a href="mailto:nasir@amcommunication.com" className="hover:underline">nasir@amcommunication.com</a>
             <span className="hidden lg:inline">,</span>
             <a href="mailto:info@amcommunication.com" className="hover:underline hidden lg:inline">info@amcommunication.com</a>
-          </div>
-          <div className="flex items-center gap-2">
-            <Phone className="h-4 w-4" />
-            <span>079-48911119</span>
+            <span className="hidden lg:inline">,</span>
+            <a href="mailto:marketing@amcom.co.in" className="hover:underline hidden lg:inline">marketing@amcom.co.in</a>
           </div>
         </div>
       </div>
