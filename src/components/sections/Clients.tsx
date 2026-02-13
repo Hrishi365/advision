@@ -2,14 +2,32 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const clientLogoIds = [
-  "client-logo-1",
-  "client-logo-2",
-  "client-logo-3",
-  "client-logo-4",
-  "client-logo-5",
-  "client-logo-6",
-  "client-logo-7",
-  "client-logo-8",
+  "client-logo-tanishq",
+  "client-logo-ultratech",
+  "client-logo-pnb",
+  "client-logo-cbi",
+  "client-logo-annapurna",
+  "client-logo-nesfb",
+  "client-logo-lic",
+  "client-logo-sin-denim",
+  "client-logo-levis",
+  "client-logo-sbi",
+  "client-logo-mp-jewellers",
+  "client-logo-mankind",
+  "client-logo-rgu",
+  "client-logo-hyundai",
+  "client-logo-resonance",
+  "client-logo-ustm",
+  "client-logo-lg",
+  "client-logo-globaldesi",
+  "client-logo-aakash",
+  "client-logo-honda",
+  "client-logo-videocon",
+  "client-logo-pw",
+  "client-logo-dth",
+  "client-logo-oriplast",
+  "client-logo-astral",
+  "client-logo-prince",
 ];
 
 export default function Clients() {
@@ -26,7 +44,7 @@ export default function Clients() {
             We are proud to have partnered with leading brands across various industries.
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-8 items-center">
           {clientLogos.map((logo) => (
             logo && (
               <div key={logo.id} className="flex justify-center">
