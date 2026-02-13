@@ -32,13 +32,12 @@ export default function Media() {
           {mediaImages.map((media) => (
             media.imageUrl && (
               <Card key={media.id} className="overflow-hidden group">
-                <div className="aspect-w-16 aspect-h-9 overflow-hidden">
+                <div className="aspect-video overflow-hidden relative">
                   <Image
                     src={media.imageUrl}
                     alt={media.description || media.location}
-                    width={600}
-                    height={400}
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
                     data-ai-hint={media.imageHint}
                   />
                 </div>

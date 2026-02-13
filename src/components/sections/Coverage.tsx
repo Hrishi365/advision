@@ -33,13 +33,12 @@ export default function Coverage() {
           {stateImages.map((state) => (
             state.imageUrl && (
               <Card key={state.id} className="overflow-hidden group transition-shadow hover:shadow-lg">
-                <div className="aspect-square overflow-hidden">
+                <div className="aspect-square overflow-hidden relative">
                   <Image
                     src={state.imageUrl}
                     alt={state.description || state.name}
-                    width={400}
-                    height={400}
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
                     data-ai-hint={state.imageHint}
                   />
                 </div>
