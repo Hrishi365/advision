@@ -104,9 +104,9 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     },
     {
       "id": "coverage-tripura",
-      "description": "The magnificent Ujjayanta Palace in Tripura.",
-      "imageUrl": "https://images.unsplash.com/photo-1624696998029-9b936a71f021",
-      "imageHint": "Ujjayanta Palace"
+      "description": "A scenic view of Tripura.",
+      "imageUrl": "/image/tripura.jpg",
+      "imageHint": "Tripura landscape"
     },
     {
       "id": "solution-tram",
