@@ -44,19 +44,18 @@ export default function Clients() {
             We are proud to have partnered with leading brands across various industries.
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-8 items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-8 gap-y-12 items-center">
           {clientLogos.map((logo) => (
             logo && (
-              <div key={logo.id} className="flex justify-center items-center">
-                <div className="relative w-[150px] h-[75px]">
-                  <Image
-                    src={logo.imageUrl}
-                    alt={logo.description || 'Client Logo'}
-                    fill
-                    className="object-contain"
-                    data-ai-hint={logo.imageHint}
-                  />
-                </div>
+              <div key={logo.id} className="flex justify-center items-center h-[75px]">
+                <Image
+                  src={logo.imageUrl}
+                  alt={logo.description || 'Client Logo'}
+                  width={150}
+                  height={75}
+                  className="object-contain w-full h-full"
+                  data-ai-hint={logo.imageHint}
+                />
               </div>
             )
           ))}
