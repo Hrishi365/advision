@@ -86,9 +86,9 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     },
     {
       "id": "coverage-meghalaya",
-      "description": "Natural living root bridges deep in the forests of Meghalaya.",
-      "imageUrl": "https://images.unsplash.com/photo-1591854228794-4a74a029c7d2",
-      "imageHint": "root bridge"
+      "description": "A scenic view of Meghalaya.",
+      "imageUrl": "/image/meghalaya.jpg",
+      "imageHint": "Meghalaya landscape"
     },
     {
       "id": "coverage-mizoram",
