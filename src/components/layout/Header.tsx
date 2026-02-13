@@ -6,6 +6,7 @@ import { Menu, Briefcase, Contact, LayoutGrid, Home, Info, Map, Users } from "lu
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import Logo from "./Logo";
 
 const navItems = [
   { name: "HOME", href: "#home", icon: <Home className="w-4 h-4 mr-2" /> },
@@ -62,9 +63,7 @@ export default function Header() {
       <div className="container flex h-20 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex">
           <Link href="/" className="flex items-center space-x-2">
-            <span className="font-bold whitespace-nowrap text-2xl font-headline">
-              AM Communication
-            </span>
+            <Logo />
           </Link>
         </div>
 
@@ -96,7 +95,7 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <SheetHeader className="border-b pb-4">
                  <SheetTitle className="text-lg font-bold font-headline text-left">
-                  <Link href="/" onClick={() => setIsSheetOpen(false)}>AM Communication</Link>
+                  <Link href="/" onClick={() => setIsSheetOpen(false)}><Logo /></Link>
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col h-full">
