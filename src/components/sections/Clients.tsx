@@ -47,15 +47,16 @@ export default function Clients() {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-8 items-center">
           {clientLogos.map((logo) => (
             logo && (
-              <div key={logo.id} className="flex justify-center">
-                <Image
-                  src={logo.imageUrl}
-                  alt={logo.description || 'Client Logo'}
-                  width={150}
-                  height={75}
-                  className="object-contain"
-                  data-ai-hint={logo.imageHint}
-                />
+              <div key={logo.id} className="flex justify-center items-center">
+                <div className="relative w-[150px] h-[75px]">
+                  <Image
+                    src={logo.imageUrl}
+                    alt={logo.description || 'Client Logo'}
+                    fill
+                    className="object-contain"
+                    data-ai-hint={logo.imageHint}
+                  />
+                </div>
               </div>
             )
           ))}
