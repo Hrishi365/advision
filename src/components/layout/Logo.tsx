@@ -6,8 +6,8 @@ const Logo = () => {
     <Image
       src="/image/am1.PNG"
       alt="AM Communication Logo"
-      width={150}
-      height={60}
+      width={120}
+      height={48}
       priority
       className="object-contain"
     />
