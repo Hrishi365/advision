@@ -155,10 +155,6 @@ export default function Solutions() {
                   <p className="text-muted-foreground text-base">
                     {activeSolution.content.description}
                   </p>
-                  <button className="flex items-center font-semibold text-primary hover:underline">
-                    Read More
-                    <ChevronRight className="w-4 h-4 ml-1" />
-                  </button>
                 </div>
               </div>
             </div>
