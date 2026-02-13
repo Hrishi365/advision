@@ -80,9 +80,9 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     },
     {
       "id": "coverage-manipur",
-      "description": "Unique floating islands on Loktak Lake, Manipur.",
-      "imageUrl": "https://images.unsplash.com/photo-1620766133814-419a4a75389b",
-      "imageHint": "Loktak Lake"
+      "description": "A scenic view of Manipur.",
+      "imageUrl": "/image/manipur.jpg",
+      "imageHint": "Manipur landscape"
     },
     {
       "id": "coverage-meghalaya",
