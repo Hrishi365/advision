@@ -53,10 +53,10 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none">
         <div className="text-center text-white space-y-4 px-4">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline opacity-0 animate-fade-in-down">
-            Reach Millions, One Billboard at a Time.
+            Reach Millions, One Media.
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up">
-            India's premier outdoor advertising agency, turning your vision into a landmark.
+            Turning Vision into Your Landmark
           </p>
         </div>
       </div>
