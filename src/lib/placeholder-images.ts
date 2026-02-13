@@ -68,44 +68,44 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   },
     {
       "id": "coverage-assam",
-      "description": "Lush green tea gardens in Assam.",
-      "imageUrl": "https://images.unsplash.com/photo-1594225139502-d12134542283",
-      "imageHint": "Assam tea garden"
+      "description": "A one-horned rhinoceros in Assam.",
+      "imageUrl": "/image/rhino.jpg",
+      "imageHint": "rhino assam"
     },
     {
       "id": "coverage-arunachal",
       "description": "The serene and majestic Tawang Monastery in Arunachal Pradesh.",
-      "imageUrl": "https://images.unsplash.com/photo-1617664424443-de4604533b66",
+      "imageUrl": "https://images.unsplash.com/photo-1628283364233-a3d530ea3f30",
       "imageHint": "Tawang Monastery"
     },
     {
       "id": "coverage-manipur",
       "description": "Unique floating islands on Loktak Lake, Manipur.",
-      "imageUrl": "https://images.unsplash.com/photo-1628394444558-b09e91567d2c",
+      "imageUrl": "https://images.unsplash.com/photo-1620766133814-419a4a75389b",
       "imageHint": "Loktak Lake"
     },
     {
       "id": "coverage-meghalaya",
       "description": "Natural living root bridges deep in the forests of Meghalaya.",
-      "imageUrl": "https://images.unsplash.com/photo-1603984362570-8b01a1c991a5",
+      "imageUrl": "https://images.unsplash.com/photo-1591854228794-4a74a029c7d2",
       "imageHint": "root bridge"
     },
     {
       "id": "coverage-mizoram",
       "description": "Lush green rolling hills of Mizoram.",
-      "imageUrl": "https://images.unsplash.com/photo-1619323992284-954c0343468b",
+      "imageUrl": "https://images.unsplash.com/photo-1617013351988-a6d1c7989a55",
       "imageHint": "Mizoram landscape"
     },
     {
       "id": "coverage-nagaland",
       "description": "Colorful celebrations at the Hornbill Festival in Nagaland.",
-      "imageUrl": "https://images.unsplash.com/photo-1542861614-5c08362014cc",
+      "imageUrl": "https://images.unsplash.com/photo-1605336332194-0137785c4046",
       "imageHint": "Hornbill Festival"
     },
     {
       "id": "coverage-tripura",
       "description": "The magnificent Ujjayanta Palace in Tripura.",
-      "imageUrl": "https://images.unsplash.com/photo-1629195460596-735540331032",
+      "imageUrl": "https://images.unsplash.com/photo-1624696998029-9b936a71f021",
       "imageHint": "Ujjayanta Palace"
     },
     {
