@@ -48,10 +48,10 @@ export default function Coverage() {
   }));
 
   return (
-    <section id="coverage" ref={sectionRef} className="py-16 sm:py-24 bg-secondary">
+    <section id="coverage" ref={sectionRef} className="py-20 sm:py-24 bg-secondary">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className={cn("text-center mb-12 transition-opacity duration-700", isVisible ? "opacity-100" : "opacity-0")}>
-          <h2 className="text-4xl font-bold tracking-tight font-headline text-primary">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
             Our Coverage in North East India
           </h2>
           <p className="mt-4 text-base text-muted-foreground max-w-2xl mx-auto">
@@ -64,7 +64,7 @@ export default function Coverage() {
               <div
                 key={state.id}
                 className={cn(
-                  "relative group rounded-2xl overflow-hidden shadow-md h-[280px] transform transition-all duration-500 ease-out hover:shadow-xl hover:-translate-y-1.5",
+                  "relative group rounded-2xl overflow-hidden shadow-md h-[280px] transform transition-all duration-300 ease-out hover:shadow-xl hover:-translate-y-1.5",
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                 )}
                 style={{ transitionDelay: `${index * 100}ms` }}
