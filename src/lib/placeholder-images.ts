@@ -109,6 +109,12 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
       "imageHint": "Tripura landscape"
     },
     {
+      "id": "coverage-sikkim",
+      "description": "A scenic view of Sikkim.",
+      "imageUrl": "https://source.unsplash.com/featured/?Sikkim,mountains",
+      "imageHint": "Sikkim mountains"
+    },
+    {
       "id": "solution-tram",
       "description": "An advertisement on the side of a city tram.",
       "imageUrl": "https://images.unsplash.com/photo-1570126352937-2349bf41a153",

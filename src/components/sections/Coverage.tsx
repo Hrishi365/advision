@@ -13,6 +13,7 @@ const northEastStates = [
   { id: "coverage-mizoram", name: "Mizoram" },
   { id: "coverage-nagaland", name: "Nagaland" },
   { id: "coverage-tripura", name: "Tripura" },
+  { id: "coverage-sikkim", name: "Sikkim" },
 ];
 
 export default function Coverage() {
@@ -54,7 +55,7 @@ export default function Coverage() {
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
             Our Coverage in North East India
           </h2>
-          <p className="mt-4 text-base text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
             We have a strong presence across the seven sister states, offering unique advertising opportunities.
           </p>
         </div>
@@ -64,7 +65,7 @@ export default function Coverage() {
               <div
                 key={state.id}
                 className={cn(
-                  "relative group rounded-2xl overflow-hidden shadow-md h-[280px] transform transition-all duration-300 ease-out hover:shadow-xl hover:-translate-y-1.5",
+                  "relative group rounded-2xl overflow-hidden shadow-lg h-[280px] transform transition-all duration-300 ease-out hover:shadow-2xl hover:-translate-y-1.5",
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                 )}
                 style={{ transitionDelay: `${index * 100}ms` }}
@@ -79,7 +80,7 @@ export default function Coverage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-4">
-                  <h3 className="font-bold text-white text-2xl">{state.name}</h3>
+                  <h3 className="font-bold text-white text-3xl">{state.name}</h3>
                 </div>
               </div>
             )
