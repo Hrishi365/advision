@@ -51,7 +51,7 @@ export default function Coverage() {
     <section id="coverage" ref={sectionRef} className="py-16 sm:py-24 bg-secondary">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className={cn("text-center mb-12 transition-opacity duration-700", isVisible ? "opacity-100" : "opacity-0")}>
-          <h2 className="text-4xl font-bold tracking-tight font-headline" style={{ color: '#1e3a8a' }}>
+          <h2 className="text-4xl font-bold tracking-tight font-headline text-primary">
             Our Coverage in North East India
           </h2>
           <p className="mt-4 text-base text-muted-foreground max-w-2xl mx-auto">
