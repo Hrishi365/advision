@@ -1,3 +1,4 @@
+
 export type ImagePlaceholder = {
   id: string;
   description: string;
@@ -111,7 +112,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     {
       "id": "coverage-sikkim",
       "description": "A scenic view of Sikkim.",
-      "imageUrl": "https://source.unsplash.com/featured/?Sikkim,mountains",
+      "imageUrl": "/image/sk.jpg",
       "imageHint": "Sikkim mountains"
     },
     {
