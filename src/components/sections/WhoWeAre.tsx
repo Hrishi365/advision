@@ -6,7 +6,7 @@ export default function WhoWeAre() {
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
             Who We Are
           </h2>
-          <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground">
+          <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground text-justify">
             AM Communication , have established presence 15 years ago
             having dedicated team of experienced professionals, who has
             extensive experience in the field of advertising, marketing,

@@ -15,10 +15,10 @@ export default function About() {
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
               Your Vision, Amplified Outdoors
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-muted-foreground text-justify">
               With over 15 years of experience in the out-of-home advertising industry, AM Communication has established itself as a leader in creating high-impact amongst its clients, vendors, suppliers, Govts. backed by professional outdoor service using the latest technology to give the best edge in the marketplace.
             </p>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-muted-foreground text-justify">
               Our mission is to deliver measurable results and exceptional service, ensuring your message reaches the right people at the right time. We believe in building lasting partnerships with our clients, suppliers, landlords and the Govt. based on trust and transparency, to reach for excellence to give back to society more than we take from it.
             </p>
           </div>
