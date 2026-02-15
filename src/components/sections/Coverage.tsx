@@ -78,10 +78,22 @@ export default function Coverage() {
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                   data-ai-hint={state.imageHint}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/70 transition-colors duration-300" />
+                
+                <div className="absolute bottom-0 left-0 p-4 transition-opacity duration-300 group-hover:opacity-0">
                   <h3 className="font-bold text-white text-3xl">{state.name}</h3>
                 </div>
+
+                {state.cities && state.cities.length > 0 && (
+                  <div className="absolute inset-0 p-4 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <h4 className="text-xl font-bold text-white mb-2 underline">Cities We Cover</h4>
+                    <ul className="text-white/90 text-center space-y-1">
+                      {state.cities.map(city => (
+                        <li key={city} className="text-lg">{city}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             )
           ))}

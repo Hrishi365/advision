@@ -4,6 +4,7 @@ export type ImagePlaceholder = {
   description: string;
   imageUrl: string;
   imageHint: string;
+  cities?: string[];
 };
 
 export const PlaceHolderImages: ImagePlaceholder[] = [
@@ -71,49 +72,57 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
       "id": "coverage-assam",
       "description": "A one-horned rhinoceros in Assam.",
       "imageUrl": "/image/rhino.jpg",
-      "imageHint": "rhino assam"
+      "imageHint": "rhino assam",
+      "cities": ["Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Tinsukia"]
     },
     {
       "id": "coverage-arunachal",
       "description": "A scenic view of Arunachal Pradesh.",
       "imageUrl": "/image/ap.jpg",
-      "imageHint": "Arunachal Pradesh"
+      "imageHint": "Arunachal Pradesh",
+      "cities": ["Itanagar", "Tawang", "Ziro", "Pasighat"]
     },
     {
       "id": "coverage-manipur",
       "description": "A scenic view of Manipur.",
       "imageUrl": "/image/manipur.jpg",
-      "imageHint": "Manipur landscape"
+      "imageHint": "Manipur landscape",
+      "cities": ["Imphal", "Churachandpur", "Thoubal"]
     },
     {
       "id": "coverage-meghalaya",
       "description": "A scenic view of Meghalaya.",
       "imageUrl": "/image/meghalaya.jpg",
-      "imageHint": "Meghalaya landscape"
+      "imageHint": "Meghalaya landscape",
+      "cities": ["Shillong", "Tura", "Jowai"]
     },
     {
       "id": "coverage-mizoram",
       "description": "A scenic view of Mizoram.",
       "imageUrl": "/image/Mizoram.webp",
-      "imageHint": "Mizoram landscape"
+      "imageHint": "Mizoram landscape",
+      "cities": ["Aizawl", "Lunglei", "Champhai"]
     },
     {
       "id": "coverage-nagaland",
       "description": "A scenic view of Nagaland.",
       "imageUrl": "/image/Nagaland.jpg",
-      "imageHint": "Nagaland landscape"
+      "imageHint": "Nagaland landscape",
+      "cities": ["Kohima", "Dimapur", "Mokokchung"]
     },
     {
       "id": "coverage-tripura",
       "description": "A scenic view of Tripura.",
       "imageUrl": "/image/tripura.jpg",
-      "imageHint": "Tripura landscape"
+      "imageHint": "Tripura landscape",
+      "cities": ["Agartala", "Udaipur", "Dharmanagar"]
     },
     {
       "id": "coverage-sikkim",
       "description": "A scenic view of Sikkim.",
       "imageUrl": "/image/sk.jpg",
-      "imageHint": "Sikkim mountains"
+      "imageHint": "Sikkim mountains",
+      "cities": ["Gangtok", "Pelling", "Namchi"]
     },
     {
       "id": "solution-tram",
