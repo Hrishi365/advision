@@ -84,7 +84,7 @@ export default function Contact() {
               </div>
               <div>
                 <h3 className="text-xl font-semibold font-headline">Email Us</h3>
-                <p className="text-muted-foreground">contact@amcommunication.com</p>
+                <p className="text-muted-foreground">marketing@amcom.co.in</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
@@ -93,11 +93,11 @@ export default function Contact() {
               </div>
               <div>
                 <h3 className="text-xl font-semibold font-headline">Call Us</h3>
-                <p className="text-muted-foreground">+91 22 1234 5678</p>
+                <p className="text-muted-foreground">98644-26061</p>
               </div>
             </div>
             <Button asChild className="w-full sm:w-auto" variant="outline">
-              <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/919864426061" target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="mr-2 h-5 w-5" />
                 Chat on WhatsApp
               </a>
