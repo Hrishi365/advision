@@ -68,101 +68,119 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     "imageUrl": "https://images.unsplash.com/photo-1759689843207-e193168bf0c7",
     "imageHint": "street advertising"
   },
-    {
-      "id": "coverage-assam",
-      "description": "A one-horned rhinoceros in Assam.",
-      "imageUrl": "/image/rhino.jpg",
-      "imageHint": "rhino assam",
-      "cities": [
-        "Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Tinsukia", 
-        "Tezpur", "Nagaon", "Bongaigaon", "Dhubri", "Kokrajhar", 
-        "Goalpara", "Mangaldoi", "Udalguri", "Barpeta", "Nalbari", 
-        "Karbi Anglong", "Dima Hasao"
-      ]
-    },
-    {
-      "id": "coverage-arunachal",
-      "description": "A scenic view of Arunachal Pradesh.",
-      "imageUrl": "/image/ap.jpg",
-      "imageHint": "Arunachal Pradesh",
-      "cities": ["Itanagar", "Banderdewa", "Naharlagun", "Ziro", "Pasighat"]
-    },
-    {
-      "id": "coverage-manipur",
-      "description": "A scenic view of Manipur.",
-      "imageUrl": "/image/manipur.jpg",
-      "imageHint": "Manipur landscape",
-      "cities": ["Imphal", "Churachandpur", "Thoubal"]
-    },
-    {
-      "id": "coverage-meghalaya",
-      "description": "A scenic view of Meghalaya.",
-      "imageUrl": "/image/meghalaya.jpg",
-      "imageHint": "Meghalaya landscape",
-      "cities": ["Shillong", "Tura", "Jowai"]
-    },
-    {
-      "id": "coverage-mizoram",
-      "description": "A scenic view of Mizoram.",
-      "imageUrl": "/image/Mizoram.webp",
-      "imageHint": "Mizoram landscape",
-      "cities": ["Aizawl", "Lunglei", "Champhai"]
-    },
-    {
-      "id": "coverage-nagaland",
-      "description": "A scenic view of Nagaland.",
-      "imageUrl": "/image/Nagaland.jpg",
-      "imageHint": "Nagaland landscape",
-      "cities": ["Kohima", "Dimapur", "Mokokchung"]
-    },
-    {
-      "id": "coverage-tripura",
-      "description": "A scenic view of Tripura.",
-      "imageUrl": "/image/tripura.jpg",
-      "imageHint": "Tripura landscape",
-      "cities": ["Agartala", "Udaipur", "Dharmanagar"]
-    },
-    {
-      "id": "coverage-sikkim",
-      "description": "A scenic view of Sikkim.",
-      "imageUrl": "/image/sk.jpg",
-      "imageHint": "Sikkim mountains",
-      "cities": ["Gangtok", "Pelling", "Namchi"]
-    },
-    {
-      "id": "solution-tram",
-      "description": "An advertisement on the side of a city tram.",
-      "imageUrl": "https://images.unsplash.com/photo-1570126352937-2349bf41a153",
-      "imageHint": "tram advertising"
-    },
-    {
-      "id": "solution-hoarding",
-      "description": "A large billboard on a busy city street.",
-      "imageUrl": "https://images.unsplash.com/photo-1637461281423-c707dfd12178",
-      "imageHint": "billboard city"
-    },
-    {
-      "id": "solution-bus-shelter",
-      "description": "An advertisement at a bus shelter on a city street.",
-      "imageUrl": "https://images.unsplash.com/photo-1599818496411-1372e9455920",
-      "imageHint": "bus shelter ad"
-    },
-    {
-      "id": "solution-bus",
-      "description": "A city bus with an advertisement on its side.",
-      "imageUrl": "https://images.unsplash.com/photo-1763525398085-1a8f99182768",
-      "imageHint": "bus advertising"
-    },
-    {
-      "id": "solution-wall-painting",
-      "description": "A large mural painted on the side of a building for advertising.",
-      "imageUrl": "https://images.unsplash.com/photo-160751376974-3c4c7b8a8b8f",
-      "imageHint": "mural advertising"
-    },
-    {
-      "id": "solution-auto-rickshaw",
-      "description": "An auto rickshaw with an advertisement on the back.",
-      "imageUrl": "https://images.unsplash.com/photo-1618524687552-3d8dbe706c48",
-      "imageHint": "auto rickshaw ad"
-    }
+  {
+    "id": "coverage-assam",
+    "description": "A one-horned rhinoceros in Assam.",
+    "imageUrl": "/image/rhino.jpg",
+    "imageHint": "rhino assam",
+    "cities": [
+      "Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Tinsukia", 
+      "Tezpur", "Nagaon", "Bongaigaon", "Dhubri", "Kokrajhar", 
+      "Goalpara", "Mangaldoi", "Udalguri", "Barpeta", "Nalbari", 
+      "Karbi Anglong", "Dima Hasao"
+    ]
+  },
+  {
+    "id": "coverage-arunachal",
+    "description": "A scenic view of Arunachal Pradesh.",
+    "imageUrl": "/image/ap.jpg",
+    "imageHint": "Arunachal Pradesh",
+    "cities": ["Itanagar", "Banderdewa", "Naharlagun", "Ziro", "Pasighat"]
+  },
+  {
+    "id": "coverage-manipur",
+    "description": "A scenic view of Manipur.",
+    "imageUrl": "/image/manipur.jpg",
+    "imageHint": "Manipur landscape",
+    "cities": ["Imphal", "Churachandpur", "Thoubal"]
+  },
+  {
+    "id": "coverage-meghalaya",
+    "description": "A scenic view of Meghalaya.",
+    "imageUrl": "/image/meghalaya.jpg",
+    "imageHint": "Meghalaya landscape",
+    "cities": ["Shillong", "Tura", "Jowai"]
+  },
+  {
+    "id": "coverage-mizoram",
+    "description": "A scenic view of Mizoram.",
+    "imageUrl": "/image/Mizoram.webp",
+    "imageHint": "Mizoram landscape",
+    "cities": ["Aizawl", "Lunglei", "Champhai"]
+  },
+  {
+    "id": "coverage-nagaland",
+    "description": "A scenic view of Nagaland.",
+    "imageUrl": "/image/Nagaland.jpg",
+    "imageHint": "Nagaland landscape",
+    "cities": ["Kohima", "Dimapur", "Mokokchung"]
+  },
+  {
+    "id": "coverage-tripura",
+    "description": "A scenic view of Tripura.",
+    "imageUrl": "/image/tripura.jpg",
+    "imageHint": "Tripura landscape",
+    "cities": ["Agartala", "Udaipur", "Dharmanagar"]
+  },
+  {
+    "id": "coverage-sikkim",
+    "description": "A scenic view of Sikkim.",
+    "imageUrl": "/image/sk.jpg",
+    "imageHint": "Sikkim mountains",
+    "cities": ["Gangtok", "Pelling", "Namchi"]
+  },
+  {
+    "id": "solution-hoarding",
+    "description": "A large billboard on a busy city street.",
+    "imageUrl": "https://images.unsplash.com/photo-1637461281423-c707dfd12178",
+    "imageHint": "billboard city"
+  },
+  {
+    "id": "solution-unipole",
+    "description": "A tall unipole billboard on a highway.",
+    "imageUrl": "https://images.unsplash.com/photo-1626014303757-6ec6a385594d",
+    "imageHint": "unipole billboard"
+  },
+  {
+    "id": "solution-bus-shelter",
+    "description": "An advertisement at a bus shelter on a city street.",
+    "imageUrl": "https://images.unsplash.com/photo-1599818496411-1372e9455920",
+    "imageHint": "bus shelter ad"
+  },
+  {
+    "id": "solution-pole-kiosk",
+    "description": "Advertising kiosks on street lamp poles.",
+    "imageUrl": "https://images.unsplash.com/photo-1541535881962-3bb380b08458",
+    "imageHint": "pole kiosk"
+  },
+  {
+    "id": "solution-bus",
+    "description": "A city bus with an advertisement on its side.",
+    "imageUrl": "https://images.unsplash.com/photo-1763525398085-1a8f99182768",
+    "imageHint": "bus advertising"
+  },
+  {
+    "id": "solution-mall",
+    "description": "Advertising displays inside a modern shopping mall.",
+    "imageUrl": "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5",
+    "imageHint": "mall advertising"
+  },
+  {
+    "id": "solution-led",
+    "description": "A bright LED digital screen advertising in a city center.",
+    "imageUrl": "https://images.unsplash.com/photo-1582139329536-e7284fece509",
+    "imageHint": "led advertising"
+  },
+  {
+    "id": "solution-wall-painting",
+    "description": "A large mural painted on the side of a building for advertising.",
+    "imageUrl": "https://images.unsplash.com/photo-160751376974-3c4c7b8a8b8f",
+    "imageHint": "mural advertising"
+  },
+  {
+    "id": "solution-retail",
+    "description": "A retail promotion setup in a store.",
+    "imageUrl": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
+    "imageHint": "retail promotion"
+  }
 ];

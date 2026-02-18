@@ -165,16 +165,16 @@
       ]
     },
     {
-      "id": "solution-tram",
-      "description": "An advertisement on the side of a city tram.",
-      "imageUrl": "https://images.unsplash.com/photo-1570126352937-2349bf41a153",
-      "imageHint": "tram advertising"
-    },
-    {
       "id": "solution-hoarding",
       "description": "A large billboard on a busy city street.",
       "imageUrl": "https://images.unsplash.com/photo-1637461281423-c707dfd12178",
       "imageHint": "billboard city"
+    },
+    {
+      "id": "solution-unipole",
+      "description": "A tall unipole billboard on a highway.",
+      "imageUrl": "https://images.unsplash.com/photo-1626014303757-6ec6a385594d",
+      "imageHint": "unipole billboard"
     },
     {
       "id": "solution-bus-shelter",
@@ -183,10 +183,28 @@
       "imageHint": "bus shelter ad"
     },
     {
+      "id": "solution-pole-kiosk",
+      "description": "Advertising kiosks on street lamp poles.",
+      "imageUrl": "https://images.unsplash.com/photo-1541535881962-3bb380b08458",
+      "imageHint": "pole kiosk"
+    },
+    {
       "id": "solution-bus",
       "description": "A city bus with an advertisement on its side.",
       "imageUrl": "https://images.unsplash.com/photo-1763525398085-1a8f99182768",
       "imageHint": "bus advertising"
+    },
+    {
+      "id": "solution-mall",
+      "description": "Advertising displays inside a modern shopping mall.",
+      "imageUrl": "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5",
+      "imageHint": "mall advertising"
+    },
+    {
+      "id": "solution-led",
+      "description": "A bright LED digital screen advertising in a city center.",
+      "imageUrl": "https://images.unsplash.com/photo-1582139329536-e7284fece509",
+      "imageHint": "led advertising"
     },
     {
       "id": "solution-wall-painting",
@@ -195,10 +213,10 @@
       "imageHint": "mural advertising"
     },
     {
-      "id": "solution-auto-rickshaw",
-      "description": "An auto rickshaw with an advertisement on the back.",
-      "imageUrl": "https://images.unsplash.com/photo-1618524687552-3d8dbe706c48",
-      "imageHint": "auto rickshaw ad"
+      "id": "solution-retail",
+      "description": "A retail promotion setup in a store.",
+      "imageUrl": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
+      "imageHint": "retail promotion"
     }
   ]
 }
