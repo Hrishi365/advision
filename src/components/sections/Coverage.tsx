@@ -1,9 +1,11 @@
+
 "use client";
 
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useState, useEffect, useRef } from 'react';
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const northEastStates = [
   { id: "coverage-assam", name: "Assam" },
@@ -52,7 +54,7 @@ export default function Coverage() {
     <section id="coverage" ref={sectionRef} className="py-20 sm:py-24 bg-secondary">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className={cn("text-center mb-12 transition-opacity duration-700", isVisible ? "opacity-100" : "opacity-0")}>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
             Our Coverage in North East India
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -85,13 +87,15 @@ export default function Coverage() {
                 </div>
 
                 {state.cities && state.cities.length > 0 && (
-                  <div className="absolute inset-0 p-4 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute inset-0 p-4 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/60">
                     <h4 className="text-xl font-bold text-white mb-2 underline">Cities We Cover</h4>
-                    <ul className="text-white/90 text-center space-y-1">
-                      {state.cities.map(city => (
-                        <li key={city} className="text-lg">{city}</li>
-                      ))}
-                    </ul>
+                    <ScrollArea className="h-[180px] w-full">
+                      <ul className="text-white/90 text-center space-y-1 p-2">
+                        {state.cities.map(city => (
+                          <li key={city} className="text-base">{city}</li>
+                        ))}
+                      </ul>
+                    </ScrollArea>
                   </div>
                 )}
               </div>

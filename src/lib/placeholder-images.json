@@ -62,45 +62,107 @@
     },
     {
       "id": "coverage-assam",
-      "description": "Lush green tea gardens in Assam.",
-      "imageUrl": "https://images.unsplash.com/photo-1580227220392-a5265b402c4a",
-      "imageHint": "Assam tea garden"
+      "description": "A one-horned rhinoceros in Assam.",
+      "imageUrl": "/image/rhino.jpg",
+      "imageHint": "rhino assam",
+      "cities": [
+        "Guwahati",
+        "Dibrugarh",
+        "Silchar",
+        "Jorhat",
+        "Tinsukia",
+        "Tezpur",
+        "Nagaon",
+        "Bongaigaon",
+        "Dhubri",
+        "Kokrajhar",
+        "Goalpara",
+        "Mangaldoi",
+        "Udalguri",
+        "Barpeta",
+        "Nalbari",
+        "Karbi Anglong",
+        "Dima Hasao"
+      ]
     },
     {
       "id": "coverage-arunachal",
-      "description": "The serene and majestic Tawang Monastery in Arunachal Pradesh.",
-      "imageUrl": "https://images.unsplash.com/photo-1628283364233-a3d530ea3f30",
-      "imageHint": "Tawang Monastery"
+      "description": "A scenic view of Arunachal Pradesh.",
+      "imageUrl": "/image/ap.jpg",
+      "imageHint": "Arunachal Pradesh",
+      "cities": [
+        "Itanagar",
+        "Banderdewa",
+        "Naharlagun",
+        "Ziro",
+        "Pasighat"
+      ]
     },
     {
       "id": "coverage-manipur",
-      "description": "Unique floating islands on Loktak Lake, Manipur.",
-      "imageUrl": "https://images.unsplash.com/photo-1620766133814-419a4a75389b",
-      "imageHint": "Loktak Lake"
+      "description": "A scenic view of Manipur.",
+      "imageUrl": "/image/manipur.jpg",
+      "imageHint": "Manipur landscape",
+      "cities": [
+        "Imphal",
+        "Churachandpur",
+        "Thoubal"
+      ]
     },
     {
       "id": "coverage-meghalaya",
-      "description": "Natural living root bridges deep in the forests of Meghalaya.",
-      "imageUrl": "https://images.unsplash.com/photo-1591854228794-4a74a029c7d2",
-      "imageHint": "root bridge"
+      "description": "A scenic view of Meghalaya.",
+      "imageUrl": "/image/meghalaya.jpg",
+      "imageHint": "Meghalaya landscape",
+      "cities": [
+        "Shillong",
+        "Tura",
+        "Jowai"
+      ]
     },
     {
       "id": "coverage-mizoram",
-      "description": "Lush green rolling hills of Mizoram.",
-      "imageUrl": "https://images.unsplash.com/photo-1617013351988-a6d1c7989a55",
-      "imageHint": "Mizoram landscape"
+      "description": "A scenic view of Mizoram.",
+      "imageUrl": "/image/Mizoram.webp",
+      "imageHint": "Mizoram landscape",
+      "cities": [
+        "Aizawl",
+        "Lunglei",
+        "Champhai"
+      ]
     },
     {
       "id": "coverage-nagaland",
-      "description": "Colorful celebrations at the Hornbill Festival in Nagaland.",
-      "imageUrl": "https://images.unsplash.com/photo-1605336332194-0137785c4046",
-      "imageHint": "Hornbill Festival"
+      "description": "A scenic view of Nagaland.",
+      "imageUrl": "/image/Nagaland.jpg",
+      "imageHint": "Nagaland landscape",
+      "cities": [
+        "Kohima",
+        "Dimapur",
+        "Mokokchung"
+      ]
     },
     {
       "id": "coverage-tripura",
-      "description": "The magnificent Ujjayanta Palace in Tripura.",
-      "imageUrl": "https://images.unsplash.com/photo-1624696998029-9b936a71f021",
-      "imageHint": "Ujjayanta Palace"
+      "description": "A scenic view of Tripura.",
+      "imageUrl": "/image/tripura.jpg",
+      "imageHint": "Tripura landscape",
+      "cities": [
+        "Agartala",
+        "Udaipur",
+        "Dharmanagar"
+      ]
+    },
+    {
+      "id": "coverage-sikkim",
+      "description": "A scenic view of Sikkim.",
+      "imageUrl": "/image/sk.jpg",
+      "imageHint": "Sikkim mountains",
+      "cities": [
+        "Gangtok",
+        "Pelling",
+        "Namchi"
+      ]
     },
     {
       "id": "solution-tram",

@@ -73,14 +73,19 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
       "description": "A one-horned rhinoceros in Assam.",
       "imageUrl": "/image/rhino.jpg",
       "imageHint": "rhino assam",
-      "cities": ["Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Tinsukia"]
+      "cities": [
+        "Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Tinsukia", 
+        "Tezpur", "Nagaon", "Bongaigaon", "Dhubri", "Kokrajhar", 
+        "Goalpara", "Mangaldoi", "Udalguri", "Barpeta", "Nalbari", 
+        "Karbi Anglong", "Dima Hasao"
+      ]
     },
     {
       "id": "coverage-arunachal",
       "description": "A scenic view of Arunachal Pradesh.",
       "imageUrl": "/image/ap.jpg",
       "imageHint": "Arunachal Pradesh",
-      "cities": ["Itanagar", "Tawang", "Ziro", "Pasighat"]
+      "cities": ["Itanagar", "Banderdewa", "Naharlagun", "Ziro", "Pasighat"]
     },
     {
       "id": "coverage-manipur",
