@@ -131,7 +131,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "solution-hoarding",
     "description": "A large billboard on a busy city street.",
-    "imageUrl": "https://images.unsplash.com/photo-1637461281423-c707dfd12178",
+    "imageUrl": "/amcom/bilboard.JPG",
     "imageHint": "billboard city"
   },
   {
