@@ -155,7 +155,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "solution-bus",
     "description": "A city bus with an advertisement on its side.",
-    "imageUrl": "https://images.unsplash.com/photo-1763525398085-1a8f99182768",
+    "imageUrl": "/amcom/auto.jpeg",
     "imageHint": "bus advertising"
   },
   {
