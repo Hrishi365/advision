@@ -179,7 +179,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "solution-retail",
     "description": "A retail promotion setup in a store.",
-    "imageUrl": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
+    "imageUrl": "/amcom/retail.jpeg",
     "imageHint": "retail promotion"
   }
 ];
