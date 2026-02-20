@@ -49,6 +49,11 @@ export default function Media() {
             </Card>
           ))}
         </div>
+        <div className="mt-12 text-center">
+          <p className="text-xl font-medium text-muted-foreground animate-pulse">
+            ...and many more prime locations across all 7 sister states!
+          </p>
+        </div>
       </div>
     </section>
   );
