@@ -167,7 +167,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "solution-led",
     "description": "A bright LED digital screen advertising in a city center.",
-    "imageUrl": "https://images.unsplash.com/photo-1582139329536-e7284fece509",
+    "imageUrl": "/amcom/led.JPG",
     "imageHint": "led advertising"
   },
   {
