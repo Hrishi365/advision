@@ -12,10 +12,15 @@ const mediaLocations = [
 ];
 
 export default function Media() {
-  const mediaImages = mediaLocations.map(loc => ({
-    ...loc,
-    ...PlaceHolderImages.find(img => img.id === loc.id)
-  }));
+  const mediaImages = mediaLocations.map(loc => {
+    const found = PlaceHolderImages.find(img => img.id === loc.id);
+    return {
+      ...loc,
+      imageUrl: found?.imageUrl || "https://picsum.photos/seed/media/600/400",
+      description: found?.description || loc.location,
+      imageHint: found?.imageHint || "outdoor advertising"
+    };
+  });
 
   return (
     <section id="media" className="py-16 sm:py-24 bg-card">
@@ -30,22 +35,21 @@ export default function Media() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {mediaImages.map((media) => (
-            media.imageUrl && (
-              <Card key={media.id} className="overflow-hidden group">
-                <div className="aspect-video overflow-hidden relative">
-                  <Image
-                    src={media.imageUrl}
-                    alt={media.description || media.location}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    data-ai-hint={media.imageHint}
-                  />
-                </div>
-                <CardContent className="p-4">
-                  <h3 className="font-bold font-headline">{media.location}</h3>
-                </CardContent>
-              </Card>
-            )
+            <Card key={media.id} className="overflow-hidden group">
+              <div className="aspect-video overflow-hidden relative bg-muted">
+                <Image
+                  src={media.imageUrl}
+                  alt={media.description}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  data-ai-hint={media.imageHint}
+                />
+              </div>
+              <CardContent className="p-4">
+                <h3 className="font-bold font-headline text-accent">{media.location}</h3>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>
