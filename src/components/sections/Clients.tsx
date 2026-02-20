@@ -50,6 +50,11 @@ export default function Clients() {
             </div>
           ))}
         </div>
+        <div className="mt-16 text-center">
+          <p className="text-xl font-medium text-muted-foreground animate-pulse">
+            ...and many more clients across diverse industries!
+          </p>
+        </div>
       </div>
     </section>
   );
