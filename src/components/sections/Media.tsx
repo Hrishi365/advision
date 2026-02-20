@@ -51,7 +51,7 @@ export default function Media() {
         </div>
         <div className="mt-12 text-center">
           <p className="text-xl font-medium text-muted-foreground animate-pulse">
-            ...and many more prime locations across all 7 sister states!
+            ...and many more prime locations across all north east states!
           </p>
         </div>
       </div>

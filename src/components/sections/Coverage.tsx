@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -58,7 +57,7 @@ export default function Coverage() {
             Our Coverage in North East India
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We have a strong presence across the seven sister states, offering unique advertising opportunities.
+            We have a strong presence across all north east states, offering unique advertising opportunities.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
