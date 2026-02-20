@@ -173,7 +173,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "solution-wall-painting",
     "description": "A large mural painted on the side of a building for advertising.",
-    "imageUrl": "https://images.unsplash.com/photo-160751376974-3c4c7b8a8b8f",
+    "imageUrl": "/amcom/wall.jpg",
     "imageHint": "mural advertising"
   },
   {
