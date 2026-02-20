@@ -149,7 +149,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "solution-pole-kiosk",
     "description": "Advertising kiosks on street lamp poles.",
-    "imageUrl": "https://images.unsplash.com/photo-1541535881962-3bb380b08458",
+    "imageUrl": "/amcom/pole.jpg",
     "imageHint": "pole kiosk"
   },
   {
