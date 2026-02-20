@@ -27,37 +27,37 @@
     {
       "id": "media-site-1",
       "description": "A billboard in a prime urban location.",
-      "imageUrl": "https://images.unsplash.com/photo-1708674282655-3637d492dc74",
+      "imageUrl": "/amcom/1.jpg",
       "imageHint": "billboard highway"
     },
     {
       "id": "media-site-2",
       "description": "Advertising space on a public bus.",
-      "imageUrl": "https://images.unsplash.com/photo-1763525398085-1a8f99182768",
+      "imageUrl": "/amcom/2.jpg",
       "imageHint": "bus advertising"
     },
     {
       "id": "media-site-3",
       "description": "A large hoarding overlooking a commercial area.",
-      "imageUrl": "https://images.unsplash.com/photo-1647345009661-91dd6a5da03e",
+      "imageUrl": "/amcom/3.jpg",
       "imageHint": "hoarding city"
     },
     {
       "id": "media-site-4",
       "description": "A digital billboard at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1725111503088-6b90a4493976",
+      "imageUrl": "/amcom/4.jpg",
       "imageHint": "digital billboard"
     },
     {
       "id": "media-site-5",
       "description": "A billboard in a suburban area.",
-      "imageUrl": "https://images.unsplash.com/photo-1599724439713-b6a8067f280e",
+      "imageUrl": "/amcom/5.jpg",
       "imageHint": "billboard street"
     },
     {
       "id": "media-site-6",
       "description": "Street-level outdoor advertising.",
-      "imageUrl": "https://images.unsplash.com/photo-1759689843207-e193168bf0c7",
+      "imageUrl": "/amcom/6.jpg",
       "imageHint": "street advertising"
     },
     {
