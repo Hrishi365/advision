@@ -13,13 +13,13 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
-              Your Vision, Amplified Outdoors
+              OOH Media Agency in Assam: Your Vision, Amplified
             </h2>
             <p className="text-lg text-muted-foreground text-justify">
-              With over 15 years of experience in the out-of-home advertising industry, AM Communication has established itself as a leader in creating high-impact amongst its clients, vendors, suppliers, Govts. backed by professional outdoor service using the latest technology to give the best edge in the marketplace.
+              With over 15 years of experience in the out-of-home advertising industry, AM Communication has established itself as a leader in creating high-impact amongst its clients, vendors, suppliers, and Govts. We provide professional <strong>Outdoor Advertising in Assam</strong> using the latest technology to give your brand the best edge in the marketplace.
             </p>
             <p className="text-lg text-muted-foreground text-justify">
-              Our mission is to deliver measurable results and exceptional service, ensuring your message reaches the right people at the right time. We believe in building lasting partnerships with our clients, suppliers, landlords and the Govt. based on trust and transparency, to reach for excellence to give back to society more than we take from it.
+              Our mission is to deliver measurable results and exceptional service, ensuring your message reaches the right people at the right time. We are a trusted <strong>OOH media agency in Assam</strong>, building lasting partnerships based on trust and transparency.
             </p>
           </div>
           <div>
@@ -27,11 +27,10 @@ export default function About() {
               <Card className="overflow-hidden rounded-lg shadow-lg">
                 <Image
                   src={aboutImage.imageUrl}
-                  alt={aboutImage.description}
+                  alt="Outdoor Advertising Experts in Assam - AM Communication Team"
                   width={600}
                   height={400}
                   className="w-full h-auto object-cover"
-                  data-ai-hint={aboutImage.imageHint}
                 />
               </Card>
             )}

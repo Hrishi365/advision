@@ -57,10 +57,10 @@ export default function Contact() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
-            Get In Touch
+            Contact AM Communication for Outdoor Advertising in Assam
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind? We'd love to hear from you.
+            Get in touch for the best <strong>hoarding and billboard solutions</strong> across Assam and Northeast India.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

@@ -3,12 +3,12 @@ import { Card } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const mediaSites = [
-  { id: "media-site-1" },
-  { id: "media-site-2" },
-  { id: "media-site-3" },
-  { id: "media-site-4" },
-  { id: "media-site-5" },
-  { id: "media-site-6" },
+  { id: "media-site-1", seoAlt: "Hoarding Advertising in Guwahati prime location" },
+  { id: "media-site-2", seoAlt: "Transit Advertising on public bus in Assam" },
+  { id: "media-site-3", seoAlt: "Billboard site in commercial area Northeast India" },
+  { id: "media-site-4", seoAlt: "Digital LED Billboard advertising in Assam" },
+  { id: "media-site-5", seoAlt: "Outdoor Advertising site in Guwahati suburb" },
+  { id: "media-site-6", seoAlt: "Street-level outdoor hoarding in Assam" },
 ];
 
 export default function Media() {
@@ -18,7 +18,7 @@ export default function Media() {
       id: site.id,
       imageUrl: found?.imageUrl || "https://picsum.photos/seed/media/600/400",
       description: found?.description || "Advertising site",
-      imageHint: found?.imageHint || "outdoor advertising"
+      seoAlt: site.seoAlt
     };
   });
 
@@ -27,10 +27,10 @@ export default function Media() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
-            Our Media Inventory
+            Our Media Inventory in Northeast India
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explore a selection of our premium advertising sites across major cities of northeast india.
+            Explore a selection of our premium <strong>hoarding advertising</strong> sites across major cities of Northeast India.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -39,11 +39,10 @@ export default function Media() {
               <div className="aspect-video overflow-hidden relative bg-muted rounded-lg">
                 <Image
                   src={media.imageUrl}
-                  alt={media.description}
+                  alt={media.seoAlt}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  data-ai-hint={media.imageHint}
                 />
               </div>
             </Card>
@@ -51,7 +50,7 @@ export default function Media() {
         </div>
         <div className="mt-12 text-center">
           <p className="text-xl font-medium text-muted-foreground animate-pulse">
-            ...and many more prime locations across all north east states!
+            ...and many more places across all north east states!
           </p>
         </div>
       </div>

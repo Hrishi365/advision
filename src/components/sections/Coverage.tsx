@@ -7,14 +7,14 @@ import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 const northEastStates = [
-  { id: "coverage-assam", name: "Assam" },
-  { id: "coverage-arunachal", name: "Arunachal Pradesh" },
-  { id: "coverage-manipur", name: "Manipur" },
-  { id: "coverage-meghalaya", name: "Meghalaya" },
-  { id: "coverage-mizoram", name: "Mizoram" },
-  { id: "coverage-nagaland", name: "Nagaland" },
-  { id: "coverage-tripura", name: "Tripura" },
-  { id: "coverage-sikkim", name: "Sikkim" },
+  { id: "coverage-assam", name: "Assam", seoAlt: "Outdoor Advertising in Assam Coverage" },
+  { id: "coverage-arunachal", name: "Arunachal Pradesh", seoAlt: "Billboard Advertising in Arunachal Pradesh" },
+  { id: "coverage-manipur", name: "Manipur", seoAlt: "Hoarding Advertising in Manipur" },
+  { id: "coverage-meghalaya", name: "Meghalaya", seoAlt: "OOH Media in Meghalaya" },
+  { id: "coverage-mizoram", name: "Mizoram", seoAlt: "Outdoor Advertising in Mizoram" },
+  { id: "coverage-nagaland", name: "Nagaland", seoAlt: "Billboard Advertising in Nagaland" },
+  { id: "coverage-tripura", name: "Tripura", seoAlt: "Hoarding Advertising in Tripura" },
+  { id: "coverage-sikkim", name: "Sikkim", seoAlt: "Outdoor Advertising Sikkim" },
 ];
 
 export default function Coverage() {
@@ -54,10 +54,10 @@ export default function Coverage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className={cn("text-center mb-12 transition-opacity duration-700", isVisible ? "opacity-100" : "opacity-0")}>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
-            Our Coverage in North East India
+            Outdoor Advertising Coverage in Northeast India
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We have a strong presence across all north east states, offering unique advertising opportunities.
+            We have a strong presence across all Northeast states, offering unique advertising opportunities for your brand.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
@@ -73,11 +73,10 @@ export default function Coverage() {
               >
                 <Image
                   src={state.imageUrl}
-                  alt={state.description || state.name}
+                  alt={state.seoAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  data-ai-hint={state.imageHint}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/70 transition-colors duration-300" />
                 

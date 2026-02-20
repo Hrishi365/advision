@@ -17,6 +17,13 @@ export default function Hero() {
     .map((id) => PlaceHolderImages.find((img) => img.id === id))
     .filter((img): img is NonNullable<typeof img> => img !== undefined);
 
+  // Specific alt texts for SEO
+  const seoAlts = [
+    "Billboard Campaign in Assam",
+    "Outdoor Advertising in Assam",
+    "Hoarding Advertising in Guwahati"
+  ];
+
   return (
     <section id="home" className="w-full relative">
       <Carousel
@@ -37,11 +44,10 @@ export default function Hero() {
               <div className="relative w-full h-full">
                 <Image
                   src={image.imageUrl}
-                  alt={image.description}
+                  alt={seoAlts[index] || "Billboard Advertising in Northeast India"}
                   fill
                   className="object-cover"
                   priority={index === 0}
-                  data-ai-hint={image.imageHint}
                 />
               </div>
             </CarouselItem>
@@ -53,10 +59,10 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none">
         <div className="text-center text-white space-y-4 px-4">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline opacity-0 animate-fade-in-down">
-            Reach Millions, One Media. Turning Vision into Your Landmark
+            Outdoor Advertising Solutions in Assam
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up">
-            A pioneer in Outdoor Advertising
+            Reach Millions, One Media. Turning Vision into Your Landmark. A pioneer in Northeast India Outdoor Advertising.
           </p>
         </div>
       </div>

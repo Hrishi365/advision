@@ -1,14 +1,12 @@
-
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
-import { Bus, PaintRoller, Monitor, ShoppingBag, Store, Columns, MapPin, Signpost, MonitorPlay } from "lucide-react";
+import { Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
-// Custom Icons for better visual match
 const HoardingsIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
     <rect width="18" height="10" x="3" y="3" rx="1" />
@@ -34,9 +32,10 @@ const solutionsData = [
     name: "Billboards",
     icon: <HoardingsIcon className="w-6 h-6" />,
     content: {
-      title: "Billboards",
-      description: "Prime locations for maximum visibility. We offer a wide range of hoardings and billboards in key urban and highway locations, ensuring your brand stands out and captures attention.",
-      imageId: "solution-hoarding"
+      title: "Billboard Advertising in Northeast India",
+      description: "Prime locations for maximum visibility. We offer a wide range of hoardings and billboards in key urban and highway locations, ensuring your brand stands out and captures attention in Northeast India.",
+      imageId: "solution-hoarding",
+      seoAlt: "Hoarding Advertising in Guwahati MG Road"
     }
   },
   {
@@ -44,71 +43,59 @@ const solutionsData = [
     icon: <Columns className="w-6 h-6" />,
     content: {
       title: "Unipoles/Monopoles",
-      description: "Large-format outdoor advertising structures with high elevation. Our unipoles and monopoles provide 360-degree visibility and are strategically placed along high-traffic expressways and main arterial roads.",
-      imageId: "solution-unipole"
+      description: "Large-format outdoor advertising structures with high elevation. Our unipoles and monopoles provide 360-degree visibility along high-traffic expressways and main arterial roads in Assam.",
+      imageId: "solution-unipole",
+      seoAlt: "Unipole Billboard Campaign in Assam"
     }
   },
   {
     name: "Bus Q shelter",
     icon: <BusShelterIcon className="w-6 h-6" />,
     content: {
-      title: "Bus Q shelter",
-      description: "Engage with commuters daily. Our bus shelter advertising places your brand in high-traffic urban areas, providing repeated exposure to a diverse audience as they wait for their daily commute.",
-      imageId: "solution-bus-shelter"
+      title: "Bus Shelter Advertising",
+      description: "Engage with commuters daily. Our bus shelter advertising places your brand in high-traffic urban areas, providing repeated exposure as they wait for their daily commute.",
+      imageId: "solution-bus-shelter",
+      seoAlt: "Bus Shelter Advertising in Guwahati"
     }
   },
   {
     name: "Pole kiosk",
     icon: <Signpost className="w-6 h-6" />,
     content: {
-      title: "Pole kiosk",
-      description: "Cost-effective street-level advertising. Pole kiosks are strategically mounted on electricity and street lamp poles, offering high-frequency visibility for your brand across city streets.",
-      imageId: "solution-pole-kiosk"
+      title: "Pole Kiosk Advertising",
+      description: "Cost-effective street-level advertising. Pole kiosks are strategically mounted on electricity and street lamp poles, offering high-frequency visibility across city streets.",
+      imageId: "solution-pole-kiosk",
+      seoAlt: "Pole Kiosk Advertising in Assam"
     }
   },
   {
     name: "Bus/Auto Branding",
     icon: <Bus className="w-6 h-6" />,
     content: {
-      title: "Bus/Auto Branding",
-      description: "Advertise on the move. Our transit advertising solutions cover buses and auto-rickshaws to reach a dynamic audience across the city, turning every route into an advertising opportunity deep into local neighborhoods.",
-      imageId: "solution-bus"
+      title: "Transit Advertising Guwahati",
+      description: "Advertise on the move. Our transit advertising solutions cover buses and auto-rickshaws to reach a dynamic audience across Guwahati and deeper into local neighborhoods.",
+      imageId: "solution-bus",
+      seoAlt: "Transit Advertising in Northeast India"
     }
   },
   {
-    name: "Mall complex promotion",
+    name: "Mall promotion",
     icon: <ShoppingBag className="w-6 h-6" />,
     content: {
       title: "Mall complex promotion",
-      description: "Target shoppers at the point of purchase. We provide premium advertising spaces within major malls and commercial complexes, including standees, elevator branding, and floor graphics.",
-      imageId: "solution-mall"
+      description: "Target shoppers at the point of purchase. We provide premium advertising spaces within major malls including standees, elevator branding, and floor graphics.",
+      imageId: "solution-mall",
+      seoAlt: "Mall Advertising in Guwahati"
     }
   },
   {
     name: "LEDs",
     icon: <MonitorPlay className="w-6 h-6" />,
     content: {
-      title: "LEDs",
-      description: "High-impact digital outdoor advertising. Our LED screens deliver dynamic, vibrant, and eye-catching content that can be updated in real-time, ensuring maximum engagement in high-footfall areas.",
-      imageId: "solution-led"
-    }
-  },
-  {
-    name: "Wall painting",
-    icon: <PaintRoller className="w-6 h-6" />,
-    content: {
-      title: "Wall painting",
-      description: "Make a big, artistic statement. Transform entire walls into vibrant advertisements that become local landmarks, integrating your brand into the urban landscape with a handcrafted touch.",
-      imageId: "solution-wall-painting"
-    }
-  },
-  {
-    name: "Retail Activation",
-    icon: <Store className="w-6 h-6" />,
-    content: {
-      title: "Retail Activation",
-      description: "Drive brand awareness and sales through direct consumer engagement. We organize on-ground activities, product demonstrations, and interactive displays at retail outlets to create memorable brand experiences.",
-      imageId: "solution-retail"
+      title: "Digital LED Billboards",
+      description: "High-impact digital outdoor advertising. Our LED screens deliver dynamic, vibrant, and eye-catching content that can be updated in real-time in high-footfall areas.",
+      imageId: "solution-led",
+      seoAlt: "Digital LED Screen Advertising in Assam"
     }
   }
 ];
@@ -122,12 +109,11 @@ export default function Solutions() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
-            Our Solutions
+            Outdoor Advertising Services in Assam
           </h2>
         </div>
         <Card className="p-4 sm:p-6 md:p-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Left side navigation */}
             <div className="col-span-1 border-r-0 md:border-r md:pr-4">
               <div className="flex flex-col gap-1 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
                 {solutionsData.map((solution) => (
@@ -148,7 +134,6 @@ export default function Solutions() {
               </div>
             </div>
 
-            {/* Right side content */}
             <div className="col-span-1 md:col-span-3">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                 <div>
@@ -156,11 +141,10 @@ export default function Solutions() {
                      <Card className="overflow-hidden rounded-lg shadow-lg">
                       <Image
                         src={activeImage.imageUrl}
-                        alt={activeImage.description}
+                        alt={activeSolution.content.seoAlt}
                         width={600}
                         height={400}
                         className="object-cover w-full h-auto"
-                        data-ai-hint={activeImage.imageHint}
                       />
                     </Card>
                   )}
