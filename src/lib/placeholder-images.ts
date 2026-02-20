@@ -34,37 +34,37 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "media-site-1",
     "description": "A billboard in a prime urban location.",
-    "imageUrl": "/amcom/1.jpg",
+    "imageUrl": "/amcom/1.jpeg",
     "imageHint": "billboard highway"
   },
   {
     "id": "media-site-2",
     "description": "Advertising space on a public bus.",
-    "imageUrl": "/amcom/2.jpg",
+    "imageUrl": "/amcom/2.jpeg",
     "imageHint": "bus advertising"
   },
   {
     "id": "media-site-3",
     "description": "A large hoarding overlooking a commercial area.",
-    "imageUrl": "/amcom/3.jpg",
+    "imageUrl": "/amcom/3.jpeg",
     "imageHint": "hoarding city"
   },
   {
     "id": "media-site-4",
     "description": "A digital billboard at night.",
-    "imageUrl": "/amcom/4.jpg",
+    "imageUrl": "/amcom/4.jpeg",
     "imageHint": "digital billboard"
   },
   {
     "id": "media-site-5",
     "description": "A billboard in a suburban area.",
-    "imageUrl": "/amcom/5.jpg",
+    "imageUrl": "/amcom/5.jpeg",
     "imageHint": "billboard street"
   },
   {
     "id": "media-site-6",
     "description": "Street-level outdoor advertising.",
-    "imageUrl": "/amcom/6.jpg",
+    "imageUrl": "/amcom/6.jpeg",
     "imageHint": "street advertising"
   },
   {
