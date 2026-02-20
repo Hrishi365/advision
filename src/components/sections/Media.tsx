@@ -30,7 +30,7 @@ export default function Media() {
             Our Media Inventory
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explore a selection of our premium advertising sites across major cities.
+            Explore a selection of our premium advertising sites across major cities of northeast india.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
