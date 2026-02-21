@@ -140,7 +140,7 @@ export async function generateMetadata({ params }: SolutionPageProps): Promise<M
 
   if (!solution) {
     return {
-      title: "Service Not Found | AM Communication",
+      title: "Deliverable Not Found | AM Communication",
     };
   }
 
@@ -172,7 +172,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
           <div className="flex items-center text-sm text-muted-foreground gap-2">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="h-4 w-4" />
-            <Link href="/#solutions" className="hover:text-primary transition-colors">Services</Link>
+            <Link href="/#solutions" className="hover:text-primary transition-colors">Deliverables</Link>
             <ChevronRight className="h-4 w-4" />
             <span className="text-foreground font-medium">{solution.title}</span>
           </div>
@@ -186,7 +186,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
                 <Button asChild variant="ghost" className="mb-4">
                   <Link href="/#solutions">
                     <ArrowLeft className="mr-2 h-4 w-4" />
-                    Back to Services
+                    Back to Deliverables
                   </Link>
                 </Button>
                 <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">

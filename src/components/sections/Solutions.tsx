@@ -140,7 +140,7 @@ export default function Solutions() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
-            Outdoor Advertising Services in Northeast India
+            Outdoor Advertising Deliverables in Northeast India
           </h2>
         </div>
         <Card className="p-4 sm:p-6 md:p-8 bg-card/80 backdrop-blur-sm border-none shadow-xl">
