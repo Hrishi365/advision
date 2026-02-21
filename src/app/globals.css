@@ -91,7 +91,7 @@
     background-attachment: fixed;
   }
   .bg-section-alternate {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url("/amcom/BACK4.JPG.jpeg");
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url("/image/BACK2.JPG.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

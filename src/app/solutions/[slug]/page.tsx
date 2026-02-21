@@ -179,7 +179,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
         </nav>
 
         {/* Hero Section */}
-        <section className="py-12 bg-secondary/30">
+        <section className="py-12 bg-section-custom">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
@@ -225,7 +225,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
         </section>
 
         {/* Gallery Section */}
-        <section className="py-16 sm:py-24">
+        <section className="py-16 sm:py-24 bg-section-alternate">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold font-headline text-primary mb-4">Gallery & Inventory</h2>
