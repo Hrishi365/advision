@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
-import { Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay, ArrowRight } from "lucide-react";
+import { Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay, ArrowRight, Paintbrush } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -105,6 +105,28 @@ const solutionsData = [
       description: "High-impact digital outdoor advertising. Our LED screens deliver dynamic, vibrant, and eye-catching content that can be updated in real-time in high-footfall areas.",
       imageId: "solution-led",
       seoAlt: "Digital LED Screen Advertising in Northeast India"
+    }
+  },
+  {
+    name: "Wall Painting",
+    slug: "wall-painting",
+    icon: <Paintbrush className="w-6 h-6" />,
+    content: {
+      title: "Wall Painting Advertising",
+      description: "Large-scale hand-painted advertisements on strategic building walls. This traditional medium offers permanent visibility and a raw, artistic appeal that resonates deeply in local communities.",
+      imageId: "solution-wall-painting",
+      seoAlt: "Wall Painting Advertising in Northeast India"
+    }
+  },
+  {
+    name: "Retail activation",
+    slug: "retail-activation",
+    icon: <Store className="w-6 h-6" />,
+    content: {
+      title: "Retail Activation & In-shop Branding",
+      description: "Transform the shopping experience. We handle everything from in-shop branding and point-of-sale displays to comprehensive retail activation campaigns that drive sales.",
+      imageId: "solution-retail",
+      seoAlt: "Retail Activation in Northeast India"
     }
   }
 ];

@@ -105,6 +105,32 @@ const detailedSolutions: Record<string, any> = {
     ],
     imageId: "solution-led",
     gallery: ["media-site-4", "media-site-1", "media-site-3"]
+  },
+  "wall-painting": {
+    title: "Wall Painting Advertising",
+    description: "Wall painting offers a long-lasting and cost-effective advertising medium that integrates seamlessly into the local landscape. Ideal for rural and semi-urban branding campaigns.",
+    features: [
+      "Permanent Visibility",
+      "Local Area Impact",
+      "Custom Artwork",
+      "Weather Resistant",
+      "Cost Efficient"
+    ],
+    imageId: "solution-wall-painting",
+    gallery: ["media-site-1", "media-site-6", "media-site-5"]
+  },
+  "retail-activation": {
+    title: "Retail Activation",
+    description: "Bridge the gap between your brand and the consumer at the retail level. We specialize in in-shop branding, product launches, and experiential marketing inside retail hubs.",
+    features: [
+      "Direct Customer Engagement",
+      "In-shop Branding",
+      "Experiential Marketing",
+      "POS Material Design",
+      "Brand Awareness"
+    ],
+    imageId: "solution-retail",
+    gallery: ["media-site-4", "media-site-6", "media-site-1"]
   }
 };
 
