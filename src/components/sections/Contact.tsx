@@ -60,7 +60,7 @@ export default function Contact() {
             Contact AM Communication for Outdoor Advertising in Northeast India
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Get in touch for the best <strong>hoarding and billboard solutions</strong> across Assam and Northeast India.
+            Get in touch for the best <strong>billboard and outdoor media solutions</strong> across Assam and Northeast India.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

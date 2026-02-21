@@ -3,9 +3,9 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Outdoor Advertising Agency in Northeast India | Hoardings & OOH Media – AM Communication',
-  description: 'AM Communication provides hoardings, billboards, and outdoor advertising solutions across Northeast India. Contact us for OOH media planning and execution.',
-  keywords: 'Outdoor Advertising in Northeast India, Hoarding Advertising in Guwahati, Billboard Advertising in Northeast India, OOH Media Agency in Northeast India, Transit Advertising Guwahati',
+  title: 'Outdoor Advertising Agency in Northeast India | Billboards & OOH Media – AM Communication',
+  description: 'AM Communication provides billboards, outdoor media, and advertising solutions across Northeast India. Contact us for OOH media planning and execution.',
+  keywords: 'Outdoor Advertising in Northeast India, Billboard Advertising in Guwahati, Billboard Advertising in Northeast India, OOH Media Agency in Northeast India, Transit Advertising Guwahati',
   viewport: 'width=device-width, initial-scale=1',
 };
 
@@ -29,7 +29,7 @@ export default function RootLayout({
     "telephone": "98644-26061",
     "url": "https://amcom.co.in",
     "email": "marketing@amcom.co.in",
-    "description": "Premier Out-of-Home (OOH) advertising agency providing billboards, hoardings, and transit media solutions across Northeast India."
+    "description": "Premier Out-of-Home (OOH) advertising agency providing billboards and transit media solutions across Northeast India."
   };
 
   return (

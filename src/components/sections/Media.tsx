@@ -3,12 +3,12 @@ import { Card } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const mediaSites = [
-  { id: "media-site-1", seoAlt: "Hoarding Advertising in Guwahati prime location" },
+  { id: "media-site-1", seoAlt: "Billboard Advertising in Guwahati prime location" },
   { id: "media-site-2", seoAlt: "Transit Advertising on public bus in Assam" },
-  { id: "media-site-3", seoAlt: "Billboard site in commercial area Northeast India" },
+  { id: "media-site-3", seoAlt: "Billboard media in commercial area Northeast India" },
   { id: "media-site-4", seoAlt: "Digital LED Billboard advertising in Assam" },
-  { id: "media-site-5", seoAlt: "Outdoor Advertising site in Guwahati suburb" },
-  { id: "media-site-6", seoAlt: "Street-level outdoor hoarding in Assam" },
+  { id: "media-site-5", seoAlt: "Outdoor Advertising media in Guwahati suburb" },
+  { id: "media-site-6", seoAlt: "Street-level outdoor billboard in Assam" },
 ];
 
 export default function Media() {
@@ -17,7 +17,7 @@ export default function Media() {
     return {
       id: site.id,
       imageUrl: found?.imageUrl || "https://picsum.photos/seed/media/600/400",
-      description: found?.description || "Advertising site",
+      description: found?.description || "Advertising media",
       seoAlt: site.seoAlt
     };
   });
@@ -30,7 +30,7 @@ export default function Media() {
             Our Media Inventory in Northeast India
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explore a selection of our premium <strong>hoarding advertising</strong> sites across major cities of Northeast India.
+            Explore a selection of our premium <strong>outdoor advertising</strong> media across major cities of Northeast India.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -50,7 +50,7 @@ export default function Media() {
         </div>
         <div className="mt-12 text-center">
           <p className="text-xl font-medium text-muted-foreground animate-pulse">
-            ...and many more places across all north east states!
+            ...and many more media locations across all north east states!
           </p>
         </div>
       </div>
