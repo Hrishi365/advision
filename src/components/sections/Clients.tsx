@@ -22,6 +22,8 @@ const clientLogos = [
   { name: 'Unilever', src: '/cleaned_logos/ul.png' },
   { name: 'USTM', src: '/cleaned_logos/USTM_logo.png' },
   { name: 'Videocon', src: '/cleaned_logos/Videocon_logo.jpg' },
+  { name: 'Oxemberg', src: '/cleaned_logos/oxemberg_800.png' },
+  { name: 'Peerless', src: '/cleaned_logos/peerless.png' },
 ];
 
 export default function Clients() {
