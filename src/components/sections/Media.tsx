@@ -23,30 +23,20 @@ export default function Media() {
   });
 
   return (
-    <section id="media" className="relative py-16 sm:py-24 overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/amcom/BACK1.JPG.jpeg"
-          alt="Background"
-          fill
-          className="object-cover"
-        />
-      </div>
-
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="media" className="py-16 sm:py-24 bg-secondary/30">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
             Our Media Inventory in Northeast India
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explore a selection of our premium <strong>outdoor advertising</strong> media across major cities of Northeast India.
+            Explore a selection of our premium <strong>outdoor advertising media</strong> across major cities of Northeast India.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {mediaImages.map((media) => (
-            <Card key={media.id} className="overflow-hidden group border-none shadow-lg">
-              <div className="aspect-video overflow-hidden relative bg-muted rounded-lg">
+            <Card key={media.id} className="overflow-hidden group border-none shadow-lg rounded-xl">
+              <div className="aspect-video overflow-hidden relative bg-muted">
                 <Image
                   src={media.imageUrl}
                   alt={media.seoAlt}
@@ -60,7 +50,7 @@ export default function Media() {
         </div>
         <div className="mt-12 text-center">
           <p className="text-xl font-medium text-muted-foreground animate-pulse">
-            ...and many more media locations across all north east states!
+            ...and many more media locations across all Northeast states!
           </p>
         </div>
       </div>

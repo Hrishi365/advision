@@ -25,20 +25,10 @@ const clientLogos = [
 
 export default function Clients() {
   return (
-    <section id="clients" className="relative py-16 sm:py-24 overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/amcom/BACK1.JPG.jpeg"
-          alt="Background"
-          fill
-          className="object-cover"
-        />
-      </div>
-
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="clients" className="py-16 sm:py-24 bg-background">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
             Our Esteemed Clients
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -47,7 +37,7 @@ export default function Clients() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-8 items-center">
           {clientLogos.map((client) => (
-            <div key={client.src} className="flex justify-center items-center h-20">
+            <div key={client.src} className="flex justify-center items-center h-20 grayscale hover:grayscale-0 transition-all duration-300">
               <div className="relative w-full h-full">
                 <Image
                   src={client.src}
