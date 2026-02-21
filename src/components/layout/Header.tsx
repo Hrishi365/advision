@@ -60,20 +60,20 @@ export default function Header() {
 
   return (
     <header className="w-full border-b bg-card shadow-md sticky top-0 z-40">
-      <div className="container flex h-20 md:h-28 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container flex h-24 md:h-36 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex">
           <Link href="/" className="flex items-center">
             <Logo />
           </Link>
         </div>
 
-        <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
+        <nav className="hidden xl:flex items-center space-x-1 text-sm font-medium">
           {navItems.map((item) => (
             <Link
               key={item.name}
               href={item.href}
               className={cn(
-                "px-3 py-2 rounded-md transition-colors text-base whitespace-nowrap",
+                "px-3 py-2 rounded-md transition-colors text-base whitespace-nowrap font-semibold",
                 activeLink === item.name
                   ? "bg-accent text-accent-foreground"
                   : "hover:bg-accent/10 text-foreground/80"
@@ -84,11 +84,11 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="md:hidden">
+        <div className="xl:hidden">
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
+                <Menu className="h-8 w-8" />
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
