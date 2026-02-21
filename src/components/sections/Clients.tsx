@@ -12,6 +12,7 @@ const clientLogos = [
   { name: 'LIC', src: '/cleaned_logos/lic.jpg' },
   { name: 'Mankind Pharma', src: '/cleaned_logos/Mankind_Serving_Life.png' },
   { name: 'MP Birla Cement', src: '/cleaned_logos/mp.png' },
+  { name: 'NPS', src: '/cleaned_logos/nps.jpg' },
   { name: 'Ori-Plast', src: '/cleaned_logos/oriplast.png' },
   { name: 'Punjab National Bank', src: '/cleaned_logos/pnb.png' },
   { name: 'Royal Global University', src: '/cleaned_logos/rbu.jpg' },
