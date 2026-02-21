@@ -37,7 +37,7 @@ export default function Clients() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-8 items-center">
           {clientLogos.map((client) => (
-            <div key={client.src} className="flex justify-center items-center h-20 grayscale hover:grayscale-0 transition-all duration-300">
+            <div key={client.src} className="flex justify-center items-center h-20 transition-all duration-300">
               <div className="relative w-full h-full">
                 <Image
                   src={client.src}
