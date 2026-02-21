@@ -60,9 +60,9 @@ export default function Header() {
 
   return (
     <header className="w-full border-b bg-card shadow-md sticky top-0 z-40">
-      <div className="container flex h-14 md:h-20 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container flex h-20 md:h-28 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex">
-          <Link href="/" className="flex items-center p-3">
+          <Link href="/" className="flex items-center">
             <Logo />
           </Link>
         </div>
