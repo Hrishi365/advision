@@ -50,7 +50,7 @@ export default function Coverage() {
   }));
 
   return (
-    <section id="coverage" ref={sectionRef} className="py-20 sm:py-24 bg-secondary">
+    <section id="coverage" ref={sectionRef} className="py-20 sm:py-24 bg-section-alternate">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className={cn("text-center mb-12 transition-opacity duration-700", isVisible ? "opacity-100" : "opacity-0")}>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
