@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, Briefcase, Contact, LayoutGrid, Home, Info, Map, Users } from "lucide-react";
+import { Menu, Briefcase, Contact, LayoutGrid, Home, Info, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,6 @@ import Logo from "./Logo";
 const navItems = [
   { name: "HOME", href: "#home", icon: <Home className="w-4 h-4 mr-2" /> },
   { name: "ABOUT US", href: "#about", icon: <Info className="w-4 h-4 mr-2" /> },
-  { name: "WHO WE ARE", href: "#who-we-are", icon: <Users className="w-4 h-4 mr-2" /> },
   { name: "SOLUTIONS", href: "#solutions", icon: <Briefcase className="w-4 h-4 mr-2" /> },
   { name: "GALLERY", href: "#media", icon: <LayoutGrid className="w-4 h-4 mr-2" /> },
   { name: "COVERAGE", href: "#coverage", icon: <Map className="w-4 h-4 mr-2" /> },
