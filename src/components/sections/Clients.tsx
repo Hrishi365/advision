@@ -34,8 +34,6 @@ export default function Clients() {
           fill
           className="object-cover"
         />
-        {/* Overlay for readability - keeping it very light to let logos shine */}
-        <div className="absolute inset-0 bg-white/95 backdrop-blur-[2px]" />
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">

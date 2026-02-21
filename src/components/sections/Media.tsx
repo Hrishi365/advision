@@ -32,8 +32,6 @@ export default function Media() {
           fill
           className="object-cover"
         />
-        {/* Overlay for readability */}
-        <div className="absolute inset-0 bg-white/90 backdrop-blur-[1px]" />
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
