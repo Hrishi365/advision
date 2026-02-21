@@ -25,8 +25,20 @@ const clientLogos = [
 
 export default function Clients() {
   return (
-    <section id="clients" className="py-16 sm:py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="clients" className="relative py-16 sm:py-24 overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/amcom/BACK1.JPG.jpeg"
+          alt="Background"
+          fill
+          className="object-cover"
+        />
+        {/* Overlay for readability - keeping it very light to let logos shine */}
+        <div className="absolute inset-0 bg-white/95 backdrop-blur-[2px]" />
+      </div>
+
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
             Our Esteemed Clients
