@@ -59,7 +59,7 @@ export default function Header() {
 
   return (
     <header className="w-full border-b bg-card shadow-sm sticky top-0 z-40">
-      <div className="container flex h-20 lg:h-24 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container flex h-[45px] lg:h-[65px] max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex shrink-0">
           <Link href="/" className="flex items-center">
             <Logo />
@@ -86,8 +86,8 @@ export default function Header() {
         <div className="lg:hidden">
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
+              <Button variant="ghost" size="icon" className="h-8 w-8">
+                <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
