@@ -8,8 +8,21 @@ export default function About() {
   );
 
   return (
-    <section id="about" className="py-16 sm:py-24 bg-card">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="relative py-16 sm:py-24 overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/amcom/BACK1.JPG.jpeg"
+          alt="Background"
+          fill
+          className="object-cover"
+          priority
+        />
+        {/* Overlay for readability */}
+        <div className="absolute inset-0 bg-white/90 backdrop-blur-[2px]" />
+      </div>
+
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
@@ -24,7 +37,7 @@ export default function About() {
           </div>
           <div>
             {aboutImage && (
-              <Card className="overflow-hidden rounded-lg shadow-lg">
+              <Card className="overflow-hidden rounded-lg shadow-2xl border-none">
                 <Image
                   src={aboutImage.imageUrl}
                   alt="Outdoor Advertising Experts in Northeast India - AM Communication Team"
