@@ -5,7 +5,7 @@ const Logo = () => {
   return (
     <div className="relative w-[260px] h-[60px] md:w-[480px] md:h-[85px]">
       <Image
-        src="/amcom/LOGO_HORIZONTAL amcom.png"
+        src="/amcom/LOGO_HORIZONTAL1 amcom.png"
         alt="AM Communication Logo"
         fill
         priority
