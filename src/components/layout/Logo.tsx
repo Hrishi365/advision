@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 const Logo = () => {
   return (
-    <div className="relative w-[180px] h-[60px] md:w-[240px] md:h-[80px]">
+    <div className="relative w-[180px] h-[50px] md:w-[240px] md:h-[65px]">
       <Image
         src="/amcom/LOGO_HORIZONTAL amcom.png"
         alt="AM Communication Logo"

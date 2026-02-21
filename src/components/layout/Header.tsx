@@ -95,7 +95,9 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <SheetHeader className="border-b pb-4">
                  <SheetTitle className="text-lg font-bold font-headline text-left">
-                  <Link href="/" onClick={() => setIsSheetOpen(false)}><Logo /></Link>
+                  <Link href="/" onClick={() => setIsSheetOpen(false)}>
+                    <Logo />
+                  </Link>
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col h-full">
