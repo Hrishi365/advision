@@ -10,7 +10,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "hero-billboard",
     "description": "Outdoor advertising billboard 1",
-    "imageUrl": "/image/ad1.jpg",
+    "imageUrl": "/image/hero 1 amcom.jpeg",
     "imageHint": "outdoor advertising"
   },
   {
@@ -69,7 +69,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   },
   {
     "id": "coverage-assam",
-    "description": "A one-horned rhinoceros in Assam.",
+    "description": "A one-horned rhinoceros in Northeast India.",
     "imageUrl": "/image/rhino.jpg",
     "imageHint": "rhino assam",
     "cities": [
