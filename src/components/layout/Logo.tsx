@@ -3,9 +3,9 @@ import Image from 'next/image';
 
 const Logo = () => {
   return (
-    <div className="relative w-[180px] h-[60px] md:w-[220px] md:h-[75px]">
+    <div className="relative w-[180px] h-[60px] md:w-[240px] md:h-[80px]">
       <Image
-        src="/amcom/LOGO_final.png"
+        src="/amcom/LOGO_HORIZONTAL amcom.png"
         alt="AM Communication Logo"
         fill
         priority
