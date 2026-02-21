@@ -192,7 +192,7 @@ export default function Solutions() {
                   <div>
                     <Button asChild variant="outline" className="group">
                       <Link href={`/solutions/${activeSolution.slug}`}>
-                        Show More
+                        Explore More
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </Link>
                     </Button>
