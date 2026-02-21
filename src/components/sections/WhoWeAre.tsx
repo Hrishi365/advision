@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function WhoWeAre() {
   return (
-    <section id="who-we-are" className="py-16 sm:py-24 bg-pattern-subtle">
+    <section id="who-we-are" className="py-16 sm:py-24 bg-section-custom">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
