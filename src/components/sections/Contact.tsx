@@ -65,43 +65,59 @@ export default function Contact() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="space-y-8">
-            <div className="flex items-start gap-4">
-              <div className="bg-primary/10 p-3 rounded-full">
-                <MapPin className="w-6 h-6 text-primary" />
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="bg-primary/10 p-3 rounded-full">
+                  <MapPin className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold font-headline">Registered Office</h3>
+                  <p className="text-muted-foreground">
+                    H.NO. 35, Dr. RP Road, Dispur, Last Gate,
+                    Guwahati
+                    PIN-781006 , ASSAM
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-xl font-semibold font-headline">Registered Office</h3>
-                <p className="text-muted-foreground">
-                  H.NO. 35, Dr. RP Road, Dispur, Last Gate,
-                  Guwahati
-                  PIN-781006 , ASSAM
-                </p>
+              <div className="flex items-start gap-4">
+                <div className="bg-primary/10 p-3 rounded-full">
+                  <Mail className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold font-headline">Email Us</h3>
+                  <p className="text-muted-foreground">marketing@amcom.co.in</p>
+                </div>
               </div>
+              <div className="flex items-start gap-4">
+                <div className="bg-primary/10 p-3 rounded-full">
+                  <Phone className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold font-headline">Call Us</h3>
+                  <p className="text-muted-foreground">98644-26061</p>
+                </div>
+              </div>
+              <Button asChild className="w-full sm:w-auto" variant="outline">
+                <a href="https://wa.me/919864426061" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="mr-2 h-5 w-5" />
+                  Chat on WhatsApp
+                </a>
+              </Button>
             </div>
-            <div className="flex items-start gap-4">
-              <div className="bg-primary/10 p-3 rounded-full">
-                <Mail className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold font-headline">Email Us</h3>
-                <p className="text-muted-foreground">marketing@amcom.co.in</p>
-              </div>
+            
+            {/* Google Maps Embed */}
+            <div className="w-full h-[300px] rounded-2xl overflow-hidden shadow-lg border border-border">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.545731737754!2d91.78761707611684!3d26.146252992661578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5913e9611f8b%3A0x6a0f6a2977f8832a!2sDispur%20Last%20Gate!5e0!3m2!1sen!2sin!4v1716543789012!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="AM Communication Location Map"
+              ></iframe>
             </div>
-            <div className="flex items-start gap-4">
-              <div className="bg-primary/10 p-3 rounded-full">
-                <Phone className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold font-headline">Call Us</h3>
-                <p className="text-muted-foreground">98644-26061</p>
-              </div>
-            </div>
-            <Button asChild className="w-full sm:w-auto" variant="outline">
-              <a href="https://wa.me/919864426061" target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="mr-2 h-5 w-5" />
-                Chat on WhatsApp
-              </a>
-            </Button>
           </div>
           <div>
             <Form {...form}>
