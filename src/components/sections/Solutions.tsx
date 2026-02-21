@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
-import { Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay } from "lucide-react";
+import { Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay, ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const HoardingsIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -30,6 +32,7 @@ const BusShelterIcon = (props: React.SVGProps<SVGSVGElement>) => (
 const solutionsData = [
   {
     name: "Billboards",
+    slug: "billboards",
     icon: <HoardingsIcon className="w-6 h-6" />,
     content: {
       title: "Billboard Advertising in Northeast India",
@@ -40,6 +43,7 @@ const solutionsData = [
   },
   {
     name: "Unipoles/Monopoles",
+    slug: "unipoles",
     icon: <Columns className="w-6 h-6" />,
     content: {
       title: "Unipoles/Monopoles",
@@ -50,6 +54,7 @@ const solutionsData = [
   },
   {
     name: "Bus Q shelter",
+    slug: "bus-shelter",
     icon: <BusShelterIcon className="w-6 h-6" />,
     content: {
       title: "Bus Shelter Advertising",
@@ -60,6 +65,7 @@ const solutionsData = [
   },
   {
     name: "Pole kiosk",
+    slug: "pole-kiosk",
     icon: <Signpost className="w-6 h-6" />,
     content: {
       title: "Pole Kiosk Advertising",
@@ -70,6 +76,7 @@ const solutionsData = [
   },
   {
     name: "Bus/Auto Branding",
+    slug: "transit",
     icon: <Bus className="w-6 h-6" />,
     content: {
       title: "Transit Advertising Guwahati",
@@ -80,6 +87,7 @@ const solutionsData = [
   },
   {
     name: "Mall promotion",
+    slug: "mall-promotion",
     icon: <ShoppingBag className="w-6 h-6" />,
     content: {
       title: "Mall complex promotion",
@@ -90,6 +98,7 @@ const solutionsData = [
   },
   {
     name: "LEDs",
+    slug: "leds",
     icon: <MonitorPlay className="w-6 h-6" />,
     content: {
       title: "Digital LED Billboards",
@@ -149,13 +158,23 @@ export default function Solutions() {
                     </Card>
                   )}
                 </div>
-                <div className="space-y-4">
-                  <h3 className="text-2xl font-bold font-headline text-primary">
-                    {activeSolution.content.title}
-                  </h3>
-                  <p className="text-muted-foreground text-base text-justify">
-                    {activeSolution.content.description}
-                  </p>
+                <div className="space-y-6">
+                  <div className="space-y-4">
+                    <h3 className="text-2xl font-bold font-headline text-primary">
+                      {activeSolution.content.title}
+                    </h3>
+                    <p className="text-muted-foreground text-base text-justify">
+                      {activeSolution.content.description}
+                    </p>
+                  </div>
+                  <div>
+                    <Button asChild variant="outline" className="group">
+                      <Link href={`/solutions/${activeSolution.slug}`}>
+                        Show More
+                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
