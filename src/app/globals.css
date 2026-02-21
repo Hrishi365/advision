@@ -84,7 +84,7 @@
 
 @layer utilities {
   .bg-section-custom {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url("/image/BACK2.JPG.jpeg");
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url("/image/BACK2.JPG.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
