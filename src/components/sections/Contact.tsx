@@ -57,7 +57,7 @@ export default function Contact() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
-            Contact AM Communication for Outdoor Advertising in Assam
+            Contact AM Communication for Outdoor Advertising in Northeast India
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
             Get in touch for the best <strong>hoarding and billboard solutions</strong> across Assam and Northeast India.

@@ -43,9 +43,9 @@ const solutionsData = [
     icon: <Columns className="w-6 h-6" />,
     content: {
       title: "Unipoles/Monopoles",
-      description: "Large-format outdoor advertising structures with high elevation. Our unipoles and monopoles provide 360-degree visibility along high-traffic expressways and main arterial roads in Assam.",
+      description: "Large-format outdoor advertising structures with high elevation. Our unipoles and monopoles provide 360-degree visibility along high-traffic expressways and main arterial roads in Northeast India.",
       imageId: "solution-unipole",
-      seoAlt: "Unipole Billboard Campaign in Assam"
+      seoAlt: "Unipole Billboard Campaign in Northeast India"
     }
   },
   {
@@ -65,7 +65,7 @@ const solutionsData = [
       title: "Pole Kiosk Advertising",
       description: "Cost-effective street-level advertising. Pole kiosks are strategically mounted on electricity and street lamp poles, offering high-frequency visibility across city streets.",
       imageId: "solution-pole-kiosk",
-      seoAlt: "Pole Kiosk Advertising in Assam"
+      seoAlt: "Pole Kiosk Advertising in Northeast India"
     }
   },
   {
@@ -95,7 +95,7 @@ const solutionsData = [
       title: "Digital LED Billboards",
       description: "High-impact digital outdoor advertising. Our LED screens deliver dynamic, vibrant, and eye-catching content that can be updated in real-time in high-footfall areas.",
       imageId: "solution-led",
-      seoAlt: "Digital LED Screen Advertising in Assam"
+      seoAlt: "Digital LED Screen Advertising in Northeast India"
     }
   }
 ];
@@ -109,7 +109,7 @@ export default function Solutions() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
-            Outdoor Advertising Services in Assam
+            Outdoor Advertising Services in Northeast India
           </h2>
         </div>
         <Card className="p-4 sm:p-6 md:p-8">

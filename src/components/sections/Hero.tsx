@@ -19,8 +19,8 @@ export default function Hero() {
 
   // Specific alt texts for SEO
   const seoAlts = [
-    "Billboard Campaign in Assam",
-    "Outdoor Advertising in Assam",
+    "Billboard Campaign in Northeast India",
+    "Outdoor Advertising in Northeast India",
     "Hoarding Advertising in Guwahati"
   ];
 
@@ -59,7 +59,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none">
         <div className="text-center text-white space-y-4 px-4">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline opacity-0 animate-fade-in-down">
-            Outdoor Advertising Solutions in Assam
+            Outdoor Advertising Solutions in Northeast India
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up">
             Reach Millions, One Media. Turning Vision into Your Landmark. A pioneer in Northeast India Outdoor Advertising.
