@@ -122,6 +122,17 @@
   }
 }
 
+@keyframes splash-zoom-through {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(30);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   @keyframes splash-fade-in-scale {
     0% { opacity: 0; }
@@ -130,6 +141,10 @@
   @keyframes word-reveal {
     0% { opacity: 0; }
     100% { opacity: 1; }
+  }
+  @keyframes splash-zoom-through {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
   }
 }
 
@@ -150,6 +165,11 @@
 .animate-splash-word-3 {
   opacity: 0;
   animation: word-reveal 0.5s ease-out 1.6s forwards;
+}
+
+.animate-splash-zoom {
+  animation: splash-zoom-through 1.2s ease-in forwards;
+  transform-origin: 50% 50%; /* Adjusted for centered zoom */
 }
 
 /* Anti-flash utility */
