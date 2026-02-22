@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -9,6 +10,10 @@ export default function SplashScreen() {
   const [shouldRender, setShouldRender] = useState(true);
 
   useEffect(() => {
+    // Force scroll to top and lock scroll during animation to prevent jumping
+    window.scrollTo(0, 0);
+    document.body.style.overflow = 'hidden';
+    
     // Total duration target: ~2 seconds
     
     // 1.2s: Start "Coming forward" zoom animation
@@ -22,6 +27,8 @@ export default function SplashScreen() {
       // Remove from DOM after transition completes
       const removeTimer = setTimeout(() => {
         setShouldRender(false);
+        // Restore scrolling once animation is completely finished
+        document.body.style.overflow = 'unset';
       }, 600);
       return () => clearTimeout(removeTimer);
     }, 1800);
@@ -29,6 +36,7 @@ export default function SplashScreen() {
     return () => {
       clearTimeout(zoomTimer);
       clearTimeout(fadeOutTimer);
+      document.body.style.overflow = 'unset';
     };
   }, []);
 
