@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import SplashScreen from "@/components/layout/SplashScreen";
 
 export const metadata: Metadata = {
   title: 'Outdoor Advertising Agency in Northeast India | Billboards & OOH Media – AM Communication',
@@ -44,6 +45,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
+        <SplashScreen />
         {children}
         <Toaster />
       </body>
