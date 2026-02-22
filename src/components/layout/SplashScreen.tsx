@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 
 export default function SplashScreen() {
   const [isVisible, setIsVisible] = useState(true);
@@ -21,9 +20,9 @@ export default function SplashScreen() {
     sessionStorage.setItem("amcom-splash-seen", "true");
 
     // Animation timing:
-    // 0-1s: Fade in logo (handled by CSS)
-    // 1-2.2s: Hold logo
-    // 2.2-3s: Fade out overlay
+    // 0-1.2s: Fade in and scale text (handled by CSS)
+    // 1.2-2.5s: Hold text
+    // 2.5-3.3s: Fade out overlay
     const fadeOutTimer = setTimeout(() => {
       setIsVisible(false);
       // Remove from DOM after fade out transition completes (800ms)
@@ -31,7 +30,7 @@ export default function SplashScreen() {
         setShouldRender(false);
       }, 800);
       return () => clearTimeout(removeTimer);
-    }, 2200);
+    }, 2500);
 
     return () => clearTimeout(fadeOutTimer);
   }, []);
@@ -41,19 +40,15 @@ export default function SplashScreen() {
   return (
     <div
       id="splash-overlay"
-      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-black transition-opacity duration-800 ${
+      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#006837] transition-opacity duration-800 ${
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
-      <div className="relative w-[280px] h-[80px] md:w-[400px] md:h-[120px] animate-splash-logo">
-        <Image
-          src="/amcom/LOGO_HORIZONTAL2.png"
-          alt="AM Communication"
-          fill
-          priority
-          className="object-contain"
-          style={{ filter: "brightness(0) invert(1)" }}
-        />
+      <div className="text-center animate-splash-logo px-4">
+        <h1 className="text-white text-4xl md:text-7xl font-extrabold tracking-tighter uppercase font-headline">
+          AM Communication
+        </h1>
+        <div className="h-1 w-24 bg-white/30 mx-auto mt-4 rounded-full" />
       </div>
     </div>
   );
