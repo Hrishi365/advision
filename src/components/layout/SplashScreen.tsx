@@ -20,9 +20,11 @@ export default function SplashScreen() {
     sessionStorage.setItem("amcom-splash-seen", "true");
 
     // Animation timing:
-    // 0-1.2s: Fade in and scale text (handled by CSS)
-    // 1.2-2.5s: Hold text
-    // 2.5-3.3s: Fade out overlay
+    // 0-0.8s: AM COMMUNICATION fades in
+    // 0.8-1.3s: ADVERTISING fades in
+    // 1.2-1.7s: EVENT fades in
+    // 1.6-2.1s: MARKETING fades in
+    // 3.0s: Start total overlay fade out
     const fadeOutTimer = setTimeout(() => {
       setIsVisible(false);
       // Remove from DOM after fade out transition completes (800ms)
@@ -30,7 +32,7 @@ export default function SplashScreen() {
         setShouldRender(false);
       }, 800);
       return () => clearTimeout(removeTimer);
-    }, 2500);
+    }, 3000);
 
     return () => clearTimeout(fadeOutTimer);
   }, []);
@@ -44,11 +46,17 @@ export default function SplashScreen() {
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
-      <div className="text-center animate-splash-logo px-4">
-        <h1 className="text-white text-4xl md:text-7xl font-extrabold tracking-tighter uppercase font-headline">
+      <div className="text-center px-4">
+        <h1 className="text-white text-5xl md:text-8xl font-black tracking-tighter uppercase font-headline animate-splash-logo mb-6">
           AM Communication
         </h1>
-        <div className="h-1 w-24 bg-white/30 mx-auto mt-4 rounded-full" />
+        <div className="flex items-center justify-center gap-4 md:gap-8 text-white/80 text-sm md:text-xl font-medium tracking-[0.2em] uppercase">
+          <span className="animate-splash-word-1">Advertising</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-splash-word-2" />
+          <span className="animate-splash-word-2">Event</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-splash-word-3" />
+          <span className="animate-splash-word-3">Marketing</span>
+        </div>
       </div>
     </div>
   );
