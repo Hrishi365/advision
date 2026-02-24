@@ -1,21 +1,15 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
-import { ChevronDown } from "lucide-react";
 
 export default function SplashScreen() {
   const [isVisible, setIsVisible] = useState(true);
   const [isZooming, setIsZooming] = useState(false);
   const [shouldRender, setShouldRender] = useState(true);
-  const [isRevealed, setIsRevealed] = useState(false);
-  const touchStartRef = useRef<number | null>(null);
 
-  const handleReveal = useCallback(() => {
-    if (isRevealed) return;
-    setIsRevealed(true);
-    
-    // Start exit sequence
+  const startExitSequence = useCallback(() => {
+    // Start zoom animation
     setIsZooming(true);
     
     // Smoothly fade the entire overlay as the zoom happens
@@ -33,48 +27,24 @@ export default function SplashScreen() {
       clearTimeout(fadeTimer);
       clearTimeout(removeTimer);
     };
-  }, [isRevealed]);
+  }, []);
 
   useEffect(() => {
-    // Ensure we are at the top and locked
+    // Lock scroll and ensure top
     window.scrollTo(0, 0);
     document.body.style.overflow = 'hidden';
 
-    const handleWheel = (e: WheelEvent) => {
-      if (e.deltaY > 5) { // Responsive threshold
-        handleReveal();
-      }
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartRef.current = e.touches[0].clientY;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (touchStartRef.current !== null) {
-        const deltaY = touchStartRef.current - e.touches[0].clientY;
-        if (deltaY > 10) { // Swipe threshold
-          handleReveal();
-        }
-      }
-    };
-
-    const overlay = document.getElementById("splash-overlay");
-    if (overlay) {
-      overlay.addEventListener("wheel", handleWheel, { passive: true });
-      overlay.addEventListener("touchstart", handleTouchStart, { passive: true });
-      overlay.addEventListener("touchmove", handleTouchMove, { passive: true });
-    }
+    // Timer to start the exit sequence (after sub-words have appeared)
+    // Words finish appearing at 1.6s (start) + 0.8s (duration) = 2.4s
+    const timer = setTimeout(() => {
+      startExitSequence();
+    }, 2500);
 
     return () => {
-      if (overlay) {
-        overlay.removeEventListener("wheel", handleWheel);
-        overlay.removeEventListener("touchstart", handleTouchStart);
-        overlay.removeEventListener("touchmove", handleTouchMove);
-      }
+      clearTimeout(timer);
       document.body.style.overflow = 'unset';
     };
-  }, [handleReveal]);
+  }, [startExitSequence]);
 
   if (!shouldRender) return null;
 
@@ -103,15 +73,6 @@ export default function SplashScreen() {
           <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-splash-word-3" />
           <span className="animate-splash-word-3">Marketing</span>
         </div>
-      </div>
-
-      {/* Scroll Down Indicator */}
-      <div className={cn(
-        "absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 transition-all duration-500",
-        isZooming ? "opacity-0 translate-y-10" : "animate-bounce"
-      )}>
-        <span className="text-xs font-semibold tracking-[0.3em] uppercase">Scroll Down</span>
-        <ChevronDown className="h-6 w-6" />
       </div>
     </div>
   );
