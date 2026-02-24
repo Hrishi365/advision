@@ -61,7 +61,7 @@ export default function SplashScreen() {
     <div
       id="splash-overlay"
       className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#006837] transition-all duration-1000 ease-in-out select-none",
+        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#F5F5F5] transition-all duration-1000 ease-in-out select-none",
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       )}
     >
@@ -69,24 +69,24 @@ export default function SplashScreen() {
         "text-center px-4 transition-all duration-1000 ease-in",
         isZooming && "animate-splash-zoom"
       )}>
-        <h1 className="text-white text-5xl md:text-8xl font-black tracking-tighter uppercase font-headline animate-splash-logo mb-6">
+        <h1 className="text-[#006837] text-5xl md:text-8xl font-black tracking-tighter uppercase font-headline animate-splash-logo mb-6">
           AM Communication
         </h1>
         <div className={cn(
-          "flex items-center justify-center gap-4 md:gap-8 text-white/80 text-sm md:text-xl font-medium tracking-[0.2em] uppercase transition-opacity duration-500",
+          "flex items-center justify-center gap-4 md:gap-8 text-[#006837]/80 text-sm md:text-xl font-medium tracking-[0.2em] uppercase transition-opacity duration-500",
           isZooming && "opacity-0"
         )}>
           <span className="animate-splash-word-1">Advertising</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-splash-word-2" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#006837]/30 animate-splash-word-2" />
           <span className="animate-splash-word-2">Event</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-splash-word-3" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#006837]/30 animate-splash-word-3" />
           <span className="animate-splash-word-3">Marketing</span>
         </div>
       </div>
 
       {/* Scroll Down Indicator */}
       <div className={cn(
-        "absolute bottom-12 left-1/2 -translate-x-1/2 text-white/60 flex flex-col items-center gap-2 transition-opacity duration-500",
+        "absolute bottom-12 left-1/2 -translate-x-1/2 text-[#006837]/60 flex flex-col items-center gap-2 transition-opacity duration-500",
         isZooming ? "opacity-0" : "opacity-100"
       )}>
         <span className="text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase animate-pulse">Scroll Down</span>
