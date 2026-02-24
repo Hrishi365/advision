@@ -114,11 +114,13 @@
 @keyframes word-reveal {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(20px) scale(0.9);
+    filter: blur(10px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
@@ -154,17 +156,17 @@
 
 .animate-splash-word-1 {
   opacity: 0;
-  animation: word-reveal 0.6s ease-out 0.8s forwards;
+  animation: word-reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s forwards;
 }
 
 .animate-splash-word-2 {
   opacity: 0;
-  animation: word-reveal 0.6s ease-out 1.2s forwards;
+  animation: word-reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s forwards;
 }
 
 .animate-splash-word-3 {
   opacity: 0;
-  animation: word-reveal 0.6s ease-out 1.6s forwards;
+  animation: word-reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.6s forwards;
 }
 
 .animate-splash-zoom {
