@@ -15,17 +15,24 @@ export default function SplashScreen() {
     if (isRevealed) return;
     setIsRevealed(true);
     
-    // Start exit sequence immediately for responsiveness
+    // Start exit sequence
     setIsZooming(true);
-    setIsVisible(false);
+    
+    // Smoothly fade the entire overlay as the zoom happens
+    const fadeTimer = setTimeout(() => {
+      setIsVisible(false);
+    }, 400);
 
-    // Remove from DOM after the fastest transition completes (600ms)
+    // Remove from DOM after the cinematic animation completes (1.2s duration in CSS)
     const removeTimer = setTimeout(() => {
       setShouldRender(false);
       document.body.style.overflow = 'unset';
-    }, 600);
+    }, 1200);
 
-    return () => clearTimeout(removeTimer);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
   }, [isRevealed]);
 
   useEffect(() => {
@@ -34,7 +41,7 @@ export default function SplashScreen() {
     document.body.style.overflow = 'hidden';
 
     const handleWheel = (e: WheelEvent) => {
-      if (e.deltaY > 5) { // Small threshold for immediate response
+      if (e.deltaY > 5) { // Responsive threshold
         handleReveal();
       }
     };
@@ -46,7 +53,7 @@ export default function SplashScreen() {
     const handleTouchMove = (e: TouchEvent) => {
       if (touchStartRef.current !== null) {
         const deltaY = touchStartRef.current - e.touches[0].clientY;
-        if (deltaY > 10) { // Responsive swipe threshold
+        if (deltaY > 10) { // Swipe threshold
           handleReveal();
         }
       }
@@ -75,19 +82,19 @@ export default function SplashScreen() {
     <div
       id="splash-overlay"
       className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#006837] transition-all duration-500 ease-in-out select-none",
+        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#006837] transition-all duration-1000 ease-in-out select-none",
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       )}
     >
       <div className={cn(
-        "text-center px-4 transition-all duration-500 ease-in",
+        "text-center px-4 transition-all duration-1000 ease-in",
         isZooming && "animate-splash-zoom"
       )}>
         <h1 className="text-white text-5xl md:text-8xl font-black tracking-tighter uppercase font-headline animate-splash-logo mb-6">
           AM Communication
         </h1>
         <div className={cn(
-          "flex items-center justify-center gap-4 md:gap-8 text-white/80 text-sm md:text-xl font-medium tracking-[0.2em] uppercase transition-opacity duration-300",
+          "flex items-center justify-center gap-4 md:gap-8 text-white/80 text-sm md:text-xl font-medium tracking-[0.2em] uppercase transition-opacity duration-500",
           isZooming && "opacity-0"
         )}>
           <span className="animate-splash-word-1">Advertising</span>
@@ -100,7 +107,7 @@ export default function SplashScreen() {
 
       {/* Scroll Down Indicator */}
       <div className={cn(
-        "absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 transition-all duration-300",
+        "absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 transition-all duration-500",
         isZooming ? "opacity-0 translate-y-10" : "animate-bounce"
       )}>
         <span className="text-xs font-semibold tracking-[0.3em] uppercase">Scroll Down</span>
