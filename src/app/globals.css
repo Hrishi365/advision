@@ -99,7 +99,7 @@
   }
 }
 
-/* Splash Screen Animations - Accelerated for 2s total */
+/* Splash Screen Animations - Accelerated */
 @keyframes splash-fade-in-scale {
   0% {
     opacity: 0;
@@ -128,7 +128,7 @@
     opacity: 1;
   }
   100% {
-    transform: scale(30);
+    transform: scale(40);
     opacity: 0;
   }
 }
@@ -154,21 +154,21 @@
 
 .animate-splash-word-1 {
   opacity: 0;
-  animation: word-reveal 0.3s ease-out 0.4s forwards;
+  animation: word-reveal 0.3s ease-out 0.3s forwards;
 }
 
 .animate-splash-word-2 {
   opacity: 0;
-  animation: word-reveal 0.3s ease-out 0.6s forwards;
+  animation: word-reveal 0.3s ease-out 0.45s forwards;
 }
 
 .animate-splash-word-3 {
   opacity: 0;
-  animation: word-reveal 0.3s ease-out 0.8s forwards;
+  animation: word-reveal 0.3s ease-out 0.6s forwards;
 }
 
 .animate-splash-zoom {
-  animation: splash-zoom-through 0.8s ease-in forwards;
+  animation: splash-zoom-through 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   transform-origin: 50% 50%;
 }
 
