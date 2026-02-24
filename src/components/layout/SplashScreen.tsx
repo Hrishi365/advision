@@ -61,7 +61,7 @@ export default function SplashScreen() {
     <div
       id="splash-overlay"
       className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#F5F5F5] transition-all duration-1000 ease-in-out select-none",
+        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#1A1A1A] transition-all duration-1000 ease-in-out select-none",
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       )}
     >
