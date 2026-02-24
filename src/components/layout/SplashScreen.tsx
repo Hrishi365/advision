@@ -1,27 +1,24 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { cn } from "@/lib/utils";
+import { ChevronDown } from "lucide-react";
 
 export default function SplashScreen() {
   const [isVisible, setIsVisible] = useState(true);
   const [isZooming, setIsZooming] = useState(false);
   const [shouldRender, setShouldRender] = useState(true);
+  const [isRevealed, setIsRevealed] = useState(false);
+  const touchStartRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    // Force scroll to top and lock scroll during animation to prevent jumping
-    window.scrollTo(0, 0);
-    document.body.style.overflow = 'hidden';
+  const handleReveal = useCallback(() => {
+    if (isRevealed) return;
+    setIsRevealed(true);
     
-    // Total duration target: ~2 seconds
-    
-    // 1.2s: Start "Coming forward" zoom animation
-    const zoomTimer = setTimeout(() => {
-      setIsZooming(true);
-    }, 1200);
+    // Start "Coming forward" zoom animation
+    setIsZooming(true);
 
-    // 1.8s: Start total overlay fade out
+    // Total duration for reveal sequence
     const fadeOutTimer = setTimeout(() => {
       setIsVisible(false);
       // Remove from DOM after transition completes
@@ -31,14 +28,51 @@ export default function SplashScreen() {
         document.body.style.overflow = 'unset';
       }, 600);
       return () => clearTimeout(removeTimer);
-    }, 1800);
+    }, 800);
+
+    return () => clearTimeout(fadeOutTimer);
+  }, [isRevealed]);
+
+  useEffect(() => {
+    // Force scroll to top and lock scroll during animation
+    window.scrollTo(0, 0);
+    document.body.style.overflow = 'hidden';
+
+    const handleWheel = (e: WheelEvent) => {
+      if (e.deltaY > 0) {
+        handleReveal();
+      }
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartRef.current = e.touches[0].clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (touchStartRef.current !== null) {
+        const deltaY = touchStartRef.current - e.touches[0].clientY;
+        if (deltaY > 20) { // Small threshold for swipe
+          handleReveal();
+        }
+      }
+    };
+
+    const overlay = document.getElementById("splash-overlay");
+    if (overlay) {
+      overlay.addEventListener("wheel", handleWheel, { passive: true });
+      overlay.addEventListener("touchstart", handleTouchStart, { passive: true });
+      overlay.addEventListener("touchmove", handleTouchMove, { passive: true });
+    }
 
     return () => {
-      clearTimeout(zoomTimer);
-      clearTimeout(fadeOutTimer);
+      if (overlay) {
+        overlay.removeEventListener("wheel", handleWheel);
+        overlay.removeEventListener("touchstart", handleTouchStart);
+        overlay.removeEventListener("touchmove", handleTouchMove);
+      }
       document.body.style.overflow = 'unset';
     };
-  }, []);
+  }, [handleReveal]);
 
   if (!shouldRender) return null;
 
@@ -46,7 +80,7 @@ export default function SplashScreen() {
     <div
       id="splash-overlay"
       className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#006837] transition-opacity duration-700",
+        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#006837] transition-opacity duration-700 select-none",
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       )}
     >
@@ -67,6 +101,15 @@ export default function SplashScreen() {
           <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-splash-word-3" />
           <span className="animate-splash-word-3">Marketing</span>
         </div>
+      </div>
+
+      {/* Scroll Down Indicator */}
+      <div className={cn(
+        "absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 transition-all duration-500",
+        isZooming ? "opacity-0 translate-y-10" : "animate-bounce"
+      )}>
+        <span className="text-xs font-semibold tracking-[0.3em] uppercase">Scroll Down</span>
+        <ChevronDown className="h-6 w-6" />
       </div>
     </div>
   );
