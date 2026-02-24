@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -26,7 +25,9 @@ export default function SplashScreen() {
     // Remove from DOM after the cinematic animation completes (1.2s duration in CSS)
     const removeTimer = setTimeout(() => {
       setShouldRender(false);
-      document.body.style.overflow = 'unset';
+      if (typeof window !== 'undefined') {
+        document.body.style.overflow = 'unset';
+      }
     }, 1200);
 
     return () => {
@@ -37,8 +38,10 @@ export default function SplashScreen() {
 
   useEffect(() => {
     // Lock scroll and ensure top
-    window.scrollTo(0, 0);
-    document.body.style.overflow = 'hidden';
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+      document.body.style.overflow = 'hidden';
+    }
 
     // Listen for scroll/swipe events to trigger the exit
     const handleScroll = () => {
@@ -51,7 +54,9 @@ export default function SplashScreen() {
     return () => {
       window.removeEventListener('wheel', handleScroll);
       window.removeEventListener('touchmove', handleScroll);
-      document.body.style.overflow = 'unset';
+      if (typeof window !== 'undefined') {
+        document.body.style.overflow = 'unset';
+      }
     };
   }, [startExitSequence]);
 
@@ -91,6 +96,16 @@ export default function SplashScreen() {
       )}>
         <span className="text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase animate-pulse">Scroll Down</span>
         <ChevronDown className="w-5 h-5 md:w-6 md:h-6 animate-bounce" />
+      </div>
+
+      {/* Bottom Right Tagline */}
+      <div className={cn(
+        "absolute bottom-8 right-8 text-[#006837]/70 text-right transition-opacity duration-500 hidden sm:block",
+        isZooming ? "opacity-0" : "opacity-100"
+      )}>
+        <p className="italic text-xs md:text-sm font-medium tracking-wider">
+          "Infinite Possibilities Within......Explore Outdoor With Us"
+        </p>
       </div>
     </div>
   );
