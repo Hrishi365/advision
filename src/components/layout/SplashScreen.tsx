@@ -1,14 +1,20 @@
+
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { cn } from "@/lib/utils";
+import { ChevronDown } from "lucide-react";
 
 export default function SplashScreen() {
   const [isVisible, setIsVisible] = useState(true);
   const [isZooming, setIsZooming] = useState(false);
   const [shouldRender, setShouldRender] = useState(true);
+  const sequenceStarted = useRef(false);
 
   const startExitSequence = useCallback(() => {
+    if (sequenceStarted.current) return;
+    sequenceStarted.current = true;
+
     // Start zoom animation
     setIsZooming(true);
     
@@ -34,14 +40,17 @@ export default function SplashScreen() {
     window.scrollTo(0, 0);
     document.body.style.overflow = 'hidden';
 
-    // Timer to start the exit sequence (after sub-words have appeared)
-    // Words finish appearing at 1.6s (start) + 0.8s (duration) = 2.4s
-    const timer = setTimeout(() => {
+    // Listen for scroll/swipe events to trigger the exit
+    const handleScroll = () => {
       startExitSequence();
-    }, 2500);
+    };
+
+    window.addEventListener('wheel', handleScroll, { passive: true });
+    window.addEventListener('touchmove', handleScroll, { passive: true });
 
     return () => {
-      clearTimeout(timer);
+      window.removeEventListener('wheel', handleScroll);
+      window.removeEventListener('touchmove', handleScroll);
       document.body.style.overflow = 'unset';
     };
   }, [startExitSequence]);
@@ -73,6 +82,15 @@ export default function SplashScreen() {
           <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-splash-word-3" />
           <span className="animate-splash-word-3">Marketing</span>
         </div>
+      </div>
+
+      {/* Scroll Down Indicator */}
+      <div className={cn(
+        "absolute bottom-12 left-1/2 -translate-x-1/2 text-white/60 flex flex-col items-center gap-2 transition-opacity duration-500",
+        isZooming ? "opacity-0" : "opacity-100"
+      )}>
+        <span className="text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase animate-pulse">Scroll Down</span>
+        <ChevronDown className="w-5 h-5 md:w-6 md:h-6 animate-bounce" />
       </div>
     </div>
   );
