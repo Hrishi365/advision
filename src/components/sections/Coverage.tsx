@@ -56,7 +56,7 @@ export default function Coverage() {
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
             Outdoor Advertising Coverage in Northeast India
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-black max-w-2xl mx-auto">
             We have a strong presence across all Northeast states, offering unique advertising opportunities for your brand.
           </p>
         </div>

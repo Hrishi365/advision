@@ -169,7 +169,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
       <main className="flex-1 bg-background">
         {/* Breadcrumbs */}
         <nav className="container mx-auto px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center text-sm text-muted-foreground gap-2">
+          <div className="flex items-center text-sm text-black gap-2">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="h-4 w-4" />
             <Link href="/#solutions" className="hover:text-primary transition-colors">Deliverables</Link>
@@ -192,14 +192,14 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
                 <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">
                   {solution.title}
                 </h1>
-                <p className="text-xl text-muted-foreground leading-relaxed">
+                <p className="text-xl text-black leading-relaxed">
                   {solution.description}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                   {solution.features.map((feature: string) => (
                     <div key={feature} className="flex items-center gap-2">
                       <div className="h-2 w-2 rounded-full bg-accent" />
-                      <span className="text-base font-medium">{feature}</span>
+                      <span className="text-base font-medium text-black">{feature}</span>
                     </div>
                   ))}
                 </div>
@@ -229,7 +229,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold font-headline text-primary mb-4">Gallery & Inventory</h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-lg text-black max-w-2xl mx-auto">
                 Explore our premium inventory and successful campaigns across major cities in Northeast India.
               </p>
             </div>

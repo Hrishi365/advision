@@ -59,7 +59,7 @@ export default function Contact() {
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-accent">
             Contact AM Communication for Outdoor Advertising in Northeast India
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-black max-w-2xl mx-auto">
             Get in touch for the best <strong>billboard and outdoor media solutions</strong> across Assam and Northeast India.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold font-headline">Registered Office</h3>
-                  <p className="text-muted-foreground">
+                  <p className="text-black">
                     H.NO. 35, Dr. RP Road, Dispur, Last Gate,
                     Guwahati
                     PIN-781006 , ASSAM
@@ -85,7 +85,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold font-headline">Email Us</h3>
-                  <p className="text-muted-foreground">marketing@amcom.co.in</p>
+                  <p className="text-black">marketing@amcom.co.in</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -94,7 +94,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold font-headline">Call Us</h3>
-                  <p className="text-muted-foreground">98644-26061</p>
+                  <p className="text-black">98644-26061</p>
                 </div>
               </div>
               <Button asChild className="w-full sm:w-auto" variant="outline">

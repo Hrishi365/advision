@@ -155,7 +155,7 @@ export default function Solutions() {
                       "flex items-center gap-4 p-3 text-left rounded-lg transition-colors w-full",
                       activeSolution.name === solution.name
                         ? "bg-primary/10 text-primary font-semibold"
-                        : "text-muted-foreground hover:bg-gray-100 hover:text-foreground"
+                        : "text-black hover:bg-gray-100 hover:text-foreground"
                     )}
                   >
                     <div className="text-primary">{solution.icon}</div>
@@ -185,7 +185,7 @@ export default function Solutions() {
                     <h3 className="text-2xl font-bold font-headline text-primary">
                       {activeSolution.content.title}
                     </h3>
-                    <p className="text-muted-foreground text-base text-justify">
+                    <p className="text-black text-base text-justify">
                       {activeSolution.content.description}
                     </p>
                   </div>

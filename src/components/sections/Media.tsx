@@ -29,7 +29,7 @@ export default function Media() {
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
             Our Media Inventory in Northeast India
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-black max-w-2xl mx-auto">
             Explore a selection of our premium <strong>outdoor advertising media</strong> across major cities of Northeast India.
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function Media() {
           ))}
         </div>
         <div className="mt-12 text-center">
-          <p className="text-xl font-medium text-muted-foreground animate-pulse">
+          <p className="text-xl font-medium text-black animate-pulse">
             ...and many more media locations across all Northeast states!
           </p>
         </div>

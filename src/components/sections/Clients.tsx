@@ -34,7 +34,7 @@ export default function Clients() {
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
             Our Esteemed Clients
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-black max-w-2xl mx-auto">
             We are proud to have partnered with leading brands across various industries.
           </p>
         </div>
@@ -54,7 +54,7 @@ export default function Clients() {
           ))}
         </div>
         <div className="mt-16 text-center">
-          <p className="text-xl font-medium text-muted-foreground animate-pulse">
+          <p className="text-xl font-medium text-black animate-pulse">
             ...and many more clients across diverse industries!
           </p>
         </div>

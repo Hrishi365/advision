@@ -15,10 +15,10 @@ export default function About() {
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-primary">
               OOH Media Agency in Northeast India: Your Vision, Amplified
             </h2>
-            <p className="text-lg text-muted-foreground text-justify">
+            <p className="text-lg text-black text-justify">
               With over 15 years of experience in the out-of-home advertising industry, AM Communication has established itself as a leader in creating high-impact campaigns. We provide professional <strong>Outdoor Advertising in Northeast India</strong> using the latest technology to give your brand the best edge in the marketplace.
             </p>
-            <p className="text-lg text-muted-foreground text-justify">
+            <p className="text-lg text-black text-justify">
               Our mission is to deliver measurable results and exceptional service, ensuring your message reaches the right people at the right time. We are a trusted <strong>OOH media agency in Northeast India</strong>, building lasting partnerships based on trust and transparency.
             </p>
           </div>
