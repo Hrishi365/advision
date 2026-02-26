@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 
@@ -22,7 +23,7 @@ export default function SplashScreen() {
       setIsVisible(false);
     }, 400);
 
-    // Remove from DOM after the cinematic animation completes (1.2s duration in CSS)
+    // Remove from DOM after the cinematic animation completes
     const removeTimer = setTimeout(() => {
       setShouldRender(false);
       if (typeof window !== 'undefined') {
@@ -71,21 +72,17 @@ export default function SplashScreen() {
       )}
     >
       <div className={cn(
-        "text-center px-4 transition-all duration-1000 ease-in",
+        "relative w-full max-w-4xl aspect-[16/9] px-4 transition-all duration-1000 ease-in flex items-center justify-center",
         isZooming && "animate-splash-zoom"
       )}>
-        <h1 className="text-[#006837] text-5xl md:text-8xl font-black tracking-tighter uppercase font-headline animate-splash-logo mb-6">
-          AM Communication
-        </h1>
-        <div className={cn(
-          "flex items-center justify-center gap-4 md:gap-8 text-[#006837]/80 text-sm md:text-xl font-medium tracking-[0.2em] uppercase transition-opacity duration-500",
-          isZooming && "opacity-0"
-        )}>
-          <span className="animate-splash-word-1">Advertising</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#006837]/30 animate-splash-word-2" />
-          <span className="animate-splash-word-2">Event</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#006837]/30 animate-splash-word-3" />
-          <span className="animate-splash-word-3">Marketing</span>
+        <div className="relative w-full h-full animate-splash-logo">
+          <Image
+            src="/image/Final First Page001.png"
+            alt="AM Communication Branding"
+            fill
+            priority
+            className="object-contain"
+          />
         </div>
       </div>
 
