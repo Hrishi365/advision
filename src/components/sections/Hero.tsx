@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -21,13 +20,13 @@ export default function Hero() {
     .filter((img): img is NonNullable<typeof img> => img !== undefined);
 
   return (
-    <section id="home" className="w-full relative">
+    <section id="home" className="w-full relative overflow-hidden">
       <Carousel
         className="w-full"
         plugins={[
           Autoplay({
-            delay: 5000,
-            stopOnInteraction: true,
+            delay: 6000,
+            stopOnInteraction: false,
           }),
         ]}
         opts={{
@@ -37,27 +36,27 @@ export default function Hero() {
         <CarouselContent className="h-[70vh]">
           {heroImages.map((image, index) => (
             <CarouselItem key={index} className="h-full">
-              <div className="relative w-full h-full">
+              <div className="relative w-full h-full overflow-hidden">
                 <Image
                   src={image.imageUrl}
                   alt={image.description || "Billboard Advertising in Northeast India"}
                   fill
-                  className="object-cover"
+                  className="object-cover animate-ken-burns"
                   priority={index === 0}
                 />
               </div>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none ml-12" />
-        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none mr-12" />
+        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none ml-12 hidden md:flex" />
+        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none mr-12 hidden md:flex" />
       </Carousel>
       <div className="absolute inset-0 bg-white/30 flex items-center justify-center pointer-events-none">
         <div className="text-center space-y-4 px-4">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline opacity-0 animate-fade-in-down text-black">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline opacity-0 animate-fade-in-down text-black drop-shadow-sm">
             Outdoor Advertising Solutions in Northeast India
           </h1>
-          <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up text-black font-medium">
+          <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up text-black font-medium drop-shadow-sm">
             Reach Millions, One Media. Turning Vision into Your Landmark. A pioneer in Northeast India Outdoor Advertising.
           </p>
         </div>
