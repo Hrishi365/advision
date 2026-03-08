@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -58,11 +57,11 @@ export default function Hero() {
         <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none mr-12" />
       </Carousel>
       <div className="absolute inset-0 bg-white/30 flex items-center justify-center pointer-events-none">
-        <div className="text-center text-black space-y-4 px-4">
+        <div className="text-center space-y-4 px-4">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline opacity-0 animate-fade-in-down text-black">
             Outdoor Advertising Solutions in Northeast India
           </h1>
-          <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up text-black">
+          <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up text-black font-medium">
             Reach Millions, One Media. Turning Vision into Your Landmark. A pioneer in Northeast India Outdoor Advertising.
           </p>
         </div>
