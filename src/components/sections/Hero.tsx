@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -33,7 +34,7 @@ export default function Hero() {
           loop: true,
         }}
       >
-        <CarouselContent className="h-[70vh]">
+        <CarouselContent className="h-[75vh] md:h-[85vh]">
           {heroImages.map((image, index) => (
             <CarouselItem key={index} className="h-full">
               <div className="relative w-full h-full overflow-hidden">
@@ -48,16 +49,19 @@ export default function Hero() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none ml-12 hidden md:flex" />
-        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white bg-black/20 hover:bg-black/50 border-none mr-12 hidden md:flex" />
+        <CarouselPrevious className="absolute left-6 top-1/2 -translate-y-1/2 z-10 text-white bg-black/30 hover:bg-primary/80 border-none hidden md:flex" />
+        <CarouselNext className="absolute right-6 top-1/2 -translate-y-1/2 z-10 text-white bg-black/30 hover:bg-primary/80 border-none hidden md:flex" />
       </Carousel>
-      <div className="absolute inset-0 bg-white/30 flex items-center justify-center pointer-events-none">
-        <div className="text-center space-y-4 px-4">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline opacity-0 animate-fade-in-down text-black drop-shadow-sm">
-            Outdoor Advertising Solutions in Northeast India
+      
+      {/* Cinematic Overlay */}
+      <div className="absolute inset-0 bg-black/30 flex items-center justify-center pointer-events-none">
+        <div className="text-center space-y-6 px-4 max-w-5xl">
+          <h1 className="text-4xl md:text-7xl font-extrabold tracking-tighter font-headline opacity-0 animate-fade-in-down text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)] leading-[1.1]">
+            Outdoor Advertising Solutions <br className="hidden md:block" /> in Northeast India
           </h1>
-          <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-0 animate-fade-in-up text-black font-medium drop-shadow-sm">
-            Reach Millions, One Media. Turning Vision into Your Landmark. A pioneer in Northeast India Outdoor Advertising.
+          <div className="h-1 w-24 bg-accent mx-auto opacity-0 animate-fade-in-up shadow-lg" style={{ animationDelay: '0.5s' }} />
+          <p className="text-lg md:text-2xl max-w-3xl mx-auto opacity-0 animate-fade-in-up text-white font-medium tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            Reach Millions, One Media. Turning Vision into Your Landmark. <br className="hidden md:block" /> A pioneer in Northeast India Outdoor Advertising.
           </p>
         </div>
       </div>
