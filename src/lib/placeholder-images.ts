@@ -1,3 +1,4 @@
+
 export type ImagePlaceholder = {
   id: string;
   description: string;
@@ -10,19 +11,19 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "hero-billboard",
     "description": "Outdoor advertising billboard 1",
-    "imageUrl": "/image/hero 1 amcom.jpeg",
+    "imageUrl": "/hero%20section/1.jpg",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-billboard-2",
     "description": "Outdoor advertising billboard 2",
-    "imageUrl": "/image/ad2.jpg",
+    "imageUrl": "/hero%20section/2.jpg",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-billboard-3",
     "description": "Outdoor advertising billboard 3",
-    "imageUrl": "/image/ad3.jpg",
+    "imageUrl": "/hero%20section/3.jpg",
     "imageHint": "outdoor advertising"
   },
   {
