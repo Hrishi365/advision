@@ -1,4 +1,3 @@
-
 export type ImagePlaceholder = {
   id: string;
   description: string;
@@ -11,55 +10,55 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     "id": "hero-1",
     "description": "Outdoor advertising billboard 1",
-    "imageUrl": "/hero%20section/1.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-1.webp",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-2",
     "description": "Outdoor advertising billboard 2",
-    "imageUrl": "/hero%20section/2.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-2.webp",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-3",
     "description": "Outdoor advertising billboard 3",
-    "imageUrl": "/hero%20section/3.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-3.webp",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-4",
     "description": "Outdoor advertising billboard 4",
-    "imageUrl": "/hero%20section/4.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-4.webp",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-5",
     "description": "Outdoor advertising billboard 5",
-    "imageUrl": "/hero%20section/5.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-5.webp",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-6",
     "description": "Outdoor advertising billboard 6",
-    "imageUrl": "/hero%20section/6.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-6.webp",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-7",
     "description": "Outdoor advertising billboard 7",
-    "imageUrl": "/hero%20section/7.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-7.webp",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-8",
     "description": "Outdoor advertising billboard 8",
-    "imageUrl": "/hero%20section/8.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-8.webp",
     "imageHint": "outdoor advertising"
   },
   {
     "id": "hero-9",
     "description": "Outdoor advertising billboard 9",
-    "imageUrl": "/hero%20section/9.jpg.jpeg",
+    "imageUrl": "/hero%20section/hero-9.webp",
     "imageHint": "outdoor advertising"
   },
   {
