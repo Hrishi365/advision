@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -13,16 +14,11 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 
 export default function Hero() {
-  const heroImages = ["hero-billboard", "hero-billboard-2", "hero-billboard-3"]
+  const heroIds = ["hero-1", "hero-2", "hero-3", "hero-4", "hero-5", "hero-6", "hero-7", "hero-8", "hero-9"];
+  
+  const heroImages = heroIds
     .map((id) => PlaceHolderImages.find((img) => img.id === id))
     .filter((img): img is NonNullable<typeof img> => img !== undefined);
-
-  // Specific alt texts for SEO
-  const seoAlts = [
-    "Billboard Campaign in Northeast India",
-    "Outdoor Advertising in Northeast India",
-    "Hoarding Advertising in Guwahati"
-  ];
 
   return (
     <section id="home" className="w-full relative">
@@ -44,7 +40,7 @@ export default function Hero() {
               <div className="relative w-full h-full">
                 <Image
                   src={image.imageUrl}
-                  alt={seoAlts[index] || "Billboard Advertising in Northeast India"}
+                  alt={image.description || "Billboard Advertising in Northeast India"}
                   fill
                   className="object-cover"
                   priority={index === 0}

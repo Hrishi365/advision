@@ -1,3 +1,4 @@
+
 export type ImagePlaceholder = {
   id: string;
   description: string;
@@ -8,21 +9,57 @@ export type ImagePlaceholder = {
 
 export const PlaceHolderImages: ImagePlaceholder[] = [
   {
-    "id": "hero-billboard",
+    "id": "hero-1",
     "description": "Outdoor advertising billboard 1",
-    "imageUrl": "/hero%20section/1.jpg",
+    "imageUrl": "/hero%20section/1.jpg.jpeg",
     "imageHint": "outdoor advertising"
   },
   {
-    "id": "hero-billboard-2",
+    "id": "hero-2",
     "description": "Outdoor advertising billboard 2",
-    "imageUrl": "/hero%20section/2.jpg",
+    "imageUrl": "/hero%20section/2.jpg.jpeg",
     "imageHint": "outdoor advertising"
   },
   {
-    "id": "hero-billboard-3",
+    "id": "hero-3",
     "description": "Outdoor advertising billboard 3",
-    "imageUrl": "/hero%20section/3.jpg",
+    "imageUrl": "/hero%20section/3.jpg.jpeg",
+    "imageHint": "outdoor advertising"
+  },
+  {
+    "id": "hero-4",
+    "description": "Outdoor advertising billboard 4",
+    "imageUrl": "/hero%20section/4.jpg.jpeg",
+    "imageHint": "outdoor advertising"
+  },
+  {
+    "id": "hero-5",
+    "description": "Outdoor advertising billboard 5",
+    "imageUrl": "/hero%20section/5.jpg.jpeg",
+    "imageHint": "outdoor advertising"
+  },
+  {
+    "id": "hero-6",
+    "description": "Outdoor advertising billboard 6",
+    "imageUrl": "/hero%20section/6.jpg.jpeg",
+    "imageHint": "outdoor advertising"
+  },
+  {
+    "id": "hero-7",
+    "description": "Outdoor advertising billboard 7",
+    "imageUrl": "/hero%20section/7.jpg.jpeg",
+    "imageHint": "outdoor advertising"
+  },
+  {
+    "id": "hero-8",
+    "description": "Outdoor advertising billboard 8",
+    "imageUrl": "/hero%20section/8.jpg.jpeg",
+    "imageHint": "outdoor advertising"
+  },
+  {
+    "id": "hero-9",
+    "description": "Outdoor advertising billboard 9",
+    "imageUrl": "/hero%20section/9.jpg.jpeg",
     "imageHint": "outdoor advertising"
   },
   {
