@@ -39,7 +39,11 @@ export default function Contact() {
   const { toast } = useToast();
   const firestore = useFirestore();
   
-  const contactRef = useMemoFirebase(() => doc(firestore, 'contact_info', 'main'), [firestore]);
+  const contactRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'contact_info', 'main');
+  }, [firestore]);
+  
   const { data: dbContact } = useDoc(contactRef);
 
   const displayContact = {

@@ -15,7 +15,11 @@ import { Save } from 'lucide-react';
  */
 export default function ContactEditor() {
   const firestore = useFirestore();
-  const contactRef = useMemoFirebase(() => doc(firestore, 'contact_info', 'main'), [firestore]);
+  const contactRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'contact_info', 'main');
+  }, [firestore]);
+  
   const { data: contactData } = useDoc(contactRef);
 
   const [address, setAddress] = useState('');
@@ -31,6 +35,7 @@ export default function ContactEditor() {
   }, [contactData]);
 
   const handleSave = () => {
+    if (!contactRef) return;
     setDocumentNonBlocking(contactRef, {
       id: 'main',
       address,

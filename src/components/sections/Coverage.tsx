@@ -27,7 +27,11 @@ export default function Coverage() {
   const sectionRef = useRef<HTMLDivElement>(null);
   
   const firestore = useFirestore();
-  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverage_regions'), [firestore]);
+  const coverageRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'coverage_regions');
+  }, [firestore]);
+  
   const { data: dbCoverage } = useCollection(coverageRef);
 
   useEffect(() => {

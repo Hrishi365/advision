@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useUser, useDoc, useMemoFirebase, useFirestore, useCollection } from '@/firebase';
@@ -10,7 +9,6 @@ import { Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { initializeFirestore } from '@/lib/initFirestore';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Logo from '@/components/layout/Logo';
 
 /**
@@ -23,7 +21,11 @@ export default function AdminPage() {
   const [isInitializing, setIsInitializing] = useState(true);
 
   // Check if any admin exists to determine if registration should be allowed
-  const allAdminsRef = useMemoFirebase(() => collection(firestore, 'roles_admin'), [firestore]);
+  const allAdminsRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'roles_admin');
+  }, [firestore]);
+  
   const { data: allAdminRoles, isLoading: isAllAdminsLoading } = useCollection(allAdminsRef);
 
   // Run the Firestore initializer once when the database is available
@@ -32,6 +34,8 @@ export default function AdminPage() {
       initializeFirestore(firestore).finally(() => {
         setIsInitializing(false);
       });
+    } else {
+      setIsInitializing(false);
     }
   }, [firestore]);
 

@@ -20,12 +20,18 @@ interface InventoryItem {
 
 export default function MediaEditor() {
   const firestore = useFirestore();
-  const mediaRef = useMemoFirebase(() => collection(firestore, 'inventory_items'), [firestore]);
+  const mediaRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'inventory_items');
+  }, [firestore]);
+  
   const { data: mediaItems } = useCollection<InventoryItem>(mediaRef);
 
   const handleAdd = () => {
+    if (!firestore) return;
     const id = crypto.randomUUID();
-    setDocumentNonBlocking(doc(mediaRef, id), {
+    const ref = collection(firestore, 'inventory_items');
+    setDocumentNonBlocking(doc(ref, id), {
       id,
       locationName: "Guwahati - Prime Site",
       imageUrl: "https://picsum.photos/seed/media/600/400",
@@ -34,7 +40,8 @@ export default function MediaEditor() {
   };
 
   const updateItem = (id: string, updates: Partial<InventoryItem>) => {
-    updateDocumentNonBlocking(doc(mediaRef, id), updates);
+    if (!firestore) return;
+    updateDocumentNonBlocking(doc(firestore, 'inventory_items', id), updates);
   };
 
   return (
@@ -87,7 +94,10 @@ export default function MediaEditor() {
                 variant="ghost" 
                 size="sm" 
                 className="text-muted-foreground hover:text-destructive"
-                onClick={() => deleteDocumentNonBlocking(doc(mediaRef, item.id))}
+                onClick={() => {
+                  if (!firestore) return;
+                  deleteDocumentNonBlocking(doc(firestore, 'inventory_items', item.id));
+                }}
               >
                 <Trash2 className="h-4 w-4 mr-1" /> Delete
               </Button>

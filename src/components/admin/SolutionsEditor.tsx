@@ -13,12 +13,18 @@ import ImageUploader from './ImageUploader';
 
 export default function SolutionsEditor() {
   const firestore = useFirestore();
-  const solutionsRef = useMemoFirebase(() => collection(firestore, 'solutions'), [firestore]);
+  const solutionsRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'solutions');
+  }, [firestore]);
+  
   const { data: services } = useCollection(solutionsRef);
 
   const handleAdd = () => {
+    if (!firestore) return;
     const id = crypto.randomUUID();
-    setDocumentNonBlocking(doc(solutionsRef, id), {
+    const ref = collection(firestore, 'solutions');
+    setDocumentNonBlocking(doc(ref, id), {
       id,
       title: "New OOH Solution",
       description: "Describe how this advertising medium works.",
@@ -27,7 +33,8 @@ export default function SolutionsEditor() {
   };
 
   const updateService = (id: string, updates: any) => {
-    updateDocumentNonBlocking(doc(solutionsRef, id), updates);
+    if (!firestore) return;
+    updateDocumentNonBlocking(doc(firestore, 'solutions', id), updates);
   };
 
   return (
@@ -67,7 +74,10 @@ export default function SolutionsEditor() {
                     variant="ghost" 
                     size="icon" 
                     className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                    onClick={() => deleteDocumentNonBlocking(doc(solutionsRef, item.id))}
+                    onClick={() => {
+                      if (!firestore) return;
+                      deleteDocumentNonBlocking(doc(firestore, 'solutions', item.id));
+                    }}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

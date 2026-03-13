@@ -18,12 +18,18 @@ interface Region {
 
 export default function CoverageEditor() {
   const firestore = useFirestore();
-  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverage_regions'), [firestore]);
+  const coverageRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'coverage_regions');
+  }, [firestore]);
+  
   const { data: regions } = useCollection<Region>(coverageRef);
 
   const handleAdd = () => {
+    if (!firestore) return;
     const id = crypto.randomUUID();
-    setDocumentNonBlocking(doc(coverageRef, id), {
+    const ref = collection(firestore, 'coverage_regions');
+    setDocumentNonBlocking(doc(ref, id), {
       id,
       regionName: "New State/Region",
       cityNames: []
@@ -31,7 +37,8 @@ export default function CoverageEditor() {
   };
 
   const updateRegion = (id: string, updates: Partial<Region>) => {
-    updateDocumentNonBlocking(doc(coverageRef, id), updates);
+    if (!firestore) return;
+    updateDocumentNonBlocking(doc(firestore, 'coverage_regions', id), updates);
   };
 
   return (
@@ -63,7 +70,10 @@ export default function CoverageEditor() {
                   variant="ghost" 
                   size="icon" 
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                  onClick={() => deleteDocumentNonBlocking(doc(coverageRef, region.id))}
+                  onClick={() => {
+                    if (!firestore) return;
+                    deleteDocumentNonBlocking(doc(firestore, 'coverage_regions', region.id));
+                  }}
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
