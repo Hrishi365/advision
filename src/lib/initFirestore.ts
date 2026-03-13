@@ -1,3 +1,4 @@
+
 'use client';
 
 import { 
@@ -37,19 +38,19 @@ export async function initializeFirestore(db: Firestore) {
         id: 'h1', 
         headline: "Infinite Possibilities within....", 
         subheadline: "Explore the world of outdoor with us", 
-        imageUrl: "/hero section/1.jpg.jpeg" 
+        imageUrl: "/hero section/hero-1.webp" 
       },
       { 
         id: 'h2', 
         headline: "Vibrant Campaigns", 
         subheadline: "Leading the way in Northeast India", 
-        imageUrl: "/hero section/2.jpg.jpeg" 
+        imageUrl: "/hero section/hero-2.webp" 
       },
       { 
         id: 'h3', 
         headline: "Strategic Locations", 
         subheadline: "Your brand, everywhere it matters", 
-        imageUrl: "/hero section/3.jpg.jpeg" 
+        imageUrl: "/hero section/hero-3.webp" 
       },
     ];
     for (const item of defaultHero) {
@@ -107,13 +108,8 @@ export async function initializeFirestore(db: Firestore) {
     console.log('Initialized Contact collection');
   }
 
-  // 6. Roles Admin
-  if (await isCollectionEmpty('roles_admin')) {
-    await setDoc(doc(db, 'roles_admin', 'ADMIN_UID'), {
-      role: "admin"
-    });
-    console.log('Initialized Admin roles placeholder');
-  }
+  // 6. Roles Admin - Note: We NO LONGER create a placeholder. 
+  // This allows the Registration tab to appear for the first user.
 
   console.log('Firestore initialization check complete.');
 }
