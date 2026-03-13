@@ -10,11 +10,11 @@ import { Label } from '@/components/ui/label';
 import { Trash2, Plus } from 'lucide-react';
 
 /**
- * @fileOverview Editor for Coverage areas and city lists.
+ * @fileOverview Editor for Coverage regions.
  */
 export default function CoverageEditor() {
   const firestore = useFirestore();
-  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverage'), [firestore]);
+  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverage_regions'), [firestore]);
   const { data: areas } = useCollection(coverageRef);
 
   const [region, setRegion] = useState('');

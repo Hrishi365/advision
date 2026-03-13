@@ -11,12 +11,12 @@ import { Label } from '@/components/ui/label';
 import { Trash2, Plus } from 'lucide-react';
 
 /**
- * @fileOverview Editor for Deliverables/Services.
+ * @fileOverview Editor for Deliverables/Solutions.
  */
 export default function SolutionsEditor() {
   const firestore = useFirestore();
-  const servicesRef = useMemoFirebase(() => collection(firestore, 'solutions'), [firestore]);
-  const { data: services } = useCollection(servicesRef);
+  const solutionsRef = useMemoFirebase(() => collection(firestore, 'solutions'), [firestore]);
+  const { data: services } = useCollection(solutionsRef);
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -25,7 +25,7 @@ export default function SolutionsEditor() {
   const handleAdd = () => {
     if (!title || !description) return;
     const id = crypto.randomUUID();
-    setDocumentNonBlocking(doc(servicesRef, id), {
+    setDocumentNonBlocking(doc(solutionsRef, id), {
       id,
       title,
       description,
@@ -73,7 +73,7 @@ export default function SolutionsEditor() {
               <h3 className="font-bold">{item.title}</h3>
               <p className="text-sm text-muted-foreground line-clamp-2">{item.description}</p>
             </div>
-            <Button variant="destructive" size="icon" onClick={() => deleteDocumentNonBlocking(doc(servicesRef, item.id))}>
+            <Button variant="destructive" size="icon" onClick={() => deleteDocumentNonBlocking(doc(solutionsRef, item.id))}>
               <Trash2 className="h-4 w-4" />
             </Button>
           </Card>

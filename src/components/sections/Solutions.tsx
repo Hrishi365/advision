@@ -134,20 +134,20 @@ const staticSolutions = [
 ];
 
 /**
- * @fileOverview Hybrid Solutions section.
+ * @fileOverview Hybrid Solutions section listening to Firestore solutions collection.
  */
 export default function Solutions() {
   const firestore = useFirestore();
-  const servicesRef = useMemoFirebase(() => collection(firestore, 'solutions'), [firestore]);
-  const { data: dbServices } = useCollection(servicesRef);
+  const solutionsRef = useMemoFirebase(() => collection(firestore, 'solutions'), [firestore]);
+  const { data: dbServices } = useCollection(solutionsRef);
 
-  const [activeSolution, setActiveSolution] = useState<any>(staticSolutions[0]);
+  const [activeSolution, setActiveSolution] = useState<any>(null);
 
-  // Hybrid logic: Map DB services to the expected component format
+  // Map DB services to component format
   const mappedDbServices = dbServices?.map(s => ({
     name: s.title,
     slug: s.id,
-    icon: <Store className="w-6 h-6" />, // Default icon for dynamic services
+    icon: <Store className="w-6 h-6" />, // Default icon for dynamic
     content: {
       title: s.title,
       description: s.description,
@@ -159,11 +159,15 @@ export default function Solutions() {
   const solutionsData = (mappedDbServices && mappedDbServices.length > 0) ? mappedDbServices : staticSolutions;
 
   useEffect(() => {
-    // If the active solution is no longer in the data (e.g. deleted from CMS), reset to first
-    if (solutionsData.length > 0 && !solutionsData.find((s: any) => s.slug === activeSolution.slug)) {
+    if (!activeSolution && solutionsData.length > 0) {
       setActiveSolution(solutionsData[0]);
     }
-  }, [solutionsData, activeSolution.slug]);
+    if (activeSolution && solutionsData.length > 0 && !solutionsData.find((s: any) => s.slug === activeSolution.slug)) {
+      setActiveSolution(solutionsData[0]);
+    }
+  }, [solutionsData, activeSolution]);
+
+  if (!activeSolution) return null;
 
   const activeImage = activeSolution.content.imageUrl || PlaceHolderImages.find(img => img.id === activeSolution.content.imageId)?.imageUrl;
 

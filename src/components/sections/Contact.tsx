@@ -33,14 +33,13 @@ const formSchema = z.object({
 });
 
 /**
- * @fileOverview Hybrid Contact section.
+ * @fileOverview Hybrid Contact section listening to contact_info.
  */
 export default function Contact() {
   const { toast } = useToast();
   const firestore = useFirestore();
   
-  // Single doc for agency contact details
-  const contactRef = useMemoFirebase(() => doc(firestore, 'contact', 'main'), [firestore]);
+  const contactRef = useMemoFirebase(() => doc(firestore, 'contact_info', 'main'), [firestore]);
   const { data: dbContact } = useDoc(contactRef);
 
   const displayContact = {

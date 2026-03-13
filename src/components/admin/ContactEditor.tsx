@@ -15,7 +15,7 @@ import { Save } from 'lucide-react';
  */
 export default function ContactEditor() {
   const firestore = useFirestore();
-  const contactRef = useMemoFirebase(() => doc(firestore, 'contact', 'main'), [firestore]);
+  const contactRef = useMemoFirebase(() => doc(firestore, 'contact_info', 'main'), [firestore]);
   const { data: contactData } = useDoc(contactRef);
 
   const [address, setAddress] = useState('');

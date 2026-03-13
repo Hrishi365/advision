@@ -10,11 +10,11 @@ import { Label } from '@/components/ui/label';
 import { Trash2, Plus } from 'lucide-react';
 
 /**
- * @fileOverview Editor for Media Inventory items.
+ * @fileOverview Editor for Media Inventory.
  */
 export default function MediaEditor() {
   const firestore = useFirestore();
-  const mediaRef = useMemoFirebase(() => collection(firestore, 'inventory'), [firestore]);
+  const mediaRef = useMemoFirebase(() => collection(firestore, 'inventory_items'), [firestore]);
   const { data: mediaItems } = useCollection(mediaRef);
 
   const [location, setLocation] = useState('');

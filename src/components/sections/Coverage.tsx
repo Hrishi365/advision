@@ -20,14 +20,14 @@ const staticStates = [
 ];
 
 /**
- * @fileOverview Hybrid Coverage section.
+ * @fileOverview Hybrid Coverage section listening to coverage_regions.
  */
 export default function Coverage() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   
   const firestore = useFirestore();
-  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverage'), [firestore]);
+  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverage_regions'), [firestore]);
   const { data: dbCoverage } = useCollection(coverageRef);
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function Coverage() {
         id: area.id,
         name: area.regionName,
         seoAlt: `${area.regionName} Outdoor Coverage`,
-        imageUrl: PlaceHolderImages.find(img => img.id.includes(area.regionName.toLowerCase()))?.imageUrl || "https://picsum.photos/seed/coverage/600/400",
+        imageUrl: PlaceHolderImages.find(img => img.id.toLowerCase().includes(area.regionName.toLowerCase()))?.imageUrl || "https://picsum.photos/seed/coverage/600/400",
         cities: area.cityNames
       }))
     : staticImages;
