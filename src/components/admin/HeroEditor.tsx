@@ -1,17 +1,102 @@
 'use client';
 
 import { useState } from 'react';
-import { useFirestore, useCollection, useMemoFirebase, setDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase';
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Trash2, Plus } from 'lucide-react';
+import { Trash2, Plus, GripVertical, Save } from 'lucide-react';
+import ImageUploader from './ImageUploader';
 
-/**
- * @fileOverview Editor for the Hero Carousel content (hero_slides collection).
- */
+// DND Kit
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+  useSortable,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+
+interface HeroSlide {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  order: number;
+}
+
+function SortableItem({ slide, onDelete }: { slide: HeroSlide; onDelete: (id: string) => void }) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: slide.id });
+  const firestore = useFirestore();
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    zIndex: isDragging ? 10 : 0,
+    opacity: isDragging ? 0.5 : 1,
+  };
+
+  const updateSlide = (updates: Partial<HeroSlide>) => {
+    updateDocumentNonBlocking(doc(firestore, 'hero_slides', slide.id), updates);
+  };
+
+  return (
+    <div ref={setNodeRef} style={style} className="group mb-4">
+      <Card className="border shadow-sm hover:shadow-md transition-shadow">
+        <div className="flex flex-col md:flex-row">
+          <div className="w-full md:w-48 aspect-video relative bg-muted rounded-l-lg overflow-hidden shrink-0">
+            <img src={slide.image} alt={slide.title} className="object-cover w-full h-full" />
+            <div className="absolute top-2 right-2 flex gap-1">
+              <Button size="icon" variant="destructive" className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => onDelete(slide.id)}>
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+          
+          <div className="flex-1 p-4 space-y-3">
+            <div className="flex items-start justify-between">
+              <div className="space-y-1 w-full">
+                <Input 
+                  className="font-bold text-lg border-none p-0 focus-visible:ring-0 bg-transparent" 
+                  value={slide.title}
+                  onChange={(e) => updateSlide({ title: e.target.value })}
+                  placeholder="Slide Headline"
+                />
+                <Input 
+                  className="text-muted-foreground border-none p-0 focus-visible:ring-0 h-auto bg-transparent" 
+                  value={slide.subtitle}
+                  onChange={(e) => updateSlide({ subtitle: e.target.value })}
+                  placeholder="Slide Subheadline"
+                />
+              </div>
+              <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing p-2 text-muted-foreground hover:text-primary transition-colors">
+                <GripVertical className="h-5 w-5" />
+              </div>
+            </div>
+            
+            <ImageUploader 
+              folder="hero" 
+              currentUrl={slide.image} 
+              onUploadComplete={(url) => updateSlide({ image: url })} 
+            />
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
 export default function HeroEditor() {
   const firestore = useFirestore();
   const heroRef = useMemoFirebase(() => {
@@ -19,92 +104,75 @@ export default function HeroEditor() {
     return query(collection(firestore, 'hero_slides'), orderBy('order', 'asc'));
   }, [firestore]);
   
-  const { data: heroItems } = useCollection(heroRef);
+  const { data: heroItems } = useCollection<HeroSlide>(heroRef);
 
-  const [title, setTitle] = useState('');
-  const [subtitle, setSubtitle] = useState('');
-  const [imageUrl, setImageUrl] = useState('');
-  const [order, setOrder] = useState('1');
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  const handleDragEnd = (event: any) => {
+    const { active, over } = event;
+    if (!heroItems || !over || active.id === over.id) return;
+
+    const oldIndex = heroItems.findIndex((i) => i.id === active.id);
+    const newIndex = heroItems.findIndex((i) => i.id === over.id);
+    const newOrder = arrayMove(heroItems, oldIndex, newIndex);
+
+    // Batch update order
+    newOrder.forEach((item, index) => {
+      updateDocumentNonBlocking(doc(firestore, 'hero_slides', item.id), { order: index + 1 });
+    });
+  };
 
   const handleAdd = () => {
-    if (!title || !imageUrl || !firestore) return;
     const id = crypto.randomUUID();
-    const heroCollection = collection(firestore, 'hero_slides');
-    setDocumentNonBlocking(doc(heroCollection, id), {
+    const order = (heroItems?.length || 0) + 1;
+    setDocumentNonBlocking(doc(firestore, 'hero_slides', id), {
       id,
-      title,
-      subtitle,
-      image: imageUrl,
-      order: parseInt(order) || 1
+      title: "New Billboard Campaign",
+      subtitle: "Capturing hearts and minds across the Northeast.",
+      image: "/hero%20section/hero-1.webp",
+      order
     }, { merge: true });
-    
-    // Reset form
-    setTitle('');
-    setSubtitle('');
-    setImageUrl('');
-    setOrder((prev) => (parseInt(prev) + 1).toString());
+  };
+
+  const handleDelete = (id: string) => {
+    deleteDocumentNonBlocking(doc(firestore, 'hero_slides', id));
   };
 
   return (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Add New Hero Slide</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid gap-2">
-            <Label>Headline (Use \n for line breaks)</Label>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Premium Outdoor Solutions \n in Northeast India" />
-          </div>
-          <div className="grid gap-2">
-            <Label>Subheadline (Use \n for line breaks)</Label>
-            <Input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle text..." />
-          </div>
-          <div className="grid gap-2">
-            <Label>Image URL (WebP preferred)</Label>
-            <Input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="/hero%20section/hero-1.webp" />
-          </div>
-          <div className="grid gap-2">
-            <Label>Display Order</Label>
-            <Input type="number" value={order} onChange={(e) => setOrder(e.target.value)} />
-          </div>
-        </CardContent>
-        <CardFooter>
-          <Button onClick={handleAdd} className="w-full">
-            <Plus className="mr-2 h-4 w-4" /> Add Slide
-          </Button>
-        </CardFooter>
-      </Card>
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {heroItems?.map((item) => (
-          <Card key={item.id}>
-            <div className="aspect-video relative overflow-hidden rounded-t-lg bg-muted">
-              <img src={item.image} alt={item.title} className="object-cover w-full h-full" />
-              <div className="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
-                Order: {item.order}
-              </div>
-            </div>
-            <CardContent className="pt-4 space-y-2">
-              <p className="font-bold truncate">{item.title}</p>
-              <p className="text-sm text-muted-foreground truncate">{item.subtitle}</p>
-            </CardContent>
-            <CardFooter className="flex justify-end gap-2">
-              <Button 
-                variant="destructive" 
-                size="sm" 
-                onClick={() => {
-                  if (firestore) {
-                    deleteDocumentNonBlocking(doc(firestore, 'hero_slides', item.id));
-                  }
-                }}
-              >
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
+    <div className="max-w-4xl mx-auto space-y-8">
+      <div className="flex items-center justify-between sticky top-20 z-10 bg-background/80 backdrop-blur py-4">
+        <h2 className="text-xl font-bold">Hero Slide Manager</h2>
+        <Button onClick={handleAdd}>
+          <Plus className="mr-2 h-4 w-4" /> Add Slide
+        </Button>
       </div>
+
+      <DndContext 
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext 
+          items={heroItems?.map(i => i.id) || []}
+          strategy={verticalListSortingStrategy}
+        >
+          {heroItems?.map((slide) => (
+            <SortableItem key={slide.id} slide={slide} onDelete={handleDelete} />
+          ))}
+        </SortableContext>
+      </DndContext>
+
+      {heroItems?.length === 0 && (
+        <div className="text-center py-20 border-2 border-dashed rounded-2xl bg-muted/20">
+          <ImageIcon className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+          <p className="text-muted-foreground font-medium">No hero slides found. Click "Add Slide" to begin.</p>
+        </div>
+      )}
     </div>
   );
 }
