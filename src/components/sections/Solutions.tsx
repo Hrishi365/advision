@@ -138,7 +138,7 @@ const staticSolutions = [
  */
 export default function Solutions() {
   const firestore = useFirestore();
-  const servicesRef = useMemoFirebase(() => collection(firestore, 'services'), [firestore]);
+  const servicesRef = useMemoFirebase(() => collection(firestore, 'solutions'), [firestore]);
   const { data: dbServices } = useCollection(servicesRef);
 
   const [activeSolution, setActiveSolution] = useState<any>(staticSolutions[0]);

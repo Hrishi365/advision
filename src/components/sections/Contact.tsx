@@ -40,7 +40,7 @@ export default function Contact() {
   const firestore = useFirestore();
   
   // Single doc for agency contact details
-  const contactRef = useMemoFirebase(() => doc(firestore, 'contactInfo', 'main'), [firestore]);
+  const contactRef = useMemoFirebase(() => doc(firestore, 'contact', 'main'), [firestore]);
   const { data: dbContact } = useDoc(contactRef);
 
   const displayContact = {

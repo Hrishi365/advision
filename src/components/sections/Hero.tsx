@@ -19,7 +19,7 @@ import Autoplay from "embla-carousel-autoplay";
  */
 export default function Hero() {
   const firestore = useFirestore();
-  const heroCollectionRef = useMemoFirebase(() => collection(firestore, 'heroContent'), [firestore]);
+  const heroCollectionRef = useMemoFirebase(() => collection(firestore, 'hero'), [firestore]);
   const { data: dbHeroItems } = useCollection(heroCollectionRef);
 
   // Fallback static data (optimized .webp billboard images)

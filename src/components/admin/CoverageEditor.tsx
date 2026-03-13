@@ -14,7 +14,7 @@ import { Trash2, Plus } from 'lucide-react';
  */
 export default function CoverageEditor() {
   const firestore = useFirestore();
-  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverageAreas'), [firestore]);
+  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverage'), [firestore]);
   const { data: areas } = useCollection(coverageRef);
 
   const [region, setRegion] = useState('');

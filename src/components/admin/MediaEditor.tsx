@@ -14,7 +14,7 @@ import { Trash2, Plus } from 'lucide-react';
  */
 export default function MediaEditor() {
   const firestore = useFirestore();
-  const mediaRef = useMemoFirebase(() => collection(firestore, 'mediaItems'), [firestore]);
+  const mediaRef = useMemoFirebase(() => collection(firestore, 'inventory'), [firestore]);
   const { data: mediaItems } = useCollection(mediaRef);
 
   const [location, setLocation] = useState('');

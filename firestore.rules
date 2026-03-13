@@ -1,69 +1,39 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // --- HELPER FUNCTIONS ---
-
-    /** @description Checks if the request is from an authenticated user. */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /** @description Checks if the authenticated user has an entry in the roles_admin collection. */
-    function isAdmin() {
-      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
-    }
-
-    // --- COLLECTION RULES ---
-
-    /**
-     * @description Administrative roles collection. 
-     * Read is public to allow the UI to check if any admin exists for first-time registration.
-     * Write is allowed for signed-in users to support the initial registration flow.
-     */
-    match /roles_admin/{adminId} {
+    // Admin role collection
+    match /roles_admin/{docId} {
       allow read: if true;
-      allow write: if isSignedIn();
+      allow write: if request.auth != null;
     }
 
-    /**
-     * @description Global content for the Hero section.
-     */
-    match /heroContent/{heroContentId} {
+    // CMS collections
+    match /hero/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if request.auth != null;
     }
 
-    /**
-     * @description Collection of advertising services offered.
-     */
-    match /services/{serviceId} {
+    match /solutions/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if request.auth != null;
     }
 
-    /**
-     * @description Inventory of physical media items (hoardings/billboards).
-     */
-    match /mediaItems/{mediaItemId} {
+    match /inventory/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if request.auth != null;
     }
 
-    /**
-     * @description Geographical coverage data and city lists.
-     */
-    match /coverageAreas/{coverageAreaId} {
+    match /coverage/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if request.auth != null;
     }
 
-    /**
-     * @description Agency contact information (Address, Phone, Email).
-     */
-    match /contactInfo/{contactInfoId} {
+    match /contact/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if request.auth != null;
     }
+
   }
 }

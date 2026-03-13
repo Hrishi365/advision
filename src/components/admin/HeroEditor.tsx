@@ -14,7 +14,7 @@ import { Trash2, Plus, Save } from 'lucide-react';
  */
 export default function HeroEditor() {
   const firestore = useFirestore();
-  const heroRef = useMemoFirebase(() => collection(firestore, 'heroContent'), [firestore]);
+  const heroRef = useMemoFirebase(() => collection(firestore, 'hero'), [firestore]);
   const { data: heroItems } = useCollection(heroRef);
 
   const [newHeadline, setNewHeadline] = useState('');
@@ -52,7 +52,7 @@ export default function HeroEditor() {
           </div>
           <div className="grid gap-2">
             <Label>Image URL (WebP preferred)</Label>
-            <Input value={newImageUrl} onChange={(e) => setNewImageUrl(e.target.value)} placeholder="/hero section/hero-1.webp" />
+            <Input value={newImageUrl} onChange={(e) => setNewImageUrl(e.target.value)} placeholder="/hero%20section/hero-1.webp" />
           </div>
         </CardContent>
         <CardFooter>

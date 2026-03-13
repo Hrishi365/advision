@@ -1,4 +1,3 @@
-
 'use client';
 
 import { 
@@ -32,42 +31,42 @@ export async function initializeFirestore(db: Firestore) {
   console.log('Checking Firestore CMS initialization...');
 
   // 1. Hero Content
-  if (await isCollectionEmpty('heroContent')) {
+  if (await isCollectionEmpty('hero')) {
     const defaultHero = [
       { 
         id: 'h1', 
         headline: "Infinite Possibilities within....", 
         subheadline: "Explore the world of outdoor with us", 
-        imageUrl: "/hero section/hero-1.webp" 
+        imageUrl: "/hero%20section/hero-1.webp" 
       },
       { 
         id: 'h2', 
         headline: "Vibrant Campaigns", 
         subheadline: "Leading the way in Northeast India", 
-        imageUrl: "/hero section/hero-2.webp" 
+        imageUrl: "/hero%20section/hero-2.webp" 
       },
       { 
         id: 'h3', 
         headline: "Strategic Locations", 
         subheadline: "Your brand, everywhere it matters", 
-        imageUrl: "/hero section/hero-3.webp" 
+        imageUrl: "/hero%20section/hero-3.webp" 
       },
     ];
     for (const item of defaultHero) {
-      await setDoc(doc(db, 'heroContent', item.id), item);
+      await setDoc(doc(db, 'hero', item.id), item);
     }
     console.log('Initialized Hero collection');
   }
 
   // 2. Solutions (Services)
-  if (await isCollectionEmpty('services')) {
-    await setDoc(doc(db, 'services', 'branding'), {
+  if (await isCollectionEmpty('solutions')) {
+    await setDoc(doc(db, 'solutions', 'branding'), {
       id: 'branding',
       title: "Outdoor Advertising",
       description: "Premium billboard and hoarding solutions.",
       iconUrl: "https://picsum.photos/seed/service1/600/400"
     });
-    await setDoc(doc(db, 'services', 'events'), {
+    await setDoc(doc(db, 'solutions', 'events'), {
       id: 'events',
       title: "Event Marketing",
       description: "Experiential event branding and activation.",
@@ -77,8 +76,8 @@ export async function initializeFirestore(db: Firestore) {
   }
 
   // 3. Inventory (Media Items)
-  if (await isCollectionEmpty('mediaItems')) {
-    await setDoc(doc(db, 'mediaItems', 'sample'), {
+  if (await isCollectionEmpty('inventory')) {
+    await setDoc(doc(db, 'inventory', 'sample'), {
       id: 'sample',
       locationName: "Guwahati Billboard",
       imageUrl: "/amcom/1.jpeg",
@@ -88,8 +87,8 @@ export async function initializeFirestore(db: Firestore) {
   }
 
   // 4. Coverage (Coverage Areas)
-  if (await isCollectionEmpty('coverageAreas')) {
-    await setDoc(doc(db, 'coverageAreas', 'northeast'), {
+  if (await isCollectionEmpty('coverage')) {
+    await setDoc(doc(db, 'coverage', 'northeast'), {
       id: 'northeast',
       regionName: "Assam",
       cityNames: ["Guwahati", "Silchar", "Dibrugarh"]
@@ -98,8 +97,8 @@ export async function initializeFirestore(db: Firestore) {
   }
 
   // 5. Contact (Contact Info)
-  if (await isCollectionEmpty('contactInfo')) {
-    await setDoc(doc(db, 'contactInfo', 'main'), {
+  if (await isCollectionEmpty('contact')) {
+    await setDoc(doc(db, 'contact', 'main'), {
       id: 'main',
       address: "Guwahati, Assam",
       phoneNumber: "+91XXXXXXXXXX",
@@ -107,9 +106,6 @@ export async function initializeFirestore(db: Firestore) {
     });
     console.log('Initialized Contact collection');
   }
-
-  // 6. Roles Admin - Note: We NO LONGER create a placeholder. 
-  // This allows the Registration tab to appear for the first user.
 
   console.log('Firestore initialization check complete.');
 }

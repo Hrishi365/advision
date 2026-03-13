@@ -20,7 +20,7 @@ const staticMediaSites = [
  */
 export default function Media() {
   const firestore = useFirestore();
-  const mediaColRef = useMemoFirebase(() => collection(firestore, 'mediaItems'), [firestore]);
+  const mediaColRef = useMemoFirebase(() => collection(firestore, 'inventory'), [firestore]);
   const { data: dbMediaItems } = useCollection(mediaColRef);
 
   const staticMediaImages = staticMediaSites.map(site => {

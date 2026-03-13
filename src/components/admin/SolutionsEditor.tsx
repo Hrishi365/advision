@@ -15,7 +15,7 @@ import { Trash2, Plus } from 'lucide-react';
  */
 export default function SolutionsEditor() {
   const firestore = useFirestore();
-  const servicesRef = useMemoFirebase(() => collection(firestore, 'services'), [firestore]);
+  const servicesRef = useMemoFirebase(() => collection(firestore, 'solutions'), [firestore]);
   const { data: services } = useCollection(servicesRef);
 
   const [title, setTitle] = useState('');
