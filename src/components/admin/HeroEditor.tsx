@@ -47,7 +47,7 @@ export default function HeroEditor() {
             <Input value={newHeadline} onChange={(e) => setNewHeadline(e.target.value)} placeholder="e.g. Premium Outdoor Solutions \n in Northeast India" />
           </div>
           <div className="grid gap-2">
-            <Label>Subheadline</Label>
+            <Label>Subheadline (Use \n for line breaks)</Label>
             <Input value={newSubheadline} onChange={(e) => setNewSubheadline(e.target.value)} placeholder="Subtitle text..." />
           </div>
           <div className="grid gap-2">
