@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 import { Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay, ArrowRight, Paintbrush } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 const BillboardIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -29,7 +31,7 @@ const BusShelterIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const solutionsData = [
+const staticSolutions = [
   {
     name: "Billboards",
     slug: "billboards",
@@ -132,8 +134,34 @@ const solutionsData = [
 ];
 
 export default function Solutions() {
-  const [activeSolution, setActiveSolution] = useState(solutionsData[0]);
-  const activeImage = PlaceHolderImages.find(img => img.id === activeSolution.content.imageId);
+  const firestore = useFirestore();
+  const servicesRef = useMemoFirebase(() => collection(firestore, 'services'), [firestore]);
+  const { data: dbServices } = useCollection(servicesRef);
+
+  const [activeSolution, setActiveSolution] = useState<any>(staticSolutions[0]);
+
+  // Hybrid logic: Map DB services to the expected format
+  const mappedDbServices = dbServices?.map(s => ({
+    name: s.title,
+    slug: s.id,
+    icon: <Store className="w-6 h-6" />, // Default icon for DB services
+    content: {
+      title: s.title,
+      description: s.description,
+      imageUrl: s.iconUrl,
+      seoAlt: s.title
+    }
+  }));
+
+  const solutionsData = (mappedDbServices && mappedDbServices.length > 0) ? mappedDbServices : staticSolutions;
+
+  useEffect(() => {
+    if (solutionsData.length > 0 && !solutionsData.find((s: any) => s.slug === activeSolution.slug)) {
+      setActiveSolution(solutionsData[0]);
+    }
+  }, [solutionsData]);
+
+  const activeImage = activeSolution.content.imageUrl || PlaceHolderImages.find(img => img.id === activeSolution.content.imageId)?.imageUrl;
 
   return (
     <section id="solutions" className="py-16 sm:py-24 bg-section-custom">
@@ -147,13 +175,13 @@ export default function Solutions() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="col-span-1 border-r-0 md:border-r md:pr-4">
               <div className="flex flex-col gap-1 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
-                {solutionsData.map((solution) => (
+                {solutionsData.map((solution: any) => (
                   <button
-                    key={solution.name}
+                    key={solution.slug}
                     onClick={() => setActiveSolution(solution)}
                     className={cn(
                       "flex items-center gap-4 p-3 text-left rounded-lg transition-colors w-full",
-                      activeSolution.name === solution.name
+                      activeSolution.slug === solution.slug
                         ? "bg-primary/10 text-primary font-semibold"
                         : "text-black hover:bg-gray-100 hover:text-foreground"
                     )}
@@ -170,12 +198,10 @@ export default function Solutions() {
                 <div>
                   {activeImage && (
                      <Card className="overflow-hidden rounded-lg shadow-lg">
-                      <Image
-                        src={activeImage.imageUrl}
+                      <img
+                        src={activeImage}
                         alt={activeSolution.content.seoAlt}
-                        width={600}
-                        height={400}
-                        className="object-cover w-full h-auto"
+                        className="object-cover w-full h-auto aspect-[4/3]"
                       />
                     </Card>
                   )}
@@ -191,7 +217,7 @@ export default function Solutions() {
                   </div>
                   <div>
                     <Button asChild variant="outline" className="group">
-                      <Link href={`/solutions/${activeSolution.slug}`}>
+                      <Link href={activeSolution.slug.startsWith('http') ? activeSolution.slug : `/solutions/${activeSolution.slug}`}>
                         Explore More
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </Link>

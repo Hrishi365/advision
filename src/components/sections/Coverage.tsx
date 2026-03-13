@@ -5,8 +5,10 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useState, useEffect, useRef } from 'react';
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
-const northEastStates = [
+const staticStates = [
   { id: "coverage-assam", name: "Assam", seoAlt: "Outdoor Advertising in Assam Coverage" },
   { id: "coverage-arunachal", name: "Arunachal Pradesh", seoAlt: "Billboard Advertising in Arunachal Pradesh" },
   { id: "coverage-manipur", name: "Manipur", seoAlt: "Hoarding Advertising in Manipur" },
@@ -20,6 +22,10 @@ const northEastStates = [
 export default function Coverage() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+  
+  const firestore = useFirestore();
+  const coverageRef = useMemoFirebase(() => collection(firestore, 'coverageAreas'), [firestore]);
+  const { data: dbCoverage } = useCollection(coverageRef);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -44,10 +50,20 @@ export default function Coverage() {
     };
   }, []);
 
-  const stateImages = northEastStates.map(state => ({
+  const staticImages = staticStates.map(state => ({
     ...state,
     ...PlaceHolderImages.find(img => img.id === state.id)
   }));
+
+  const displayCoverage = (dbCoverage && dbCoverage.length > 0)
+    ? dbCoverage.map(area => ({
+        id: area.id,
+        name: area.regionName,
+        seoAlt: `${area.regionName} Outdoor Coverage`,
+        imageUrl: PlaceHolderImages.find(img => img.id.includes(area.regionName.toLowerCase()))?.imageUrl || "https://picsum.photos/seed/coverage/600/400",
+        cities: area.cityNames
+      }))
+    : staticImages;
 
   return (
     <section id="coverage" ref={sectionRef} className="py-20 sm:py-24 bg-section-alternate">
@@ -61,7 +77,7 @@ export default function Coverage() {
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
-          {stateImages.map((state, index) => (
+          {displayCoverage.map((state: any, index: number) => (
             state.imageUrl && (
               <div
                 key={state.id}
@@ -71,12 +87,10 @@ export default function Coverage() {
                 )}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <Image
+                <img
                   src={state.imageUrl}
                   alt={state.seoAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/70 transition-colors duration-300" />
                 
@@ -89,7 +103,7 @@ export default function Coverage() {
                     <h4 className="text-xl font-bold text-white mb-2 underline">Cities We Cover</h4>
                     <ScrollArea className="h-[180px] w-full">
                       <ul className="text-white/90 text-center space-y-1 p-2">
-                        {state.cities.map(city => (
+                        {state.cities.map((city: string) => (
                           <li key={city} className="text-base">{city}</li>
                         ))}
                       </ul>

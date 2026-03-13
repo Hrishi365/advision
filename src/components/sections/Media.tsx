@@ -1,8 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
-const mediaSites = [
+const staticMediaSites = [
   { id: "media-site-1", seoAlt: "Billboard Advertising in Guwahati prime location" },
   { id: "media-site-2", seoAlt: "Transit Advertising on public bus in Assam" },
   { id: "media-site-3", seoAlt: "Billboard media in commercial area Northeast India" },
@@ -12,7 +16,11 @@ const mediaSites = [
 ];
 
 export default function Media() {
-  const mediaImages = mediaSites.map(site => {
+  const firestore = useFirestore();
+  const mediaColRef = useMemoFirebase(() => collection(firestore, 'mediaItems'), [firestore]);
+  const { data: dbMediaItems } = useCollection(mediaColRef);
+
+  const staticMediaImages = staticMediaSites.map(site => {
     const found = PlaceHolderImages.find(img => img.id === site.id);
     return {
       id: site.id,
@@ -21,6 +29,15 @@ export default function Media() {
       seoAlt: site.seoAlt
     };
   });
+
+  const displayMedia = (dbMediaItems && dbMediaItems.length > 0) 
+    ? dbMediaItems.map(item => ({
+        id: item.id,
+        imageUrl: item.imageUrl,
+        description: item.description,
+        seoAlt: item.locationName
+      }))
+    : staticMediaImages;
 
   return (
     <section id="media" className="py-16 sm:py-24 bg-section-custom">
@@ -34,15 +51,13 @@ export default function Media() {
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {mediaImages.map((media) => (
+          {displayMedia.map((media) => (
             <Card key={media.id} className="overflow-hidden group border-none shadow-lg rounded-xl">
               <div className="aspect-video overflow-hidden relative bg-muted">
-                <Image
+                <img
                   src={media.imageUrl}
                   alt={media.seoAlt}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
             </Card>

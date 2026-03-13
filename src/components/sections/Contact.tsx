@@ -16,6 +16,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -32,6 +34,15 @@ const formSchema = z.object({
 
 export default function Contact() {
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const contactRef = useMemoFirebase(() => doc(firestore, 'contactInfo', 'main'), [firestore]);
+  const { data: dbContact } = useDoc(contactRef);
+
+  const displayContact = {
+    address: dbContact?.address || "H.NO. 35, Dr. RP Road, Dispur, Last Gate, Guwahati PIN-781006 , ASSAM",
+    phone: dbContact?.phoneNumber || "98644-26061",
+    email: dbContact?.emailAddress || "marketing@amcom.co.in"
+  };
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -44,7 +55,6 @@ export default function Contact() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
     toast({
       title: "Message Sent!",
       description: "Thank you for contacting us. We will get back to you shortly.",
@@ -72,11 +82,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold font-headline">Registered Office</h3>
-                  <p className="text-black">
-                    H.NO. 35, Dr. RP Road, Dispur, Last Gate,
-                    Guwahati
-                    PIN-781006 , ASSAM
-                  </p>
+                  <p className="text-black">{displayContact.address}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -85,7 +91,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold font-headline">Email Us</h3>
-                  <p className="text-black">marketing@amcom.co.in</p>
+                  <p className="text-black">{displayContact.email}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -94,11 +100,11 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold font-headline">Call Us</h3>
-                  <p className="text-black">98644-26061</p>
+                  <p className="text-black">{displayContact.phone}</p>
                 </div>
               </div>
               <Button asChild className="w-full sm:w-auto" variant="outline">
-                <a href="https://wa.me/919864426061" target="_blank" rel="noopener noreferrer">
+                <a href={`https://wa.me/91${displayContact.phone.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="mr-2 h-5 w-5" />
                   Chat on WhatsApp
                 </a>
