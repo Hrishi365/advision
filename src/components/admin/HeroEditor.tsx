@@ -2,37 +2,47 @@
 
 import { useState } from 'react';
 import { useFirestore, useCollection, useMemoFirebase, setDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
+import { collection, doc, query, orderBy } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Trash2, Plus, Save } from 'lucide-react';
+import { Trash2, Plus } from 'lucide-react';
 
 /**
- * @fileOverview Editor for the Hero Carousel content.
+ * @fileOverview Editor for the Hero Carousel content (hero_slides collection).
  */
 export default function HeroEditor() {
   const firestore = useFirestore();
-  const heroRef = useMemoFirebase(() => collection(firestore, 'hero'), [firestore]);
+  const heroRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'hero_slides'), orderBy('order', 'asc'));
+  }, [firestore]);
+  
   const { data: heroItems } = useCollection(heroRef);
 
-  const [newHeadline, setNewHeadline] = useState('');
-  const [newSubheadline, setNewSubheadline] = useState('');
-  const [newImageUrl, setNewImageUrl] = useState('');
+  const [title, setTitle] = useState('');
+  const [subtitle, setSubtitle] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [order, setOrder] = useState('1');
 
   const handleAdd = () => {
-    if (!newHeadline || !newImageUrl) return;
+    if (!title || !imageUrl || !firestore) return;
     const id = crypto.randomUUID();
-    setDocumentNonBlocking(doc(heroRef, id), {
+    const heroCollection = collection(firestore, 'hero_slides');
+    setDocumentNonBlocking(doc(heroCollection, id), {
       id,
-      headline: newHeadline,
-      subheadline: newSubheadline,
-      imageUrl: newImageUrl
+      title,
+      subtitle,
+      image: imageUrl,
+      order: parseInt(order) || 1
     }, { merge: true });
-    setNewHeadline('');
-    setNewSubheadline('');
-    setNewImageUrl('');
+    
+    // Reset form
+    setTitle('');
+    setSubtitle('');
+    setImageUrl('');
+    setOrder((prev) => (parseInt(prev) + 1).toString());
   };
 
   return (
@@ -44,15 +54,19 @@ export default function HeroEditor() {
         <CardContent className="space-y-4">
           <div className="grid gap-2">
             <Label>Headline (Use \n for line breaks)</Label>
-            <Input value={newHeadline} onChange={(e) => setNewHeadline(e.target.value)} placeholder="e.g. Premium Outdoor Solutions \n in Northeast India" />
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Premium Outdoor Solutions \n in Northeast India" />
           </div>
           <div className="grid gap-2">
             <Label>Subheadline (Use \n for line breaks)</Label>
-            <Input value={newSubheadline} onChange={(e) => setNewSubheadline(e.target.value)} placeholder="Subtitle text..." />
+            <Input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle text..." />
           </div>
           <div className="grid gap-2">
             <Label>Image URL (WebP preferred)</Label>
-            <Input value={newImageUrl} onChange={(e) => setNewImageUrl(e.target.value)} placeholder="/hero%20section/hero-1.webp" />
+            <Input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="/hero%20section/hero-1.webp" />
+          </div>
+          <div className="grid gap-2">
+            <Label>Display Order</Label>
+            <Input type="number" value={order} onChange={(e) => setOrder(e.target.value)} />
           </div>
         </CardContent>
         <CardFooter>
@@ -66,14 +80,25 @@ export default function HeroEditor() {
         {heroItems?.map((item) => (
           <Card key={item.id}>
             <div className="aspect-video relative overflow-hidden rounded-t-lg bg-muted">
-              <img src={item.imageUrl} alt={item.headline} className="object-cover w-full h-full" />
+              <img src={item.image} alt={item.title} className="object-cover w-full h-full" />
+              <div className="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
+                Order: {item.order}
+              </div>
             </div>
             <CardContent className="pt-4 space-y-2">
-              <p className="font-bold truncate">{item.headline}</p>
-              <p className="text-sm text-muted-foreground truncate">{item.subheadline}</p>
+              <p className="font-bold truncate">{item.title}</p>
+              <p className="text-sm text-muted-foreground truncate">{item.subtitle}</p>
             </CardContent>
             <CardFooter className="flex justify-end gap-2">
-              <Button variant="destructive" size="sm" onClick={() => deleteDocumentNonBlocking(doc(heroRef, item.id))}>
+              <Button 
+                variant="destructive" 
+                size="sm" 
+                onClick={() => {
+                  if (firestore) {
+                    deleteDocumentNonBlocking(doc(firestore, 'hero_slides', item.id));
+                  }
+                }}
+              >
                 <Trash2 className="h-4 w-4" />
               </Button>
             </CardFooter>
