@@ -1,0 +1,144 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * FIREBASE SECURITY RULES DOCUMENTATION
+     *
+     * Core Philosophy: 
+     * This ruleset implements a centralized Administrative Access Control (RBAC) model. 
+     * Authorization is decoupled from content data: administrative privileges are 
+     * determined by the presence of a user's UID in a dedicated 'roles_admin' collection.
+     *
+     * Data Structure:
+     * - /roles_admin/{adminId}: Contains markers for users with administrative access.
+     * - /heroContent, /services, /mediaItems, /coverageAreas, /contactInfo: Top-level 
+     *   collections containing public-facing CMS content.
+     *
+     * Key Security Decisions:
+     * - Public Read: All content collections are publicly readable to ensure the live 
+     *   site functions for all visitors.
+     * - Admin Writes: Only users verified against the 'roles_admin' collection can 
+     *   modify CMS data.
+     * - ID Consistency: Rules enforce that the 'id' field within a document matches 
+     *   its Firestore Document ID to maintain relational integrity.
+     *
+     * Denormalization for Authorization:
+     * Role information is centralized in the 'roles_admin' collection. This allows 
+     * any rule to verify administrative status with a single 'exists()' check 
+     * regardless of which content collection is being accessed.
+     */
+
+    // --- HELPER FUNCTIONS ---
+
+    /** @description Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user has an entry in the roles_admin collection. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /** @description Combines admin check with existence check for destructive operations. */
+    function isExistingAdmin() {
+      return isAdmin() && resource != null;
+    }
+
+    /** @description Enforces that the ID in the data matches the document ID. */
+    function matchesPathId(id) {
+      return request.resource.data.id == id;
+    }
+
+    /** @description Enforces that the ID field remains immutable. */
+    function isIdImmutable() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Administrative roles collection. Presence of a UID here grants write access globally.
+     * @path /roles_admin/{adminId}
+     * @allow get: if a user checks their own admin status.
+     * @deny create: if a non-admin attempts to grant themselves privileges.
+     * @principle Centralized role-based access control.
+     */
+    match /roles_admin/{adminId} {
+      allow get: if isSignedIn() && (request.auth.uid == adminId || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Global content for the Hero section.
+     * @path /heroContent/{heroContentId}
+     * @allow list: (read) public users viewing the landing page.
+     * @deny update: (write) if the user is not in the roles_admin collection.
+     * @principle Public read, Admin-only write.
+     */
+    match /heroContent/{heroContentId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(heroContentId);
+      allow update: if isExistingAdmin() && isIdImmutable();
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Collection of advertising services offered.
+     * @path /services/{serviceId}
+     * @allow get: (read) public users viewing service details.
+     * @deny create: (write) anonymous users attempting to add services.
+     * @principle Public read, Admin-only write.
+     */
+    match /services/{serviceId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(serviceId);
+      allow update: if isExistingAdmin() && isIdImmutable();
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Inventory of physical media items (hoardings/billboards).
+     * @path /mediaItems/{mediaItemId}
+     * @allow list: (read) public users browsing the inventory.
+     * @deny delete: (write) if the admin role check fails.
+     * @principle Public read, Admin-only write.
+     */
+    match /mediaItems/{mediaItemId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(mediaItemId);
+      allow update: if isExistingAdmin() && isIdImmutable();
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Geographical coverage data and city lists.
+     * @path /coverageAreas/{coverageAreaId}
+     * @allow get: (read) public users checking service availability.
+     * @deny update: (write) if attempting to change the document ID.
+     * @principle Public read, Admin-only write.
+     */
+    match /coverageAreas/{coverageAreaId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(coverageAreaId);
+      allow update: if isExistingAdmin() && isIdImmutable();
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Agency contact information (Address, Phone, Email).
+     * @path /contactInfo/{contactInfoId}
+     * @allow get, list: (read) public users looking to get in touch.
+     * @deny create: (write) if the user is not an authenticated admin.
+     * @principle Public read, Admin-only write.
+     */
+    match /contactInfo/{contactInfoId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(contactInfoId);
+      allow update: if isExistingAdmin() && isIdImmutable();
+      allow delete: if isExistingAdmin();
+    }
+  }
+}

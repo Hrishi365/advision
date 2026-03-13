@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "HeroContent": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "HeroContent",
+      "type": "object",
+      "description": "Represents the content for the main hero section of the website.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the HeroContent entity."
+        },
+        "headline": {
+          "type": "string",
+          "description": "The main headline for the hero section, e.g., 'Outdoor Advertising Solutions Across [Region]'."
+        },
+        "subheadline": {
+          "type": "string",
+          "description": "A short supporting description for the hero section."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the background image for the hero section banner.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "headline",
+        "subheadline",
+        "imageUrl"
+      ]
+    },
+    "Service": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Service",
+      "type": "object",
+      "description": "Details about a specific advertising service offered by the agency.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Service entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The name of the service, e.g., 'Hoardings & Billboards'."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the service."
+        },
+        "iconUrl": {
+          "type": "string",
+          "description": "URL of an icon or small image representing the service.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "iconUrl"
+      ]
+    },
+    "MediaItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MediaItem",
+      "type": "object",
+      "description": "Represents an individual piece of outdoor advertising inventory (e.g., a hoarding or billboard site).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MediaItem entity."
+        },
+        "locationName": {
+          "type": "string",
+          "description": "The geographical location or area of the media item, e.g., 'Mumbai - Bandra'."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image showcasing the hoarding or site.",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description or caption for the media item."
+        }
+      },
+      "required": [
+        "id",
+        "locationName",
+        "imageUrl",
+        "description"
+      ]
+    },
+    "CoverageArea": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CoverageArea",
+      "type": "object",
+      "description": "Defines a region and the list of cities within that region where the agency offers services.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CoverageArea entity."
+        },
+        "regionName": {
+          "type": "string",
+          "description": "The name of the geographical region or state covered, e.g., 'Maharashtra' or 'North India'."
+        },
+        "cityNames": {
+          "type": "array",
+          "description": "An array of city names served within this region.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "regionName",
+        "cityNames"
+      ]
+    },
+    "ContactInfo": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactInfo",
+      "type": "object",
+      "description": "Contains the main contact details for the advertising agency.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactInfo entity (expected to be a singleton, but ID is required)."
+        },
+        "address": {
+          "type": "string",
+          "description": "The physical postal address of the agency."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The primary contact phone number for the agency."
+        },
+        "emailAddress": {
+          "type": "string",
+          "description": "The primary contact email address for the agency.",
+          "format": "email"
+        },
+        "whatsAppNumber": {
+          "type": "string",
+          "description": "An optional WhatsApp contact number for the agency."
+        }
+      },
+      "required": [
+        "id",
+        "address",
+        "phoneNumber",
+        "emailAddress"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/roles_admin/{adminId}",
+        "definition": {
+          "entityName": "AdminRole",
+          "schema": {
+            "$ref": "#/backend/entities/AdminRole"
+          },
+          "description": "Collection for storing administrator roles. The existence of a document at this path for a user's UID (as {adminId}) signifies that user has admin privileges. This is crucial for Database Access Control (DBAC) and enables authorization independence by providing a clear, top-level role check.",
+          "params": [
+            {
+              "name": "adminId",
+              "description": "The Firebase Authentication User ID (UID) of the user designated as an administrator."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/heroContent/{heroContentId}",
+        "definition": {
+          "entityName": "HeroContent",
+          "schema": {
+            "$ref": "#/backend/entities/HeroContent"
+          },
+          "description": "Collection for managing hero section content (headlines, subheadlines, images). Documents within this collection represent individual hero items. Public users can read this data, while only authenticated administrators can create, update, or delete entries. This structure supports QAPs as all documents share a 'public read, admin write' security posture.",
+          "params": [
+            {
+              "name": "heroContentId",
+              "description": "Unique identifier for a specific hero content item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/services/{serviceId}",
+        "definition": {
+          "entityName": "Service",
+          "schema": {
+            "$ref": "#/backend/entities/Service"
+          },
+          "description": "Collection for managing details about the advertising services offered. Documents represent individual service entries. Public users can read this data, while only authenticated administrators can create, update, or delete entries. This structure supports QAPs as all documents share a 'public read, admin write' security posture.",
+          "params": [
+            {
+              "name": "serviceId",
+              "description": "Unique identifier for a specific service item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/mediaItems/{mediaItemId}",
+        "definition": {
+          "entityName": "MediaItem",
+          "schema": {
+            "$ref": "#/backend/entities/MediaItem"
+          },
+          "description": "Collection for showcasing outdoor advertising inventory (hoardings, billboards). Documents represent individual media items with location and image details. Public users can read this data, while only authenticated administrators can create, update, or delete entries. This structure supports QAPs as all documents share a 'public read, admin write' security posture.",
+          "params": [
+            {
+              "name": "mediaItemId",
+              "description": "Unique identifier for a specific media item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/coverageAreas/{coverageAreaId}",
+        "definition": {
+          "entityName": "CoverageArea",
+          "schema": {
+            "$ref": "#/backend/entities/CoverageArea"
+          },
+          "description": "Collection for defining geographical coverage areas and their associated cities. Documents represent specific regions. Public users can read this data, while only authenticated administrators can create, update, or delete entries. This structure supports QAPs as all documents share a 'public read, admin write' security posture.",
+          "params": [
+            {
+              "name": "coverageAreaId",
+              "description": "Unique identifier for a specific coverage area entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contactInfo/{contactInfoId}",
+        "definition": {
+          "entityName": "ContactInfo",
+          "schema": {
+            "$ref": "#/backend/entities/ContactInfo"
+          },
+          "description": "Collection for managing the agency's primary contact details (address, phone, email). Documents represent contact information entries. While typically a singleton for the frontend, this collection allows for managing multiple contact entries if needed. Public users can read this data, while only authenticated administrators can create, update, or delete entries. This structure supports QAPs as all documents share a 'public read, admin write' security posture.",
+          "params": [
+            {
+              "name": "contactInfoId",
+              "description": "Unique identifier for a specific contact information entry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and debuggable, strictly adhering to the core design principles and mandates. The primary strategy involves using distinct top-level collections for each content type, allowing for simple, uniform security rules.\n\n**Authorization Independence:** All public-facing content collections (`/heroContent`, `/services`, `/mediaItems`, `/coverageAreas`, `/contactInfo`) do not contain any authorization-specific fields (like `ownerId` or `members` maps) within their documents. Access to these collections for *writing* is solely determined by the user's `admin` role, which is established by the existence of a document in the dedicated `/roles_admin/{adminId}` collection. This completely decouples content authorization from the content data itself, eliminating the need for `get()` calls in security rules to check parent documents or complex authorization hierarchies. This design enables atomic operations and simplifies rule debugging as authorization logic is centralized to checking the `request.auth.uid` against the `/roles_admin` collection.\n\n**QAPs (Rules are not Filters):** Each content collection (`/heroContent`, `/services`, `/mediaItems`, `/coverageAreas`, `/contactInfo`) maintains a homogeneous security posture: public read access and admin write access. This structural segregation ensures that when a public user performs a `list` operation, all documents returned are legitimately accessible. No server-side filtering is required by security rules, thus guaranteeing Query Accuracy & Predictability (QAPs). Similarly, admin write operations are granted broadly across the collection, simplifying rule logic without needing per-document filtering or validation for administrative actions beyond basic schema checks.\n\n**Collection Naming Conventions:** The collection names have been chosen to align directly with their respective entity schemas (`HeroContent` -> `/heroContent`, `Service` -> `/services`, etc.). This adheres to the 'Radical Consistency' and 'Predictable Schema' mandates, making the data structure intuitive and reducing ambiguity when associating data with its schema. While the user's request listed collection names like `hero` and `solutions`, the adopted names (`heroContent`, `services`) are semantically richer and directly reflect the underlying data entities."
+  }
+}
