@@ -5,14 +5,25 @@ import { doc } from 'firebase/firestore';
 import Login from '@/components/admin/Login';
 import Dashboard from '@/components/admin/Dashboard';
 import { Loader2 } from 'lucide-react';
+import { useEffect } from 'react';
+import { initializeFirestore } from '@/lib/initFirestore';
 
 /**
  * @fileOverview The root page for the admin portal.
- * Handles authentication state and authorization checks.
+ * Handles authentication state, authorization checks, and CMS initialization.
  */
 export default function AdminPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
+
+  // Run the Firestore initializer once when the database is available
+  useEffect(() => {
+    if (firestore) {
+      initializeFirestore(firestore).catch(err => {
+        console.error("Failed to initialize Firestore collections:", err);
+      });
+    }
+  }, [firestore]);
 
   // Check if user has admin role in the roles_admin collection
   const adminRoleRef = useMemoFirebase(() => {
@@ -42,6 +53,9 @@ export default function AdminPage() {
       <div className="flex h-screen w-full flex-col items-center justify-center bg-background p-4 text-center">
         <h1 className="text-2xl font-bold text-destructive mb-2">Access Denied</h1>
         <p className="text-muted-foreground">You do not have administrative privileges.</p>
+        <p className="text-xs text-muted-foreground mt-4 font-mono bg-muted p-2 rounded">
+          Your UID: {user.uid}
+        </p>
         <button 
           onClick={() => window.location.reload()} 
           className="mt-4 text-primary underline"
