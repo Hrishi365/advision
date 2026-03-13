@@ -32,9 +32,14 @@ const formSchema = z.object({
   }),
 });
 
+/**
+ * @fileOverview Hybrid Contact section.
+ */
 export default function Contact() {
   const { toast } = useToast();
   const firestore = useFirestore();
+  
+  // Single doc for agency contact details
   const contactRef = useMemoFirebase(() => doc(firestore, 'contactInfo', 'main'), [firestore]);
   const { data: dbContact } = useDoc(contactRef);
 
@@ -111,7 +116,6 @@ export default function Contact() {
               </Button>
             </div>
             
-            {/* Google Maps Embed */}
             <div className="w-full h-[300px] rounded-2xl overflow-hidden shadow-lg border border-border">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.545731737754!2d91.78761707611684!3d26.146252992661578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5913e9611f8b%3A0x6a0f6a2977f8832a!2sDispur%20Last%20Gate!5e0!3m2!1sen!2sin!4v1716543789012!5m2!1sen!2sin"

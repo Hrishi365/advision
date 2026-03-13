@@ -5,7 +5,7 @@ import { useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { LogOut, LayoutDashboard, Image as ImageIcon, Briefcase, Map, Contact, Globe } from 'lucide-react';
+import { LogOut, ImageIcon, Briefcase, Map, Contact, Globe } from 'lucide-react';
 import Logo from '@/components/layout/Logo';
 import HeroEditor from './HeroEditor';
 import SolutionsEditor from './SolutionsEditor';
@@ -13,6 +13,9 @@ import MediaEditor from './MediaEditor';
 import CoverageEditor from './CoverageEditor';
 import ContactEditor from './ContactEditor';
 
+/**
+ * @fileOverview The main management interface for the CMS.
+ */
 export default function Dashboard() {
   const auth = useAuth();
   const [activeTab, setActiveTab] = useState('hero');
@@ -46,7 +49,7 @@ export default function Dashboard() {
                 <ImageIcon className="mr-2 h-4 w-4" /> Hero
               </TabsTrigger>
               <TabsTrigger value="solutions" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border">
-                <Briefcase className="mr-2 h-4 w-4" /> Services
+                <Briefcase className="mr-2 h-4 w-4" /> Deliverables
               </TabsTrigger>
               <TabsTrigger value="media" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border">
                 <Globe className="mr-2 h-4 w-4" /> Inventory

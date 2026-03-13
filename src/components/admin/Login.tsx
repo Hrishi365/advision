@@ -8,6 +8,9 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Label } from '@/components/ui/label';
 import Logo from '@/components/layout/Logo';
 
+/**
+ * @fileOverview Login component for the Admin Portal.
+ */
 export default function Login() {
   const auth = useAuth();
   const [email, setEmail] = useState('');

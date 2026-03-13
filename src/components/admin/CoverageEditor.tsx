@@ -9,6 +9,9 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Trash2, Plus } from 'lucide-react';
 
+/**
+ * @fileOverview Editor for Coverage areas and city lists.
+ */
 export default function CoverageEditor() {
   const firestore = useFirestore();
   const coverageRef = useMemoFirebase(() => collection(firestore, 'coverageAreas'), [firestore]);

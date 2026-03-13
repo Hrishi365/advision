@@ -9,6 +9,9 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Trash2, Plus, Save } from 'lucide-react';
 
+/**
+ * @fileOverview Editor for the Hero Carousel content.
+ */
 export default function HeroEditor() {
   const firestore = useFirestore();
   const heroRef = useMemoFirebase(() => collection(firestore, 'heroContent'), [firestore]);
@@ -40,15 +43,15 @@ export default function HeroEditor() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-2">
-            <Label>Headline</Label>
-            <Input value={newHeadline} onChange={(e) => setNewHeadline(e.target.value)} placeholder="e.g. Premium Outdoor Solutions" />
+            <Label>Headline (Use \n for line breaks)</Label>
+            <Input value={newHeadline} onChange={(e) => setNewHeadline(e.target.value)} placeholder="e.g. Premium Outdoor Solutions \n in Northeast India" />
           </div>
           <div className="grid gap-2">
             <Label>Subheadline</Label>
             <Input value={newSubheadline} onChange={(e) => setNewSubheadline(e.target.value)} placeholder="Subtitle text..." />
           </div>
           <div className="grid gap-2">
-            <Label>Image Path/URL</Label>
+            <Label>Image URL (WebP preferred)</Label>
             <Input value={newImageUrl} onChange={(e) => setNewImageUrl(e.target.value)} placeholder="/hero section/hero-1.webp" />
           </div>
         </CardContent>

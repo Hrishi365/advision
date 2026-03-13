@@ -9,6 +9,9 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Trash2, Plus } from 'lucide-react';
 
+/**
+ * @fileOverview Editor for Media Inventory items.
+ */
 export default function MediaEditor() {
   const firestore = useFirestore();
   const mediaRef = useMemoFirebase(() => collection(firestore, 'mediaItems'), [firestore]);
@@ -48,7 +51,7 @@ export default function MediaEditor() {
             <Input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} />
           </div>
           <div className="grid gap-2">
-            <Label>Brief Description</Label>
+            <Label>Brief Description (Optional)</Label>
             <Input value={desc} onChange={(e) => setDesc(e.target.value)} />
           </div>
         </CardContent>

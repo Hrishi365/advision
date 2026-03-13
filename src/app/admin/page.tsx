@@ -6,11 +6,15 @@ import Login from '@/components/admin/Login';
 import Dashboard from '@/components/admin/Dashboard';
 import { Loader2 } from 'lucide-react';
 
+/**
+ * @fileOverview The root page for the admin portal.
+ * Handles authentication state and authorization checks.
+ */
 export default function AdminPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
 
-  // Check if user has admin role
+  // Check if user has admin role in the roles_admin collection
   const adminRoleRef = useMemoFirebase(() => {
     if (!firestore || !user) return null;
     return doc(firestore, 'roles_admin', user.uid);
@@ -18,6 +22,7 @@ export default function AdminPage() {
 
   const { data: adminRole, isLoading: isAdminRoleLoading } = useDoc(adminRoleRef);
 
+  // Show loading state while checking auth and roles
   if (isUserLoading || (user && isAdminRoleLoading)) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background">
@@ -26,10 +31,12 @@ export default function AdminPage() {
     );
   }
 
+  // If not signed in, show the login component
   if (!user) {
     return <Login />;
   }
 
+  // If signed in but no admin role document found
   if (!adminRole) {
     return (
       <div className="flex h-screen w-full flex-col items-center justify-center bg-background p-4 text-center">
@@ -45,5 +52,6 @@ export default function AdminPage() {
     );
   }
 
+  // Successfully authenticated and authorized
   return <Dashboard />;
 }

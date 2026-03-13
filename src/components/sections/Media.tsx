@@ -15,6 +15,9 @@ const staticMediaSites = [
   { id: "media-site-6", seoAlt: "Street-level outdoor billboard in Assam" },
 ];
 
+/**
+ * @fileOverview Hybrid Media section.
+ */
 export default function Media() {
   const firestore = useFirestore();
   const mediaColRef = useMemoFirebase(() => collection(firestore, 'mediaItems'), [firestore]);
@@ -26,6 +29,7 @@ export default function Media() {
       id: site.id,
       imageUrl: found?.imageUrl || "https://picsum.photos/seed/media/600/400",
       description: found?.description || "Advertising media",
+      locationName: found?.description || "Location",
       seoAlt: site.seoAlt
     };
   });
@@ -35,6 +39,7 @@ export default function Media() {
         id: item.id,
         imageUrl: item.imageUrl,
         description: item.description,
+        locationName: item.locationName,
         seoAlt: item.locationName
       }))
     : staticMediaImages;
@@ -59,6 +64,10 @@ export default function Media() {
                   alt={media.seoAlt}
                   className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
                 />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                  <p className="text-white font-medium truncate">{media.locationName}</p>
+                </div>
               </div>
             </Card>
           ))}

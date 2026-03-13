@@ -10,6 +10,9 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Save } from 'lucide-react';
 
+/**
+ * @fileOverview Editor for primary agency contact details.
+ */
 export default function ContactEditor() {
   const firestore = useFirestore();
   const contactRef = useMemoFirebase(() => doc(firestore, 'contactInfo', 'main'), [firestore]);

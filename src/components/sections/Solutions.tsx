@@ -133,6 +133,9 @@ const staticSolutions = [
   }
 ];
 
+/**
+ * @fileOverview Hybrid Solutions section.
+ */
 export default function Solutions() {
   const firestore = useFirestore();
   const servicesRef = useMemoFirebase(() => collection(firestore, 'services'), [firestore]);
@@ -140,11 +143,11 @@ export default function Solutions() {
 
   const [activeSolution, setActiveSolution] = useState<any>(staticSolutions[0]);
 
-  // Hybrid logic: Map DB services to the expected format
+  // Hybrid logic: Map DB services to the expected component format
   const mappedDbServices = dbServices?.map(s => ({
     name: s.title,
     slug: s.id,
-    icon: <Store className="w-6 h-6" />, // Default icon for DB services
+    icon: <Store className="w-6 h-6" />, // Default icon for dynamic services
     content: {
       title: s.title,
       description: s.description,
@@ -156,10 +159,11 @@ export default function Solutions() {
   const solutionsData = (mappedDbServices && mappedDbServices.length > 0) ? mappedDbServices : staticSolutions;
 
   useEffect(() => {
+    // If the active solution is no longer in the data (e.g. deleted from CMS), reset to first
     if (solutionsData.length > 0 && !solutionsData.find((s: any) => s.slug === activeSolution.slug)) {
       setActiveSolution(solutionsData[0]);
     }
-  }, [solutionsData]);
+  }, [solutionsData, activeSolution.slug]);
 
   const activeImage = activeSolution.content.imageUrl || PlaceHolderImages.find(img => img.id === activeSolution.content.imageId)?.imageUrl;
 
@@ -211,13 +215,13 @@ export default function Solutions() {
                     <h3 className="text-2xl font-bold font-headline text-primary">
                       {activeSolution.content.title}
                     </h3>
-                    <p className="text-black text-base text-justify">
+                    <p className="text-black text-base text-justify leading-relaxed">
                       {activeSolution.content.description}
                     </p>
                   </div>
                   <div>
                     <Button asChild variant="outline" className="group">
-                      <Link href={activeSolution.slug.startsWith('http') ? activeSolution.slug : `/solutions/${activeSolution.slug}`}>
+                      <Link href={activeSolution.slug.startsWith('http') || activeSolution.slug.length > 20 ? '#' : `/solutions/${activeSolution.slug}`}>
                         Explore More
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </Link>

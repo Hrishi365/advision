@@ -19,6 +19,9 @@ const staticStates = [
   { id: "coverage-sikkim", name: "Sikkim", seoAlt: "Outdoor Advertising Sikkim" },
 ];
 
+/**
+ * @fileOverview Hybrid Coverage section.
+ */
 export default function Coverage() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -50,10 +53,16 @@ export default function Coverage() {
     };
   }, []);
 
-  const staticImages = staticStates.map(state => ({
-    ...state,
-    ...PlaceHolderImages.find(img => img.id === state.id)
-  }));
+  const staticImages = staticStates.map(state => {
+    const found = PlaceHolderImages.find(img => img.id === state.id);
+    return {
+      id: state.id,
+      name: state.name,
+      seoAlt: state.seoAlt,
+      imageUrl: found?.imageUrl || "https://picsum.photos/seed/coverage/600/400",
+      cities: found?.cities || []
+    };
+  });
 
   const displayCoverage = (dbCoverage && dbCoverage.length > 0)
     ? dbCoverage.map(area => ({
