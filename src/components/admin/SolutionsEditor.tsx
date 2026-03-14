@@ -10,6 +10,17 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Trash2, Plus, GripVertical, Briefcase, Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay, ArrowRight, Paintbrush, Loader2 } from 'lucide-react';
 import ImageUploader from './ImageUploader';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 // DND Kit
 import {
@@ -171,11 +182,8 @@ export default function SolutionsEditor() {
 
   const handleDelete = () => {
     if (!firestore || !activeId) return;
-    const confirmed = confirm("Are you sure you want to delete this deliverable?");
-    if (confirmed) {
-      deleteDocumentNonBlocking(doc(firestore, 'solutions', activeId));
-      setActiveId(null);
-    }
+    deleteDocumentNonBlocking(doc(firestore, 'solutions', activeId));
+    setActiveId(null);
   };
 
   const activeItem = services?.find(s => s.id === activeId);
@@ -238,9 +246,31 @@ export default function SolutionsEditor() {
                     </div>
                   </div>
                   <div className="flex justify-center">
-                    <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10" onClick={handleDelete}>
-                      <Trash2 className="h-4 w-4 mr-2" /> Delete this deliverable
-                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10">
+                          <Trash2 className="h-4 w-4 mr-2" /> Delete this deliverable
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This action cannot be undone. This will permanently delete the deliverable
+                            "{activeItem.title}" and remove it from your website.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction 
+                            onClick={handleDelete}
+                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                          >
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                   </div>
                 </div>
 
