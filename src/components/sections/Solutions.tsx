@@ -10,32 +10,13 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
-
-const BillboardIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <rect width="18" height="10" x="3" y="3" rx="1" />
-    <path d="M7 13v5" />
-    <path d="M17 13v5" />
-    <path d="M12 13v5" />
-    <path d="M5 18h14" />
-  </svg>
-);
-
-const BusShelterIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M4 18h16" />
-    <path d="M5 18v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8" />
-    <path d="M8 12h8" />
-    <path d="M2 18h2" />
-    <path d="M20 18h2" />
-  </svg>
-);
+import { getIconForSolution } from '@/components/admin/SolutionsEditor';
 
 const staticSolutions = [
   {
     name: "Billboards",
     slug: "billboards",
-    icon: <BillboardIcon className="w-6 h-6" />,
+    icon: null, // Logic below will handle icons
     content: {
       title: "Billboard Advertising in Northeast India",
       description: "Prime locations for maximum visibility. We offer a wide range of outdoor media and billboards in key urban and highway locations, ensuring your brand stands out and captures attention in Northeast India.",
@@ -46,7 +27,7 @@ const staticSolutions = [
   {
     name: "Unipoles/Monopoles",
     slug: "unipoles",
-    icon: <Columns className="w-6 h-6" />,
+    icon: null,
     content: {
       title: "Unipoles/Monopoles",
       description: "Large-format outdoor advertising structures with high elevation. Our unipoles and monopoles provide 360-degree visibility along high-traffic expressways and main arterial roads in Northeast India.",
@@ -57,7 +38,7 @@ const staticSolutions = [
   {
     name: "Bus Q shelter",
     slug: "bus-shelter",
-    icon: <BusShelterIcon className="w-6 h-6" />,
+    icon: null,
     content: {
       title: "Bus Shelter Advertising",
       description: "Engage with commuters daily. Our bus shelter advertising places your brand in high-traffic urban areas, providing repeated exposure as they wait for their daily commute.",
@@ -68,7 +49,7 @@ const staticSolutions = [
   {
     name: "Pole kiosk",
     slug: "pole-kiosk",
-    icon: <Signpost className="w-6 h-6" />,
+    icon: null,
     content: {
       title: "Pole Kiosk Advertising",
       description: "Cost-effective street-level advertising. Pole kiosks are strategically mounted on electricity and street lamp poles, offering high-frequency visibility across city streets.",
@@ -79,7 +60,7 @@ const staticSolutions = [
   {
     name: "Bus/Auto Branding",
     slug: "transit",
-    icon: <Bus className="w-6 h-6" />,
+    icon: null,
     content: {
       title: "Transit Advertising Guwahati",
       description: "Advertise on the move. Our transit advertising solutions cover buses and auto-rickshaws to reach a dynamic audience across Guwahati and deeper into local neighborhoods.",
@@ -90,7 +71,7 @@ const staticSolutions = [
   {
     name: "Mall promotion",
     slug: "mall-promotion",
-    icon: <ShoppingBag className="w-6 h-6" />,
+    icon: null,
     content: {
       title: "Mall complex promotion",
       description: "Target shoppers at the point of purchase. We provide premium advertising spaces within major malls including standees, elevator branding, and floor graphics.",
@@ -101,7 +82,7 @@ const staticSolutions = [
   {
     name: "LEDs",
     slug: "leds",
-    icon: <MonitorPlay className="w-6 h-6" />,
+    icon: null,
     content: {
       title: "Digital LED Billboards",
       description: "High-impact digital outdoor advertising. Our LED screens deliver dynamic, vibrant, and eye-catching content that can be updated in real-time in high-footfall areas.",
@@ -112,7 +93,7 @@ const staticSolutions = [
   {
     name: "Wall Painting",
     slug: "wall-painting",
-    icon: <Paintbrush className="w-6 h-6" />,
+    icon: null,
     content: {
       title: "Wall Painting Advertising",
       description: "Large-scale hand-painted advertisements on strategic building walls. This traditional medium offers permanent visibility and a raw, artistic appeal that resonates deeply in local communities.",
@@ -123,7 +104,7 @@ const staticSolutions = [
   {
     name: "Retail activation",
     slug: "retail-activation",
-    icon: <Store className="w-6 h-6" />,
+    icon: null,
     content: {
       title: "Retail Activation & In-shop Branding",
       description: "Transform the shopping experience. We handle everything from in-shop branding and point-of-sale displays to comprehensive retail activation campaigns that drive sales.",
@@ -135,6 +116,7 @@ const staticSolutions = [
 
 /**
  * @fileOverview Hybrid Solutions section listening to Firestore solutions collection.
+ * Unified dynamic icon logic with the Admin Panel.
  */
 export default function Solutions() {
   const firestore = useFirestore();
@@ -148,10 +130,10 @@ export default function Solutions() {
   const [activeSolution, setActiveSolution] = useState<any>(null);
 
   // Map DB services to component format
-  const mappedDbServices = dbServices?.map(s => ({
+  const mappedDbServices = dbServices?.sort((a, b) => (a.order ?? 999) - (b.order ?? 999)).map(s => ({
     name: s.title,
     slug: s.id,
-    icon: <Store className="w-6 h-6" />, // Default icon for dynamic
+    icon: getIconForSolution(s.title),
     content: {
       title: s.title,
       description: s.description,
@@ -160,7 +142,13 @@ export default function Solutions() {
     }
   }));
 
-  const solutionsData = (mappedDbServices && mappedDbServices.length > 0) ? mappedDbServices : staticSolutions;
+  // Map static solutions with icons
+  const mappedStaticSolutions = staticSolutions.map(s => ({
+    ...s,
+    icon: getIconForSolution(s.name)
+  }));
+
+  const solutionsData = (mappedDbServices && mappedDbServices.length > 0) ? mappedDbServices : mappedStaticSolutions;
 
   useEffect(() => {
     if (!activeSolution && solutionsData.length > 0) {

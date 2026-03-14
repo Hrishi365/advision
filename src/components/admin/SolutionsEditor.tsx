@@ -49,11 +49,14 @@ const BusShelterIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const getIconForTitle = (title: string = '') => {
+/**
+ * Shared icon mapping logic to ensure consistency between Admin and Frontend.
+ */
+export const getIconForSolution = (title: string = '') => {
   const lower = title.toLowerCase();
   if (lower.includes('billboard')) return <BillboardIcon className="w-5 h-5" />;
   if (lower.includes('unipole') || lower.includes('monopole')) return <Columns className="w-5 h-5" />;
-  if (lower.includes('bus shelter') || lower.includes('q shelter')) return <BusShelterIcon className="w-5 h-5" />;
+  if (lower.includes('bus shelter') || lower.includes('bus q shelter') || lower.includes('q shelter')) return <BusShelterIcon className="w-5 h-5" />;
   if (lower.includes('pole kiosk')) return <Signpost className="w-5 h-5" />;
   if (lower.includes('transit') || lower.includes('auto') || lower.includes('bus')) return <Bus className="w-5 h-5" />;
   if (lower.includes('mall')) return <ShoppingBag className="w-5 h-5" />;
@@ -96,14 +99,14 @@ function SortableNavItem({
         className={cn(
           "flex items-center gap-4 p-3 text-left rounded-lg transition-all w-full flex-1 border border-transparent",
           isActive
-            ? "bg-primary text-primary-foreground font-semibold shadow-md border-primary"
+            ? "bg-primary/10 text-primary font-semibold border-primary/20"
             : "text-foreground/70 hover:bg-muted/80"
         )}
       >
-        <div className={cn(isActive ? "text-primary-foreground" : "text-primary")}>
-          {getIconForTitle(item.title)}
+        <div className="text-primary">
+          {getIconForSolution(item.title)}
         </div>
-        <span className="text-xs xl:text-sm font-semibold tracking-wide truncate">{item.title.toUpperCase()}</span>
+        <span className="text-sm font-medium truncate">{item.title}</span>
       </button>
     </div>
   );
@@ -248,7 +251,7 @@ export default function SolutionsEditor() {
                       className="text-3xl font-bold font-headline text-primary border-none p-0 focus-visible:ring-0 bg-transparent h-auto leading-tight" 
                       value={activeItem.title}
                       onChange={(e) => updateActive({ title: e.target.value })}
-                      placeholder="e.g. Billboard Advertising"
+                      placeholder="e.g. Billboards"
                     />
                     
                     <div className="h-1 w-20 bg-accent rounded-full" />

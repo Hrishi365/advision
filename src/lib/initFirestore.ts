@@ -2,19 +2,17 @@
 
 import { 
   collection, 
-  getDocs, 
   setDoc, 
   doc, 
   getDoc,
-  Firestore,
-  query,
-  limit
+  Firestore
 } from 'firebase/firestore';
 import { PlaceHolderImages } from './placeholder-images';
 
 /**
  * @fileOverview Full static-to-firestore synchronization script.
  * Populates CMS collections with the entire project dataset if missing.
+ * Aligned with the specific names and images from the live site.
  */
 export async function initializeFirestore(db: Firestore) {
   console.log('Initiating CMS Synchronization check...');
@@ -42,26 +40,27 @@ export async function initializeFirestore(db: Firestore) {
     }
   };
 
-  // 2. Solutions (9 Deliverables) - Explicitly ensuring all 9 exist
+  // 2. Solutions (9 Deliverables) - Exactly matching screenshot names and images
   const syncSolutions = async () => {
     const defaultSolutions = [
-      { id: "billboards", title: "Billboard Advertising", description: "Prime locations for maximum visibility across Northeast India. We provide both traditional and premium backlit options.", iconUrl: "/amcom/hoarding.JPG" },
-      { id: "unipoles", title: "Unipoles/Monopoles", description: "Large-format structures with high elevation and 360-degree visibility along high-traffic expressways.", iconUrl: "/amcom/bilboard.JPG" },
-      { id: "bus-shelter", title: "Bus Shelter Advertising", description: "Engage with commuters daily. Our bus shelters provide eye-level visibility in key urban areas.", iconUrl: "/amcom/bus.jpeg" },
-      { id: "pole-kiosk", title: "Pole Kiosk Advertising", description: "Cost-effective street-level advertising mounted on electricity and street lamp poles.", iconUrl: "/amcom/pole.jpg" },
-      { id: "transit", title: "Transit Advertising", description: "Advertise on the move. Our solutions cover buses and auto-rickshaws across the region.", iconUrl: "/amcom/auto.jpeg" },
-      { id: "mall-promotion", title: "Mall Promotion", description: "Target shoppers at the point of purchase with premium indoor standees and elevator branding.", iconUrl: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5" },
-      { id: "leds", title: "Digital LED Billboards", description: "High-impact dynamic content updated in real-time. Capture attention with motion graphics.", iconUrl: "/amcom/led.JPG" },
-      { id: "wall-painting", title: "Wall Painting", description: "Large-scale hand-painted ads offering permanent visibility and artistic appeal in local communities.", iconUrl: "/amcom/wall.JPG" },
-      { id: "retail-activation", title: "Retail Activation", description: "In-shop branding and product launches designed to drive sales and transform the shopping experience.", iconUrl: "/amcom/retail.jpeg" }
+      { id: "billboards", title: "Billboards", description: "Prime locations for maximum visibility. We offer a wide range of outdoor media and billboards in key urban and highway locations, ensuring your brand stands out and captures attention in Northeast India.", iconUrl: "/amcom/hoarding.JPG" },
+      { id: "unipoles", title: "Unipoles/Monopoles", description: "Large-format outdoor advertising structures with high elevation. Our unipoles and monopoles provide 360-degree visibility along high-traffic expressways and main arterial roads in Northeast India.", iconUrl: "/amcom/bilboard.JPG" },
+      { id: "bus-shelter", title: "Bus Q shelter", description: "Engage with commuters daily. Our bus shelter advertising places your brand in high-traffic urban areas, providing repeated exposure as they wait for their daily commute.", iconUrl: "/amcom/bus.jpeg" },
+      { id: "pole-kiosk", title: "Pole kiosk", description: "Cost-effective street-level advertising. Pole kiosks are strategically mounted on electricity and street lamp poles, offering high-frequency visibility across city streets.", iconUrl: "/amcom/pole.jpg" },
+      { id: "transit", title: "Bus/Auto Branding", description: "Advertise on the move. Our transit advertising solutions cover buses and auto-rickshaws to reach a dynamic audience across Guwahati and deeper into local neighborhoods.", iconUrl: "/amcom/auto.jpeg" },
+      { id: "mall-promotion", title: "Mall promotion", description: "Target shoppers at the point of purchase. We provide premium advertising spaces within major malls including standees, elevator branding, and floor graphics.", iconUrl: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5" },
+      { id: "leds", title: "LEDs", description: "High-impact digital outdoor advertising. Our LED screens deliver dynamic, vibrant, and eye-catching content that can be updated in real-time in high-footfall areas.", iconUrl: "/amcom/led.JPG" },
+      { id: "wall-painting", title: "Wall Painting", description: "Large-scale hand-painted advertisements on strategic building walls. This traditional medium offers permanent visibility and a raw, artistic appeal that resonates deeply in local communities.", iconUrl: "/amcom/wall.JPG" },
+      { id: "retail-activation", title: "Retail activation", description: "Transform the shopping experience. We handle everything from in-shop branding and point-of-sale displays to comprehensive retail activation campaigns that drive sales.", iconUrl: "/amcom/retail.jpeg" }
     ];
 
     for (let i = 0; i < defaultSolutions.length; i++) {
       const sol = defaultSolutions[i];
       const docRef = doc(db, 'solutions', sol.id);
       const snap = await getDoc(docRef);
-      if (!snap.exists()) {
-        await setDoc(docRef, { ...sol, order: i + 1 });
+      // We overwrite titles if they don't match the screenshot to fix current partial data
+      if (!snap.exists() || snap.data()?.title !== sol.title) {
+        await setDoc(docRef, { ...sol, order: i + 1 }, { merge: true });
       }
     }
   };
