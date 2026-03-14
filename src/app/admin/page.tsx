@@ -28,16 +28,16 @@ export default function AdminPage() {
   
   const { data: allAdminRoles, isLoading: isAllAdminsLoading } = useCollection(allAdminsRef);
 
-  // Run the Firestore initializer once when the database is available
+  // Run the Firestore initializer only when an authorized user is present
   useEffect(() => {
-    if (firestore) {
+    if (firestore && user) {
       initializeFirestore(firestore).finally(() => {
         setIsInitializing(false);
       });
     } else {
       setIsInitializing(false);
     }
-  }, [firestore]);
+  }, [firestore, user]);
 
   // Check if current user has admin role
   const adminRoleRef = useMemoFirebase(() => {

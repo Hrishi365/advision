@@ -5,18 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
-import { Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay, ArrowRight, Paintbrush } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
-import { getIconForSolution } from '@/components/admin/SolutionsEditor';
+import { getIconForSolution } from '@/lib/solutions-utils';
 
 const staticSolutions = [
   {
     name: "Billboards",
     slug: "billboards",
-    icon: null, // Logic below will handle icons
+    icon: null,
     content: {
       title: "Billboard Advertising in Northeast India",
       description: "Prime locations for maximum visibility. We offer a wide range of outdoor media and billboards in key urban and highway locations, ensuring your brand stands out and captures attention in Northeast India.",
@@ -114,10 +114,6 @@ const staticSolutions = [
   }
 ];
 
-/**
- * @fileOverview Hybrid Solutions section listening to Firestore solutions collection.
- * Unified dynamic icon logic with the Admin Panel.
- */
 export default function Solutions() {
   const firestore = useFirestore();
   const solutionsRef = useMemoFirebase(() => {
@@ -130,7 +126,7 @@ export default function Solutions() {
   const [activeSolution, setActiveSolution] = useState<any>(null);
 
   // Map DB services to component format
-  const mappedDbServices = dbServices?.sort((a, b) => (a.order ?? 999) - (b.order ?? 999)).map(s => ({
+  const mappedDbServices = dbServices ? [...dbServices].sort((a, b) => (a.order ?? 999) - (b.order ?? 999)).map(s => ({
     name: s.title,
     slug: s.id,
     icon: getIconForSolution(s.title),
@@ -140,7 +136,7 @@ export default function Solutions() {
       imageUrl: s.iconUrl,
       seoAlt: s.title
     }
-  }));
+  })) : null;
 
   // Map static solutions with icons
   const mappedStaticSolutions = staticSolutions.map(s => ({
@@ -154,8 +150,11 @@ export default function Solutions() {
     if (!activeSolution && solutionsData.length > 0) {
       setActiveSolution(solutionsData[0]);
     }
-    if (activeSolution && solutionsData.length > 0 && !solutionsData.find((s: any) => s.slug === activeSolution.slug)) {
-      setActiveSolution(solutionsData[0]);
+    if (activeSolution && solutionsData.length > 0) {
+      const exists = solutionsData.find((s: any) => s.slug === activeSolution.slug);
+      if (!exists) {
+        setActiveSolution(solutionsData[0]);
+      }
     }
   }, [solutionsData, activeSolution]);
 
