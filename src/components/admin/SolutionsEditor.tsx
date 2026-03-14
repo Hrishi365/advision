@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Trash2, Plus, GripVertical, Briefcase, Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay, ArrowRight, Paintbrush } from 'lucide-react';
+import { Trash2, Plus, GripVertical, Briefcase, Bus, Columns, ShoppingBag, Store, Signpost, MonitorPlay, ArrowRight, Paintbrush, Loader2 } from 'lucide-react';
 import ImageUploader from './ImageUploader';
 
 // DND Kit
@@ -49,16 +49,16 @@ const BusShelterIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const getIconForId = (id: string) => {
-  const lowerId = id.toLowerCase();
-  if (lowerId.includes('billboard')) return <BillboardIcon className="w-5 h-5" />;
-  if (lowerId.includes('unipole') || lowerId.includes('monopole')) return <Columns className="w-5 h-5" />;
-  if (lowerId.includes('bus-shelter') || lowerId.includes('q-shelter')) return <BusShelterIcon className="w-5 h-5" />;
-  if (lowerId.includes('pole')) return <Signpost className="w-5 h-5" />;
-  if (lowerId.includes('transit') || lowerId.includes('auto')) return <Bus className="w-5 h-5" />;
-  if (lowerId.includes('mall')) return <ShoppingBag className="w-5 h-5" />;
-  if (lowerId.includes('led')) return <MonitorPlay className="w-5 h-5" />;
-  if (lowerId.includes('wall')) return <Paintbrush className="w-5 h-5" />;
+const getIconForTitle = (title: string = '') => {
+  const lower = title.toLowerCase();
+  if (lower.includes('billboard')) return <BillboardIcon className="w-5 h-5" />;
+  if (lower.includes('unipole') || lower.includes('monopole')) return <Columns className="w-5 h-5" />;
+  if (lower.includes('bus shelter') || lower.includes('q shelter')) return <BusShelterIcon className="w-5 h-5" />;
+  if (lower.includes('pole kiosk')) return <Signpost className="w-5 h-5" />;
+  if (lower.includes('transit') || lower.includes('auto') || lower.includes('bus')) return <Bus className="w-5 h-5" />;
+  if (lower.includes('mall')) return <ShoppingBag className="w-5 h-5" />;
+  if (lower.includes('led')) return <MonitorPlay className="w-5 h-5" />;
+  if (lower.includes('wall')) return <Paintbrush className="w-5 h-5" />;
   return <Store className="w-5 h-5" />;
 };
 
@@ -87,23 +87,23 @@ function SortableNavItem({
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="flex items-center gap-1 group">
+    <div ref={setNodeRef} style={style} className="flex items-center gap-1 group w-full mb-1">
       <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing p-1 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
         <GripVertical className="h-4 w-4" />
       </div>
       <button
         onClick={onClick}
         className={cn(
-          "flex items-center gap-4 p-3 text-left rounded-lg transition-colors w-full flex-1",
+          "flex items-center gap-4 p-3 text-left rounded-lg transition-all w-full flex-1 border border-transparent",
           isActive
-            ? "bg-primary/10 text-primary font-semibold shadow-sm"
-            : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+            ? "bg-primary text-primary-foreground font-semibold shadow-md border-primary"
+            : "text-foreground/70 hover:bg-muted/80"
         )}
       >
-        <div className={cn(isActive ? "text-primary" : "text-muted-foreground")}>
-          {getIconForId(item.id)}
+        <div className={cn(isActive ? "text-primary-foreground" : "text-primary")}>
+          {getIconForTitle(item.title)}
         </div>
-        <span className="text-sm truncate">{item.title}</span>
+        <span className="text-xs xl:text-sm font-semibold tracking-wide truncate">{item.title.toUpperCase()}</span>
       </button>
     </div>
   );
@@ -113,15 +113,14 @@ export default function SolutionsEditor() {
   const firestore = useFirestore();
   const [activeId, setActiveId] = useState<string | null>(null);
 
-  // Removed orderBy from query to prevent documents without 'order' field from being hidden
   const solutionsRef = useMemoFirebase(() => {
     if (!firestore) return null;
     return collection(firestore, 'solutions');
   }, [firestore]);
   
-  const { data: rawServices } = useCollection<SolutionItem>(solutionsRef);
+  const { data: rawServices, isLoading } = useCollection<SolutionItem>(solutionsRef);
 
-  // Client-side sorting handles documents missing the order field
+  // Client-side sorting
   const services = rawServices?.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 
   useEffect(() => {
@@ -154,7 +153,7 @@ export default function SolutionsEditor() {
     const order = (services?.length || 0) + 1;
     setDocumentNonBlocking(doc(firestore, 'solutions', id), {
       id,
-      title: "New OOH Deliverable",
+      title: "New Deliverable",
       description: "Enter detailed service description here.",
       iconUrl: "https://picsum.photos/seed/service/600/400",
       order
@@ -179,23 +178,26 @@ export default function SolutionsEditor() {
   const activeItem = services?.find(s => s.id === activeId);
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8">
-      <div className="flex items-center justify-between sticky top-20 z-10 bg-background/80 backdrop-blur py-4">
+    <div className="max-w-6xl mx-auto space-y-8 pb-20">
+      <div className="flex items-center justify-between sticky top-20 z-10 bg-background/80 backdrop-blur py-4 border-b">
         <div className="space-y-1">
           <h2 className="text-2xl font-bold tracking-tight">Deliverables Visual Editor</h2>
           <p className="text-sm text-muted-foreground uppercase tracking-widest font-bold">Manage your service catalog items</p>
         </div>
-        <Button onClick={handleAdd}>
+        <Button onClick={handleAdd} className="shadow-lg">
           <Plus className="mr-2 h-4 w-4" /> Add Deliverable
         </Button>
       </div>
 
-      <Card className="p-4 sm:p-6 md:p-8 bg-card border shadow-xl overflow-hidden min-h-[600px]">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 h-full">
+      <Card className="bg-card border-none shadow-2xl overflow-hidden min-h-[600px]">
+        <div className="grid grid-cols-1 md:grid-cols-4 h-full">
           {/* Sidebar Navigation */}
-          <div className="col-span-1 border-r-0 md:border-r md:pr-4 flex flex-col gap-4">
-            <div className="space-y-1 overflow-y-auto max-h-[500px] pr-2 custom-scrollbar">
-              {services && services.length > 0 ? (
+          <div className="col-span-1 border-r bg-muted/30 p-4 flex flex-col gap-4">
+            <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 px-3">Tabs (Drag to reorder)</div>
+            <div className="space-y-1 overflow-y-auto max-h-[600px] pr-1 custom-scrollbar">
+              {isLoading ? (
+                <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+              ) : services && services.length > 0 ? (
                 <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
                   <SortableContext items={services.map(i => i.id)} strategy={verticalListSortingStrategy}>
                     {services.map((item) => (
@@ -209,19 +211,17 @@ export default function SolutionsEditor() {
                   </SortableContext>
                 </DndContext>
               ) : (
-                <div className="text-center py-8 text-xs text-muted-foreground italic">
-                  No deliverables found.
-                </div>
+                <div className="text-center py-8 text-xs text-muted-foreground italic">No deliverables found.</div>
               )}
             </div>
           </div>
 
           {/* Active Content Editor */}
-          <div className="col-span-1 md:col-span-3">
+          <div className="col-span-1 md:col-span-3 p-6 xl:p-10 bg-card">
             {activeItem ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start animate-in fade-in duration-500">
                 <div className="space-y-6">
-                  <div className="relative group rounded-xl overflow-hidden shadow-2xl aspect-[4/3] bg-muted">
+                  <div className="relative group rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] bg-muted border-4 border-white">
                     <img
                       src={activeItem.iconUrl}
                       alt={activeItem.title}
@@ -243,9 +243,9 @@ export default function SolutionsEditor() {
 
                 <div className="space-y-8">
                   <div className="space-y-4">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-primary">Service Title</Label>
+                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Service Title</div>
                     <Input 
-                      className="text-3xl font-bold font-headline text-primary border-none p-0 focus-visible:ring-0 bg-transparent h-auto" 
+                      className="text-3xl font-bold font-headline text-primary border-none p-0 focus-visible:ring-0 bg-transparent h-auto leading-tight" 
                       value={activeItem.title}
                       onChange={(e) => updateActive({ title: e.target.value })}
                       placeholder="e.g. Billboard Advertising"
@@ -253,29 +253,29 @@ export default function SolutionsEditor() {
                     
                     <div className="h-1 w-20 bg-accent rounded-full" />
                     
-                    <Label className="text-xs font-bold uppercase tracking-widest text-primary block mt-8">Description</Label>
+                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mt-8 block">Detailed Description</div>
                     <Textarea 
-                      className="text-muted-foreground text-lg leading-relaxed border-none p-0 focus-visible:ring-0 bg-transparent min-h-[200px] resize-none" 
+                      className="text-foreground/80 text-base leading-relaxed border-none p-0 focus-visible:ring-0 bg-transparent min-h-[250px] resize-none" 
                       value={activeItem.description}
                       onChange={(e) => updateActive({ description: e.target.value })}
                       placeholder="Describe the impact and reach of this deliverable..."
                     />
                   </div>
 
-                  <div className="pt-4 border-t">
-                    <div className="flex items-center gap-2 text-muted-foreground opacity-50 cursor-not-allowed">
-                      <span className="text-sm font-medium">Explore More</span>
+                  <div className="pt-6 border-t flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-primary opacity-60">
+                      <span className="text-xs font-bold uppercase tracking-wider">Explore More</span>
                       <ArrowRight className="h-4 w-4" />
                     </div>
-                    <p className="text-[10px] text-muted-foreground mt-2 italic">* Explore More button is automatically generated on the live site.</p>
+                    <div className="text-[10px] text-muted-foreground italic bg-muted px-2 py-1 rounded">Auto-generated Link</div>
                   </div>
                 </div>
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center h-full text-center py-20 bg-muted/10 rounded-2xl border-2 border-dashed">
-                <Briefcase className="h-12 w-12 text-muted-foreground mb-4" />
-                <h3 className="text-lg font-medium">No Deliverable Selected</h3>
-                <p className="text-sm text-muted-foreground max-w-xs">Select a service from the left sidebar to start editing its content or upload a new icon.</p>
+                <Briefcase className="h-12 w-12 text-muted-foreground mb-4 opacity-20" />
+                <h3 className="text-lg font-medium text-foreground/50">No Deliverable Selected</h3>
+                <p className="text-sm text-muted-foreground max-w-xs">Select a service from the left sidebar to start editing its content or upload a new image.</p>
               </div>
             )}
           </div>
@@ -284,7 +284,3 @@ export default function SolutionsEditor() {
     </div>
   );
 }
-
-const Label = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <span className={cn("block", className)}>{children}</span>
-);

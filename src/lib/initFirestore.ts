@@ -5,6 +5,7 @@ import {
   getDocs, 
   setDoc, 
   doc, 
+  getDoc,
   Firestore,
   query,
   limit
@@ -13,108 +14,128 @@ import { PlaceHolderImages } from './placeholder-images';
 
 /**
  * @fileOverview Full static-to-firestore synchronization script.
- * Populates CMS collections with the entire project dataset if empty.
+ * Populates CMS collections with the entire project dataset if missing.
  */
 export async function initializeFirestore(db: Firestore) {
-  const isCollectionEmpty = async (collectionName: string) => {
-    try {
-      const q = query(collection(db, collectionName), limit(1));
-      const snap = await getDocs(q);
-      return snap.empty;
-    } catch (e) {
-      console.warn(`Could not check collection ${collectionName}:`, e);
-      return false;
-    }
-  };
-
-  console.log('Initiating Full CMS Synchronization...');
+  console.log('Initiating CMS Synchronization check...');
 
   // 1. Hero Slides (9 Slides)
-  if (await isCollectionEmpty('hero_slides')) {
+  const syncHero = async () => {
     const staticHeroIds = ["hero-1", "hero-2", "hero-3", "hero-4", "hero-5", "hero-6", "hero-7", "hero-8", "hero-9"];
     for (let i = 0; i < staticHeroIds.length; i++) {
       const id = staticHeroIds[i];
-      const placeholder = PlaceHolderImages.find(img => img.id === id);
-      if (placeholder) {
-        await setDoc(doc(db, 'hero_slides', id), {
-          id,
-          image: placeholder.imageUrl,
-          title: "Outdoor Advertising Solutions \n in Northeast India",
-          subtitle: "Reach Millions, One Media. Turning Vision into Your Landmark. \n A pioneer in Northeast India Outdoor Advertising.",
-          order: i + 1
-        });
+      const docRef = doc(db, 'hero_slides', id);
+      const snap = await getDoc(docRef);
+      
+      if (!snap.exists()) {
+        const placeholder = PlaceHolderImages.find(img => img.id === id);
+        if (placeholder) {
+          await setDoc(docRef, {
+            id,
+            image: placeholder.imageUrl,
+            title: "Outdoor Advertising Solutions \n in Northeast India",
+            subtitle: "Reach Millions, One Media. Turning Vision into Your Landmark. \n A pioneer in Northeast India Outdoor Advertising.",
+            order: i + 1
+          });
+        }
       }
     }
-    console.log('Synchronized 9 slides to hero_slides');
-  }
+  };
 
-  // 2. Solutions (9 Deliverables)
-  if (await isCollectionEmpty('solutions')) {
+  // 2. Solutions (9 Deliverables) - Explicitly ensuring all 9 exist
+  const syncSolutions = async () => {
     const defaultSolutions = [
-      { id: "billboards", title: "Billboard Advertising", description: "Prime locations for maximum visibility across Northeast India.", iconUrl: "/amcom/hoarding.JPG" },
-      { id: "unipoles", title: "Unipoles/Monopoles", description: "Large-format structures with high elevation and 360-degree visibility.", iconUrl: "/amcom/bilboard.JPG" },
-      { id: "bus-shelter", title: "Bus Shelter Advertising", description: "Engage with commuters daily in high-traffic urban areas.", iconUrl: "/amcom/bus.jpeg" },
-      { id: "pole-kiosk", title: "Pole Kiosk Advertising", description: "Cost-effective street-level advertising mounted on street lamp poles.", iconUrl: "/amcom/pole.jpg" },
-      { id: "transit", title: "Transit Advertising", description: "Mobile branding on buses and auto-rickshaws across the region.", iconUrl: "/amcom/auto.jpeg" },
-      { id: "mall-promotion", title: "Mall Promotion", description: "Target shoppers at the point of purchase with premium indoor media.", iconUrl: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5" },
-      { id: "leds", title: "Digital LED Billboards", description: "High-impact dynamic content updated in real-time in footfall hubs.", iconUrl: "/amcom/led.JPG" },
-      { id: "wall-painting", title: "Wall Painting", description: "Large-scale hand-painted ads for permanent visibility in local communities.", iconUrl: "/amcom/wall.JPG" },
-      { id: "retail-activation", title: "Retail Activation", description: "In-shop branding and product launches to transform shopping experiences.", iconUrl: "/amcom/retail.jpeg" }
+      { id: "billboards", title: "Billboard Advertising", description: "Prime locations for maximum visibility across Northeast India. We provide both traditional and premium backlit options.", iconUrl: "/amcom/hoarding.JPG" },
+      { id: "unipoles", title: "Unipoles/Monopoles", description: "Large-format structures with high elevation and 360-degree visibility along high-traffic expressways.", iconUrl: "/amcom/bilboard.JPG" },
+      { id: "bus-shelter", title: "Bus Shelter Advertising", description: "Engage with commuters daily. Our bus shelters provide eye-level visibility in key urban areas.", iconUrl: "/amcom/bus.jpeg" },
+      { id: "pole-kiosk", title: "Pole Kiosk Advertising", description: "Cost-effective street-level advertising mounted on electricity and street lamp poles.", iconUrl: "/amcom/pole.jpg" },
+      { id: "transit", title: "Transit Advertising", description: "Advertise on the move. Our solutions cover buses and auto-rickshaws across the region.", iconUrl: "/amcom/auto.jpeg" },
+      { id: "mall-promotion", title: "Mall Promotion", description: "Target shoppers at the point of purchase with premium indoor standees and elevator branding.", iconUrl: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5" },
+      { id: "leds", title: "Digital LED Billboards", description: "High-impact dynamic content updated in real-time. Capture attention with motion graphics.", iconUrl: "/amcom/led.JPG" },
+      { id: "wall-painting", title: "Wall Painting", description: "Large-scale hand-painted ads offering permanent visibility and artistic appeal in local communities.", iconUrl: "/amcom/wall.JPG" },
+      { id: "retail-activation", title: "Retail Activation", description: "In-shop branding and product launches designed to drive sales and transform the shopping experience.", iconUrl: "/amcom/retail.jpeg" }
     ];
+
     for (let i = 0; i < defaultSolutions.length; i++) {
       const sol = defaultSolutions[i];
-      await setDoc(doc(db, 'solutions', sol.id), { ...sol, order: i + 1 });
+      const docRef = doc(db, 'solutions', sol.id);
+      const snap = await getDoc(docRef);
+      if (!snap.exists()) {
+        await setDoc(docRef, { ...sol, order: i + 1 });
+      }
     }
-    console.log('Synchronized 9 solutions to solutions collection');
-  }
+  };
 
   // 3. Inventory (6 Items)
-  if (await isCollectionEmpty('inventory_items')) {
+  const syncInventory = async () => {
     const staticMediaSites = ["media-site-1", "media-site-2", "media-site-3", "media-site-4", "media-site-5", "media-site-6"];
     for (let i = 0; i < staticMediaSites.length; i++) {
       const id = staticMediaSites[i];
-      const placeholder = PlaceHolderImages.find(img => img.id === id);
-      if (placeholder) {
-        await setDoc(doc(db, 'inventory_items', id), {
-          id,
-          locationName: placeholder.description,
-          imageUrl: placeholder.imageUrl,
-          description: "Premium inventory location in Northeast India",
-          order: i + 1
-        });
+      const docRef = doc(db, 'inventory_items', id);
+      const snap = await getDoc(docRef);
+      
+      if (!snap.exists()) {
+        const placeholder = PlaceHolderImages.find(img => img.id === id);
+        if (placeholder) {
+          await setDoc(docRef, {
+            id,
+            locationName: placeholder.description,
+            imageUrl: placeholder.imageUrl,
+            description: "Premium inventory location in Northeast India",
+            order: i + 1
+          });
+        }
       }
     }
-    console.log('Synchronized 6 inventory items');
-  }
+  };
 
   // 4. Coverage Regions (8 States)
-  if (await isCollectionEmpty('coverage_regions')) {
-    const staticStates = ["coverage-assam", "coverage-arunachal", "coverage-manipur", "coverage-meghalaya", "coverage-mizoram", "coverage-nagaland", "coverage-tripura", "coverage-sikkim"];
+  const syncCoverage = async () => {
+    const staticStates = ["assam", "arunachal", "manipur", "meghalaya", "mizoram", "nagaland", "tripura", "sikkim"];
     for (let i = 0; i < staticStates.length; i++) {
-      const id = staticStates[i];
-      const placeholder = PlaceHolderImages.find(img => img.id === id);
-      if (placeholder) {
-        await setDoc(doc(db, 'coverage_regions', id), {
-          id,
-          regionName: placeholder.id.replace('coverage-', '').toUpperCase(),
-          cityNames: placeholder.cities || [],
-          order: i + 1
-        });
+      const stateId = staticStates[i];
+      const id = `coverage-${stateId}`;
+      const docRef = doc(db, 'coverage_regions', id);
+      const snap = await getDoc(docRef);
+      
+      if (!snap.exists()) {
+        const placeholder = PlaceHolderImages.find(img => img.id === id);
+        if (placeholder) {
+          await setDoc(docRef, {
+            id,
+            regionName: stateId.charAt(0).toUpperCase() + stateId.slice(1),
+            cityNames: placeholder.cities || [],
+            order: i + 1
+          });
+        }
       }
     }
-    console.log('Synchronized 8 coverage regions');
-  }
+  };
 
   // 5. Contact Info
-  if (await isCollectionEmpty('contact_info')) {
-    await setDoc(doc(db, 'contact_info', 'main'), {
-      id: 'main',
-      address: "H.NO. 35, Dr. RP Road, Dispur, Last Gate, Guwahati PIN-781006 , ASSAM",
-      phoneNumber: "98644-26061",
-      emailAddress: "marketing@amcom.co.in"
-    });
-    console.log('Synchronized contact information');
-  }
+  const syncContact = async () => {
+    const docRef = doc(db, 'contact_info', 'main');
+    const snap = await getDoc(docRef);
+    if (!snap.exists()) {
+      await setDoc(docRef, {
+        id: 'main',
+        address: "H.NO. 35, Dr. RP Road, Dispur, Last Gate, Guwahati PIN-781006 , ASSAM",
+        phoneNumber: "98644-26061",
+        emailAddress: "marketing@amcom.co.in"
+      });
+    }
+  };
 
-  console.log('Full CMS Initialization Complete.');
+  try {
+    await Promise.all([
+      syncHero(),
+      syncSolutions(),
+      syncInventory(),
+      syncCoverage(),
+      syncContact()
+    ]);
+    console.log('CMS Sync Complete: All static data mapped to Firestore.');
+  } catch (err) {
+    console.error('CMS Sync Failed:', err);
+  }
 }
