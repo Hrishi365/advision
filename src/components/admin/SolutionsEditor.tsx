@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
-import { collection, doc, query, orderBy } from 'firebase/firestore';
+import { collection, doc } from 'firebase/firestore';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -26,7 +26,7 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
   useSortable,
-} from '@dnd-kit/sortable';
+} from '@nd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
 const BillboardIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -67,7 +67,7 @@ interface SolutionItem {
   title: string;
   description: string;
   iconUrl: string;
-  order: number;
+  order?: number;
 }
 
 function SortableNavItem({ 
@@ -113,12 +113,16 @@ export default function SolutionsEditor() {
   const firestore = useFirestore();
   const [activeId, setActiveId] = useState<string | null>(null);
 
+  // Removed orderBy from query to prevent documents without 'order' field from being hidden
   const solutionsRef = useMemoFirebase(() => {
     if (!firestore) return null;
-    return query(collection(firestore, 'solutions'), orderBy('order', 'asc'));
+    return collection(firestore, 'solutions');
   }, [firestore]);
   
-  const { data: services } = useCollection<SolutionItem>(solutionsRef);
+  const { data: rawServices } = useCollection<SolutionItem>(solutionsRef);
+
+  // Client-side sorting handles documents missing the order field
+  const services = rawServices?.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 
   useEffect(() => {
     if (!activeId && services && services.length > 0) {
@@ -137,9 +141,9 @@ export default function SolutionsEditor() {
 
     const oldIndex = services.findIndex((i) => i.id === active.id);
     const newIndex = services.findIndex((i) => i.id === over.id);
-    const newOrder = arrayMove(services, oldIndex, newIndex);
+    const newOrderList = arrayMove(services, oldIndex, newIndex);
 
-    newOrder.forEach((item, index) => {
+    newOrderList.forEach((item, index) => {
       updateDocumentNonBlocking(doc(firestore, 'solutions', item.id), { order: index + 1 });
     });
   };
@@ -191,18 +195,24 @@ export default function SolutionsEditor() {
           {/* Sidebar Navigation */}
           <div className="col-span-1 border-r-0 md:border-r md:pr-4 flex flex-col gap-4">
             <div className="space-y-1 overflow-y-auto max-h-[500px] pr-2 custom-scrollbar">
-              <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-                <SortableContext items={services?.map(i => i.id) || []} strategy={verticalListSortingStrategy}>
-                  {services?.map((item) => (
-                    <SortableNavItem
-                      key={item.id}
-                      item={item}
-                      isActive={activeId === item.id}
-                      onClick={() => setActiveId(item.id)}
-                    />
-                  ))}
-                </SortableContext>
-              </DndContext>
+              {services && services.length > 0 ? (
+                <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+                  <SortableContext items={services.map(i => i.id)} strategy={verticalListSortingStrategy}>
+                    {services.map((item) => (
+                      <SortableNavItem
+                        key={item.id}
+                        item={item}
+                        isActive={activeId === item.id}
+                        onClick={() => setActiveId(item.id)}
+                      />
+                    ))}
+                  </SortableContext>
+                </DndContext>
+              ) : (
+                <div className="text-center py-8 text-xs text-muted-foreground italic">
+                  No deliverables found.
+                </div>
+              )}
             </div>
           </div>
 
