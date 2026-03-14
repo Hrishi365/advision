@@ -5,6 +5,7 @@ import {
   setDoc, 
   doc, 
   getDoc,
+  deleteDoc,
   Firestore
 } from 'firebase/firestore';
 import { PlaceHolderImages } from './placeholder-images';
@@ -17,7 +18,20 @@ import { PlaceHolderImages } from './placeholder-images';
 export async function initializeFirestore(db: Firestore) {
   console.log('Initiating CMS Synchronization check...');
 
-  // 1. Hero Slides (9 Slides)
+  // 1. Cleanup Legacy/Placeholder data
+  const cleanupLegacy = async () => {
+    const legacySolutionIds = ["branding", "events"];
+    for (const id of legacySolutionIds) {
+      const docRef = doc(db, 'solutions', id);
+      const snap = await getDoc(docRef);
+      if (snap.exists()) {
+        console.log(`Cleaning up legacy document: solutions/${id}`);
+        await deleteDoc(docRef);
+      }
+    }
+  };
+
+  // 2. Hero Slides (9 Slides)
   const syncHero = async () => {
     const staticHeroIds = ["hero-1", "hero-2", "hero-3", "hero-4", "hero-5", "hero-6", "hero-7", "hero-8", "hero-9"];
     for (let i = 0; i < staticHeroIds.length; i++) {
@@ -40,7 +54,7 @@ export async function initializeFirestore(db: Firestore) {
     }
   };
 
-  // 2. Solutions (9 Deliverables) - Exactly matching screenshot names and images
+  // 3. Solutions (9 Deliverables) - Exactly matching sidebar names
   const syncSolutions = async () => {
     const defaultSolutions = [
       { id: "billboards", title: "Billboards", description: "Prime locations for maximum visibility. We offer a wide range of outdoor media and billboards in key urban and highway locations, ensuring your brand stands out and captures attention in Northeast India.", iconUrl: "/amcom/hoarding.JPG" },
@@ -58,18 +72,17 @@ export async function initializeFirestore(db: Firestore) {
       const sol = defaultSolutions[i];
       const docRef = doc(db, 'solutions', sol.id);
       const snap = await getDoc(docRef);
-      // We overwrite titles if they don't match the screenshot to fix current partial data
       if (!snap.exists() || snap.data()?.title !== sol.title) {
         await setDoc(docRef, { ...sol, order: i + 1 }, { merge: true });
       }
     }
   };
 
-  // 3. Inventory (6 Items)
+  // 4. Inventory (6 Items)
   const syncInventory = async () => {
-    const staticMediaSites = ["media-site-1", "media-site-2", "media-site-3", "media-site-4", "media-site-5", "media-site-6"];
-    for (let i = 0; i < staticMediaSites.length; i++) {
-      const id = staticMediaSites[i];
+    const staticMediaIds = ["media-site-1", "media-site-2", "media-site-3", "media-site-4", "media-site-5", "media-site-6"];
+    for (let i = 0; i < staticMediaIds.length; i++) {
+      const id = staticMediaIds[i];
       const docRef = doc(db, 'inventory_items', id);
       const snap = await getDoc(docRef);
       
@@ -88,7 +101,7 @@ export async function initializeFirestore(db: Firestore) {
     }
   };
 
-  // 4. Coverage Regions (8 States)
+  // 5. Coverage Regions (8 States)
   const syncCoverage = async () => {
     const staticStates = ["assam", "arunachal", "manipur", "meghalaya", "mizoram", "nagaland", "tripura", "sikkim"];
     for (let i = 0; i < staticStates.length; i++) {
@@ -111,7 +124,7 @@ export async function initializeFirestore(db: Firestore) {
     }
   };
 
-  // 5. Contact Info
+  // 6. Contact Info
   const syncContact = async () => {
     const docRef = doc(db, 'contact_info', 'main');
     const snap = await getDoc(docRef);
@@ -126,6 +139,7 @@ export async function initializeFirestore(db: Firestore) {
   };
 
   try {
+    await cleanupLegacy();
     await Promise.all([
       syncHero(),
       syncSolutions(),
@@ -133,7 +147,7 @@ export async function initializeFirestore(db: Firestore) {
       syncCoverage(),
       syncContact()
     ]);
-    console.log('CMS Sync Complete: All static data mapped to Firestore.');
+    console.log('CMS Sync Complete: Legacy data removed and current data verified.');
   } catch (err) {
     console.error('CMS Sync Failed:', err);
   }
