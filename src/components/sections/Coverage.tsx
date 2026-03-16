@@ -20,7 +20,7 @@ const staticStates = [
 ];
 
 /**
- * @fileOverview Hybrid Coverage section listening to coverage_regions.
+ * @fileOverview Hybrid Coverage section listening to 'coverage' collection.
  */
 export default function Coverage() {
   const [isVisible, setIsVisible] = useState(false);
@@ -29,7 +29,7 @@ export default function Coverage() {
   const firestore = useFirestore();
   const coverageRef = useMemoFirebase(() => {
     if (!firestore) return null;
-    return collection(firestore, 'coverage_regions');
+    return collection(firestore, 'coverage');
   }, [firestore]);
   
   const { data: dbCoverage } = useCollection(coverageRef);

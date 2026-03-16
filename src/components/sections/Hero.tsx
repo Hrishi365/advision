@@ -15,19 +15,18 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 
 /**
- * @fileOverview Hybrid Hero section that pulls from hero_slides in Firestore.
- * Falls back to static data if Firestore is empty.
+ * @fileOverview Hybrid Hero section that pulls from 'hero' collection in Firestore.
  */
 export default function Hero() {
   const firestore = useFirestore();
   const heroCollectionRef = useMemoFirebase(() => {
     if (!firestore) return null;
-    return query(collection(firestore, 'hero_slides'), orderBy('order', 'asc'));
+    return query(collection(firestore, 'hero'), orderBy('order', 'asc'));
   }, [firestore]);
   
   const { data: dbHeroItems } = useCollection(heroCollectionRef);
 
-  // Fallback static data mapping to the new schema
+  // Fallback static data mapping to the current schema
   const staticHeroIds = ["hero-1", "hero-2", "hero-3", "hero-4", "hero-5", "hero-6", "hero-7", "hero-8", "hero-9"];
   const staticHeroImages = staticHeroIds
     .map((id, index) => {
@@ -43,7 +42,7 @@ export default function Hero() {
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
 
-  // Hybrid logic
+  // Hybrid logic: Prioritize DB items if they exist, otherwise use static fallback
   const displayItems = (dbHeroItems && dbHeroItems.length > 0) ? dbHeroItems : staticHeroImages;
 
   return (

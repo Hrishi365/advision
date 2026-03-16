@@ -16,13 +16,13 @@ const staticMediaSites = [
 ];
 
 /**
- * @fileOverview Hybrid Media section listening to inventory_items.
+ * @fileOverview Hybrid Media section listening to 'inventory' collection.
  */
 export default function Media() {
   const firestore = useFirestore();
   const mediaColRef = useMemoFirebase(() => {
     if (!firestore) return null;
-    return collection(firestore, 'inventory_items');
+    return collection(firestore, 'inventory');
   }, [firestore]);
   
   const { data: dbMediaItems } = useCollection(mediaColRef);

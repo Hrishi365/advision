@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
-import { Card, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Trash2, Plus, GripVertical, ImageIcon, Loader2 } from 'lucide-react';
@@ -48,7 +48,7 @@ function SortableItem({ slide, onDelete }: { slide: HeroSlide; onDelete: (id: st
 
   const updateSlide = (updates: Partial<HeroSlide>) => {
     if (!firestore) return;
-    updateDocumentNonBlocking(doc(firestore, 'hero_slides', slide.id), updates);
+    updateDocumentNonBlocking(doc(firestore, 'hero', slide.id), updates);
   };
 
   return (
@@ -112,7 +112,7 @@ export default function HeroEditor() {
 
   const heroRef = useMemoFirebase(() => {
     if (!firestore) return null;
-    return query(collection(firestore, 'hero_slides'), orderBy('order', 'asc'));
+    return query(collection(firestore, 'hero'), orderBy('order', 'asc'));
   }, [firestore]);
   
   const { data: heroItems } = useCollection<HeroSlide>(heroRef);
@@ -133,7 +133,7 @@ export default function HeroEditor() {
     const newOrder = arrayMove(heroItems, oldIndex, newIndex);
 
     newOrder.forEach((item, index) => {
-      updateDocumentNonBlocking(doc(firestore, 'hero_slides', item.id), { order: index + 1 });
+      updateDocumentNonBlocking(doc(firestore, 'hero', item.id), { order: index + 1 });
     });
   };
 
@@ -141,7 +141,7 @@ export default function HeroEditor() {
     if (!firestore) return;
     const id = crypto.randomUUID();
     const order = (heroItems?.length || 0) + 1;
-    setDocumentNonBlocking(doc(firestore, 'hero_slides', id), {
+    setDocumentNonBlocking(doc(firestore, 'hero', id), {
       id,
       title: "New Billboard Campaign",
       subtitle: "Capturing hearts and minds across the Northeast.",
@@ -152,7 +152,7 @@ export default function HeroEditor() {
 
   const handleDelete = (id: string) => {
     if (!firestore) return;
-    deleteDocumentNonBlocking(doc(firestore, 'hero_slides', id));
+    deleteDocumentNonBlocking(doc(firestore, 'hero', id));
   };
 
   if (!isMounted) {

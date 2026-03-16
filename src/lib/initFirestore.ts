@@ -13,30 +13,17 @@ import { PlaceHolderImages } from './placeholder-images';
 /**
  * @fileOverview Full static-to-firestore synchronization script.
  * Populates CMS collections with the entire project dataset if missing.
- * Aligned with the specific names and images from the live site.
+ * Collection names unified with firestore.rules: hero, solutions, inventory, coverage, contact.
  */
 export async function initializeFirestore(db: Firestore) {
   console.log('Initiating CMS Synchronization check...');
 
-  // 1. Cleanup Legacy/Placeholder data
-  const cleanupLegacy = async () => {
-    const legacySolutionIds = ["branding", "events"];
-    for (const id of legacySolutionIds) {
-      const docRef = doc(db, 'solutions', id);
-      const snap = await getDoc(docRef);
-      if (snap.exists()) {
-        console.log(`Cleaning up legacy document: solutions/${id}`);
-        await deleteDoc(docRef);
-      }
-    }
-  };
-
-  // 2. Hero Slides (9 Slides)
+  // 1. Hero Slides (9 Slides)
   const syncHero = async () => {
     const staticHeroIds = ["hero-1", "hero-2", "hero-3", "hero-4", "hero-5", "hero-6", "hero-7", "hero-8", "hero-9"];
     for (let i = 0; i < staticHeroIds.length; i++) {
       const id = staticHeroIds[i];
-      const docRef = doc(db, 'hero_slides', id);
+      const docRef = doc(db, 'hero', id);
       const snap = await getDoc(docRef);
       
       if (!snap.exists()) {
@@ -54,7 +41,7 @@ export async function initializeFirestore(db: Firestore) {
     }
   };
 
-  // 3. Solutions (9 Deliverables) - Exactly matching sidebar names
+  // 2. Solutions (9 Deliverables)
   const syncSolutions = async () => {
     const defaultSolutions = [
       { id: "billboards", title: "Billboards", description: "Prime locations for maximum visibility. We offer a wide range of outdoor media and billboards in key urban and highway locations, ensuring your brand stands out and captures attention in Northeast India.", iconUrl: "/amcom/hoarding.JPG" },
@@ -72,18 +59,18 @@ export async function initializeFirestore(db: Firestore) {
       const sol = defaultSolutions[i];
       const docRef = doc(db, 'solutions', sol.id);
       const snap = await getDoc(docRef);
-      if (!snap.exists() || snap.data()?.title !== sol.title) {
+      if (!snap.exists()) {
         await setDoc(docRef, { ...sol, order: i + 1 }, { merge: true });
       }
     }
   };
 
-  // 4. Inventory (6 Items)
+  // 3. Inventory (6 Items)
   const syncInventory = async () => {
     const staticMediaIds = ["media-site-1", "media-site-2", "media-site-3", "media-site-4", "media-site-5", "media-site-6"];
     for (let i = 0; i < staticMediaIds.length; i++) {
       const id = staticMediaIds[i];
-      const docRef = doc(db, 'inventory_items', id);
+      const docRef = doc(db, 'inventory', id);
       const snap = await getDoc(docRef);
       
       if (!snap.exists()) {
@@ -101,13 +88,13 @@ export async function initializeFirestore(db: Firestore) {
     }
   };
 
-  // 5. Coverage Regions (8 States)
+  // 4. Coverage Regions (8 States)
   const syncCoverage = async () => {
     const staticStates = ["assam", "arunachal", "manipur", "meghalaya", "mizoram", "nagaland", "tripura", "sikkim"];
     for (let i = 0; i < staticStates.length; i++) {
       const stateId = staticStates[i];
       const id = `coverage-${stateId}`;
-      const docRef = doc(db, 'coverage_regions', id);
+      const docRef = doc(db, 'coverage', id);
       const snap = await getDoc(docRef);
       
       if (!snap.exists()) {
@@ -124,9 +111,9 @@ export async function initializeFirestore(db: Firestore) {
     }
   };
 
-  // 6. Contact Info
+  // 5. Contact Info
   const syncContact = async () => {
-    const docRef = doc(db, 'contact_info', 'main');
+    const docRef = doc(db, 'contact', 'main');
     const snap = await getDoc(docRef);
     if (!snap.exists()) {
       await setDoc(docRef, {
@@ -139,7 +126,6 @@ export async function initializeFirestore(db: Firestore) {
   };
 
   try {
-    await cleanupLegacy();
     await Promise.all([
       syncHero(),
       syncSolutions(),
@@ -147,7 +133,7 @@ export async function initializeFirestore(db: Firestore) {
       syncCoverage(),
       syncContact()
     ]);
-    console.log('CMS Sync Complete: Legacy data removed and current data verified.');
+    console.log('CMS Sync Complete: Data unified with security rules.');
   } catch (err) {
     console.error('CMS Sync Failed:', err);
   }

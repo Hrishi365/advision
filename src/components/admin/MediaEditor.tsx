@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardContent, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -22,7 +22,7 @@ export default function MediaEditor() {
   const firestore = useFirestore();
   const mediaRef = useMemoFirebase(() => {
     if (!firestore) return null;
-    return collection(firestore, 'inventory_items');
+    return collection(firestore, 'inventory');
   }, [firestore]);
   
   const { data: mediaItems } = useCollection<InventoryItem>(mediaRef);
@@ -30,7 +30,7 @@ export default function MediaEditor() {
   const handleAdd = () => {
     if (!firestore) return;
     const id = crypto.randomUUID();
-    const ref = collection(firestore, 'inventory_items');
+    const ref = collection(firestore, 'inventory');
     setDocumentNonBlocking(doc(ref, id), {
       id,
       locationName: "Guwahati - Prime Site",
@@ -41,7 +41,7 @@ export default function MediaEditor() {
 
   const updateItem = (id: string, updates: Partial<InventoryItem>) => {
     if (!firestore) return;
-    updateDocumentNonBlocking(doc(firestore, 'inventory_items', id), updates);
+    updateDocumentNonBlocking(doc(firestore, 'inventory', id), updates);
   };
 
   return (
@@ -96,7 +96,7 @@ export default function MediaEditor() {
                 className="text-muted-foreground hover:text-destructive"
                 onClick={() => {
                   if (!firestore) return;
-                  deleteDocumentNonBlocking(doc(firestore, 'inventory_items', item.id));
+                  deleteDocumentNonBlocking(doc(firestore, 'inventory', item.id));
                 }}
               >
                 <Trash2 className="h-4 w-4 mr-1" /> Delete

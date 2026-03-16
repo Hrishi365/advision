@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -20,7 +20,7 @@ export default function CoverageEditor() {
   const firestore = useFirestore();
   const coverageRef = useMemoFirebase(() => {
     if (!firestore) return null;
-    return collection(firestore, 'coverage_regions');
+    return collection(firestore, 'coverage');
   }, [firestore]);
   
   const { data: regions } = useCollection<Region>(coverageRef);
@@ -28,7 +28,7 @@ export default function CoverageEditor() {
   const handleAdd = () => {
     if (!firestore) return;
     const id = crypto.randomUUID();
-    const ref = collection(firestore, 'coverage_regions');
+    const ref = collection(firestore, 'coverage');
     setDocumentNonBlocking(doc(ref, id), {
       id,
       regionName: "New State/Region",
@@ -38,7 +38,7 @@ export default function CoverageEditor() {
 
   const updateRegion = (id: string, updates: Partial<Region>) => {
     if (!firestore) return;
-    updateDocumentNonBlocking(doc(firestore, 'coverage_regions', id), updates);
+    updateDocumentNonBlocking(doc(firestore, 'coverage', id), updates);
   };
 
   return (
@@ -72,7 +72,7 @@ export default function CoverageEditor() {
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"
                   onClick={() => {
                     if (!firestore) return;
-                    deleteDocumentNonBlocking(doc(firestore, 'coverage_regions', region.id));
+                    deleteDocumentNonBlocking(doc(firestore, 'coverage', region.id));
                   }}
                 >
                   <Trash2 className="h-4 w-4" />
