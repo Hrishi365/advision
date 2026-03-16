@@ -8,3 +8,9 @@ runConfig:
   # Allocate more memory for Next.js 15 startup and health checks.
   memory: 1Gi
   cpu: 1
+  healthCheck:
+    path: /
+    initialDelaySeconds: 30
+    failureThreshold: 5
+    periodSeconds: 10
+    timeoutSeconds: 5
