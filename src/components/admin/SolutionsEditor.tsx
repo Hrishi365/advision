@@ -91,6 +91,11 @@ function SortableNavItem({
 export default function SolutionsEditor() {
   const firestore = useFirestore();
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const solutionsRef = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -150,6 +155,14 @@ export default function SolutionsEditor() {
     deleteDocumentNonBlocking(doc(firestore, 'solutions', activeId));
     setActiveId(null);
   };
+
+  if (!isMounted) {
+    return (
+      <div className="flex justify-center py-20">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   const activeItem = services?.find(s => s.id === activeId);
 

@@ -1,13 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Trash2, Plus, GripVertical, Save } from 'lucide-react';
+import { Trash2, Plus, GripVertical, ImageIcon, Loader2 } from 'lucide-react';
 import ImageUploader from './ImageUploader';
 
 // DND Kit
@@ -48,17 +47,23 @@ function SortableItem({ slide, onDelete }: { slide: HeroSlide; onDelete: (id: st
   };
 
   const updateSlide = (updates: Partial<HeroSlide>) => {
+    if (!firestore) return;
     updateDocumentNonBlocking(doc(firestore, 'hero_slides', slide.id), updates);
   };
 
   return (
     <div ref={setNodeRef} style={style} className="group mb-4">
-      <Card className="border shadow-sm hover:shadow-md transition-shadow">
+      <Card className="border shadow-sm hover:shadow-md transition-shadow overflow-hidden">
         <div className="flex flex-col md:flex-row">
           <div className="w-full md:w-48 aspect-video relative bg-muted rounded-l-lg overflow-hidden shrink-0">
             <img src={slide.image} alt={slide.title} className="object-cover w-full h-full" />
             <div className="absolute top-2 right-2 flex gap-1">
-              <Button size="icon" variant="destructive" className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => onDelete(slide.id)}>
+              <Button 
+                size="icon" 
+                variant="destructive" 
+                className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity" 
+                onClick={() => onDelete(slide.id)}
+              >
                 <Trash2 className="h-4 w-4" />
               </Button>
             </div>
@@ -99,6 +104,12 @@ function SortableItem({ slide, onDelete }: { slide: HeroSlide; onDelete: (id: st
 
 export default function HeroEditor() {
   const firestore = useFirestore();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const heroRef = useMemoFirebase(() => {
     if (!firestore) return null;
     return query(collection(firestore, 'hero_slides'), orderBy('order', 'asc'));
@@ -115,19 +126,19 @@ export default function HeroEditor() {
 
   const handleDragEnd = (event: any) => {
     const { active, over } = event;
-    if (!heroItems || !over || active.id === over.id) return;
+    if (!heroItems || !over || active.id === over.id || !firestore) return;
 
     const oldIndex = heroItems.findIndex((i) => i.id === active.id);
     const newIndex = heroItems.findIndex((i) => i.id === over.id);
     const newOrder = arrayMove(heroItems, oldIndex, newIndex);
 
-    // Batch update order
     newOrder.forEach((item, index) => {
       updateDocumentNonBlocking(doc(firestore, 'hero_slides', item.id), { order: index + 1 });
     });
   };
 
   const handleAdd = () => {
+    if (!firestore) return;
     const id = crypto.randomUUID();
     const order = (heroItems?.length || 0) + 1;
     setDocumentNonBlocking(doc(firestore, 'hero_slides', id), {
@@ -140,8 +151,17 @@ export default function HeroEditor() {
   };
 
   const handleDelete = (id: string) => {
+    if (!firestore) return;
     deleteDocumentNonBlocking(doc(firestore, 'hero_slides', id));
   };
+
+  if (!isMounted) {
+    return (
+      <div className="flex justify-center py-20">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
