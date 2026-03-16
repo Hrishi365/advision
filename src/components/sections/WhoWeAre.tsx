@@ -1,8 +1,11 @@
 import React from 'react';
 import Image from 'next/image';
 import { Card } from "@/components/ui/card";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function WhoWeAre() {
+  const teamImage = PlaceHolderImages.find(img => img.id === 'team-work-image');
+
   return (
     <section id="who-we-are" className="py-16 sm:py-24 bg-section-custom">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -10,12 +13,15 @@ export default function WhoWeAre() {
           <div className="order-2 md:order-1">
             <Card className="overflow-hidden rounded-2xl shadow-xl border-none">
               <div className="relative aspect-[4/3] md:aspect-square lg:aspect-[4/3]">
-                <Image
-                  src="/image/we.jpeg"
-                  alt="AM Communication Team and Infrastructure"
-                  fill
-                  className="object-cover"
-                />
+                {teamImage && (
+                  <Image
+                    src={teamImage.imageUrl}
+                    alt="AM Communication Team and Infrastructure"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="team work"
+                  />
+                )}
               </div>
             </Card>
           </div>
