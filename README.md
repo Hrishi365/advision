@@ -4,9 +4,9 @@ This project is optimized for deployment on Firebase App Hosting.
 
 ## GitHub Deployment Instructions
 
-Since direct Git execution is handled by the user, please follow these steps to resolve the rollout failure:
+To resolve the rollout failure, please follow these exact steps to link your repository:
 
-1.  **Initialize Git**: 
+1.  **Initialize Git & Commit**: 
     Open your terminal in this project root and run:
     ```bash
     git init
@@ -14,19 +14,17 @@ Since direct Git execution is handled by the user, please follow these steps to 
     git commit -m "Initial commit: Ready for App Hosting rollout"
     ```
 
-2.  **Create GitHub Repository**: 
-    Create a new empty repository named `advision-media-app` under your GitHub account (`haarvo365`).
-
-3.  **Push Code**:
+2.  **Link to GitHub**: 
+    Create a new empty repository named `advision-media-app` under your GitHub account (`haarvo365`), then run:
     ```bash
     git remote add origin https://github.com/haarvo365/advision-media-app.git
     git branch -M main
     git push -u origin main
     ```
 
-4.  **Connect to Firebase Console**:
+3.  **Connect to Firebase Console**:
     - Navigate to **App Hosting** in the Firebase Console.
-    - Select your backend and go to the **Deployment** or **Settings** tab.
+    - Select your backend and go to the **Settings** tab.
     - Connect the repository: `haarvo365/advision-media-app`.
     - Ensure the **Root Directory** is set to `/`.
     - Check that the live branch is set to `main`.
