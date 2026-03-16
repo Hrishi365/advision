@@ -1,14 +1,18 @@
-import type {Metadata} from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import SplashScreen from "@/components/layout/SplashScreen";
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: 'Outdoor Advertising Agency in Northeast India | Billboards & OOH Media – AM Communication',
   description: 'AM Communication provides billboards, outdoor media, and advertising solutions across Northeast India. Contact us for OOH media planning and execution.',
   keywords: 'Outdoor Advertising in Northeast India, Billboard Advertising in Guwahati, Billboard Advertising in Northeast India, OOH Media Agency in Northeast India, Transit Advertising Guwahati',
-  viewport: 'width=device-width, initial-scale=1',
 };
 
 export default function RootLayout({
